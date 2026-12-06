@@ -45,3 +45,26 @@ warnings treated as errors. Where it is hosted is decided at M5.
 CI fails if `manim_torch.core` falls below 95% branch coverage. The drawing
 layers are measured but not gated, because frame tests cover them better
 than line counts do.
+
+## D8. Our own list of mobjects that move with the plane (M4)
+
+In Manim 0.22.1, `LinearTransformationScene` keeps the mobjects that travel
+with the plane in `self.moving_mobjects`. The renderer uses the same attribute
+for the mobjects that change during an animation, and fills it with the whole
+scene after each `play`. The next `apply_matrix` then tries to move every
+mobject to a stale target and fails with
+`zip() argument 3 is longer than arguments 1-2`. So in plain Manim, two
+matrices in a row crash.
+
+`TorchLinearMapScene` keeps its own list, `carried`, and overrides
+`add_moving_mobject` and `get_moving_mobject_movement` to use it. It also
+makes a fresh target for every matrix. A test applies two matrices in a row
+and checks where a carried dot ends up. Remove this once Manim fixes it.
+
+## D9. Basis vector colours (M4)
+
+Manim draws î in green and ĵ in red, which many people with colour blindness
+can't tell apart. `TorchLinearMapScene` uses the theme's `i_hat_color` (sky
+blue) and `j_hat_color` (orange) instead, and gives the columns of a matrix
+the same colours, so the link between ĵ and the second column holds. Labels
+always say which is which too.

@@ -27,6 +27,7 @@ if TYPE_CHECKING:
         TensorGrid,
         ViewLink,
     )
+    from manim_torch.scenes import TorchLinearMapScene
 
 __version__ = "0.0.1.dev0"
 
@@ -40,6 +41,7 @@ __all__ = [
     "TensorCell",
     "TensorGrid",
     "Theme",
+    "TorchLinearMapScene",
     "ViewLink",
     "__version__",
     "get_theme",
@@ -61,6 +63,8 @@ _DRAWINGS = (
 def __getattr__(name: str) -> Any:
     if name in _DRAWINGS:
         return getattr(import_module("manim_torch.mobjects"), name)
+    if name == "TorchLinearMapScene":
+        return import_module("manim_torch.scenes").TorchLinearMapScene
     if name == "OpRecorder":
         return import_module("manim_torch.core.recorder").OpRecorder
     raise AttributeError(f"module 'manim_torch' has no attribute {name!r}")

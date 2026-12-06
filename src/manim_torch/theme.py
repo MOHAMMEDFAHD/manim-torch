@@ -63,6 +63,11 @@ class Theme:
     error_color: str = "#D55E00"
     """Vermillion, for things PyTorch refuses (always shown with words too)."""
 
+    i_hat_color: str = "#56B4E9"
+    """The first basis vector and the first column of a matrix (sky blue)."""
+    j_hat_color: str = "#E69F00"
+    """The second basis vector and the second column of a matrix (orange)."""
+
     heat_negative: str = "#D55E00"
     """Heat-map colour for the most negative value."""
     heat_zero: str = "#2B2B2B"
