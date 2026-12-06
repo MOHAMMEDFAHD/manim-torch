@@ -7,6 +7,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | --- | --- |
 | T.04 | [Strides and memory layout](t04_strides.ipynb) |
 | T.08 | [Broadcasting](t08_broadcasting.ipynb) |
+| L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
 
 ## Run on Colab
