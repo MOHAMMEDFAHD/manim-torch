@@ -10,6 +10,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
+| D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
 
 ## Run on Colab
 
