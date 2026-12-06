@@ -20,6 +20,7 @@ from manim import (
     DOWN,
     LEFT,
     RIGHT,
+    UP,
     Circle,
     FadeIn,
     FadeOut,
@@ -32,12 +33,46 @@ from torch import nn
 from torch.nn import functional
 
 from _film import Film
-from manim_torch import MLPDiagram, get_theme
+from manim_torch import CodePanel, MLPDiagram, get_theme
 from manim_torch.core.format import fmt
 from manim_torch.core.mlp import mlp_trace, sgd_step
 
 SEED = 0
 LR = 0.5
+CODE = """
+import torch
+from torch import nn
+from torch.nn import functional as F
+torch.manual_seed(0)
+X = torch.randn(4, 3)
+l1, l2 = nn.Linear(3, 5), nn.Linear(5, 3)
+x, y = X[:1], torch.tensor([0])
+a1 = torch.tanh(l1(x))
+z2 = l2(a1)
+loss = F.cross_entropy(z2, y)
+loss.backward()
+d2 = z2.softmax(1) - F.one_hot(y, 3)
+d1 = (d2 @ l2.weight) * (1 - a1**2)
+print(torch.allclose(l1.weight.grad, d1.T @ x))
+print(round(loss.item(), 3))
+"""
+CODE_STEPS = [
+    None,
+    None,
+    None,
+    None,
+    "the same seed as the diagram",
+    None,
+    "the first example, class 0",
+    "a¹ = tanh(z¹)",
+    "z² = W²a¹ + b²",
+    "L = -log p_y",
+    "autograd fills every .grad",
+    "δ² = p - onehot(y)",
+    "δ¹ = (W²ᵀ δ²) ⊙ (1 - a¹²)",
+    "∂L/∂W¹ = δ¹ xᵀ ?",
+    None,
+]
 EQUATIONS = [
     "z¹ = W¹x + b¹",
     "a¹ = tanh(z¹)",
@@ -239,21 +274,23 @@ class BackpropFilm(Film):
         self.play(FadeOut(label), Transform(net.edges[0], net.weight_edges(0)))
 
     def code(self) -> None:
-        """Beat 10: the formulas checked against loss.backward()."""
-        n = self.n
-        lines = [
-            "loss = F.cross_entropy(z2, y)",
-            "loss.backward()",
-            "d2 = z2.softmax(1) - F.one_hot(y, 3)",
-            "d1 = (d2 @ l2.weight) * (1 - a1**2)",
-            f"torch.allclose(l1.weight.grad, d1.T @ x)   # {n['check']}",
-        ]
-        block = VGroup(*(Text(line, font="Monospace", font_size=20) for line in lines))
-        block.arrange(DOWN, aligned_edge=LEFT, buff=0.22).set_color(self.theme.text_color)
-        self.play(FadeOut(self.equations), FadeOut(self.net), FadeIn(block))
-        self.say(f"loss.backward() gives the same numbers: allclose says {n['check']}.")
-        self.say(f"The loss is {fmt(n['loss_backward'])} there too.")
-        self.play(FadeOut(block), FadeIn(self.net))
+        """Beat 10: the formulas checked against loss.backward(), in code that really runs."""
+        panel = CodePanel(CODE, steps=CODE_STEPS, font_size=16)
+        panel.to_edge(LEFT, buff=0.4).shift(UP * 0.2)
+        self.play(FadeOut(self.equations), FadeOut(self.net), FadeIn(panel))
+        self.say("The same steps in PyTorch. This code runs while the film renders.")
+        for line in (
+            CODE_STEPS.index("δ² = p - onehot(y)"),
+            CODE_STEPS.index("δ¹ = (W²ᵀ δ²) ⊙ (1 - a¹²)"),
+        ):
+            self.play(panel.focus(line))
+            self.wait(1)
+        self.play(panel.focus(len(CODE_STEPS) - 2))
+        self.play(panel.output())
+        same, loss = panel.output_lines
+        self.say(f"allclose prints {same}: the formulas give exactly what loss.backward() gives.")
+        self.say(f"And the loss is {loss}, the same as in the diagram.")
+        self.play(FadeOut(panel), FadeIn(self.net))
 
     def step(self) -> None:
         """Beat 11: one SGD step."""
