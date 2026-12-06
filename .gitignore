@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+# Manim render output
+media/
+# Built web bundle is produced by scripts/build_web.py
+web/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env
+.env.*

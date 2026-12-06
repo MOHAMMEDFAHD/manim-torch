@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "manim-torch"
+dynamic = ["version"]
+description = "A Manim Community plugin that animates what happens inside PyTorch, with every number taken from PyTorch."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mohammed Fahd", email = "mohammedalabrah@gmail.com" }]
+maintainers = [{ name = "Mohammed Fahd", email = "mohammedalabrah@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.14",
+  "manim>=0.22,<0.23",
+]
+keywords = ["manim", "pytorch", "visualization", "education", "autograd", "tensors"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "hypothesis>=6.100",
+  "ruff>=0.15",
+  "mypy>=1.15",
+  "jsonschema>=4.23",
+  "pre-commit>=4",
+]
+docs = [
+  "sphinx>=8",
+  "furo>=2024.8.6",
+  "myst-parser>=4",
+]
+
+[project.urls]
+Homepage = "https://github.com/MOHAMMEDFAHD/manim-torch"
+Repository = "https://github.com/MOHAMMEDFAHD/manim-torch"
+Issues = "https://github.com/MOHAMMEDFAHD/manim-torch/issues"
+Changelog = "https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/CHANGELOG.md"
+
+[project.entry-points."manim.plugins"]
+manim_torch = "manim_torch"
+
+[tool.hatch.version]
+path = "src/manim_torch/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manim_torch"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D"]
+ignore = ["D105", "D107", "D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"examples/**" = ["D", "F403", "F405"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["manim_torch"]
+warn_unused_configs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = "manim_torch.core.*"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
