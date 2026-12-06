@@ -9,6 +9,7 @@ and its subtitles are saved next to the video as a WebVTT caption file.
 | T.04 | Strides and memory layout | `gallery/t04_strides.py` | `notebooks/t04_strides.ipynb` |
 | T.08 | Broadcasting | `gallery/t08_broadcasting.py` | `notebooks/t08_broadcasting.ipynb` |
 | L.03 | A matrix as a linear map | `gallery/l03_linear_map.py` | `notebooks/l03_linear_map.ipynb` |
+| L.13 | Eigenvalues and eigenvectors | `gallery/l13_eigen.py` | `notebooks/l13_eigen.ipynb` |
 | D.08 | Reverse-mode differentiation | `gallery/d08_reverse_mode.py` | `notebooks/d08_reverse_mode.ipynb` |
 
 ## Render a film

@@ -7,6 +7,13 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `TorchLinearMapScene.show_eigenvectors`: a dashed line for each real
+  eigenvector, labelled with its eigenvalue. For complex eigenvalues it says
+  why there is nothing to draw.
+- `core.eigen`: eigenvalues and eigenvectors of a 2 x 2 matrix (`eigh` for
+  symmetric ones, `eig` otherwise), and which vectors stay on their line.
+- The L.13 film, Eigenvalues and eigenvectors (`gallery/l13_eigen.py`), and
+  its notebook.
 - `TorchLinearMapScene`: Manim's linear transformation scene, driven by torch
   matrices. It checks each matrix, can undo the last one, and draws the
   matrix with each column in its basis vector's colour. It also works around

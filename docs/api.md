@@ -39,7 +39,9 @@ The public API is what each module lists in `__all__`.
 
 ```{eval-rst}
 .. autoclass:: manim_torch.TorchLinearMapScene
-   :members: total_matrix, apply_torch_matrix, undo_last, add_torch_vector, matrix_mobject, add_moving_mobject
+   :members: total_matrix, apply_torch_matrix, undo_last, add_torch_vector, matrix_mobject, show_eigenvectors, add_moving_mobject
+
+.. autoclass:: manim_torch.scenes.EigenLines
 ```
 
 ## Theme
@@ -107,5 +109,12 @@ every result is checked against PyTorch in the tests.
 
 ```{eval-rst}
 .. automodule:: manim_torch.core.linear_map
+   :members:
+```
+
+## Eigenvalues and eigenvectors
+
+```{eval-rst}
+.. automodule:: manim_torch.core.eigen
    :members:
 ```
