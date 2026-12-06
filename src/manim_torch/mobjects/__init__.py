@@ -2,6 +2,7 @@
 
 from manim_torch.mobjects.comp_graph import CompGraph, GraphBox
 from manim_torch.mobjects.memory_ribbon import MemoryRibbon, RibbonCell
+from manim_torch.mobjects.mlp_diagram import MLPDiagram
 from manim_torch.mobjects.shape_badge import ShapeBadge
 from manim_torch.mobjects.tensor_grid import TensorCell, TensorGrid
 from manim_torch.mobjects.view_link import ViewLink
@@ -9,6 +10,7 @@ from manim_torch.mobjects.view_link import ViewLink
 __all__ = [
     "CompGraph",
     "GraphBox",
+    "MLPDiagram",
     "MemoryRibbon",
     "RibbonCell",
     "ShapeBadge",

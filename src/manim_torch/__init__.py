@@ -21,6 +21,7 @@ if TYPE_CHECKING:
         CompGraph,
         GraphBox,
         MemoryRibbon,
+        MLPDiagram,
         RibbonCell,
         ShapeBadge,
         TensorCell,
@@ -34,6 +35,7 @@ __version__ = "0.0.1.dev0"
 __all__ = [
     "CompGraph",
     "GraphBox",
+    "MLPDiagram",
     "MemoryRibbon",
     "OpRecorder",
     "RibbonCell",
@@ -51,6 +53,7 @@ __all__ = [
 _DRAWINGS = (
     "CompGraph",
     "GraphBox",
+    "MLPDiagram",
     "MemoryRibbon",
     "RibbonCell",
     "ShapeBadge",
