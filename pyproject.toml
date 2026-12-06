@@ -18,9 +18,10 @@ dependencies = [
 ]
 keywords = ["manim", "pytorch", "visualization", "education", "autograd", "tensors"]
 classifiers = [
-  "Development Status :: 2 - Pre-Alpha",
+  "Development Status :: 3 - Alpha",
   "Intended Audience :: Education",
   "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -49,6 +50,7 @@ docs = [
 
 [project.urls]
 Homepage = "https://github.com/MOHAMMEDFAHD/manim-torch"
+Documentation = "https://mohammedfahd.github.io/manim-torch/"
 Repository = "https://github.com/MOHAMMEDFAHD/manim-torch"
 Issues = "https://github.com/MOHAMMEDFAHD/manim-torch/issues"
 Changelog = "https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/CHANGELOG.md"
@@ -61,6 +63,21 @@ path = "src/manim_torch/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/manim_torch"]
+
+# The source archive holds what is needed to build, test and read the
+# package. Films, notebooks, docs and previews stay on GitHub.
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/manim_torch",
+  "tests/core",
+  "tests/mobjects",
+  "tests/scenes",
+  "tests/conftest.py",
+  "tests/test_package.py",
+  "tests/test_theme.py",
+  "CHANGELOG.md",
+  "CITATION.cff",
+]
 
 [tool.ruff]
 line-length = 100
