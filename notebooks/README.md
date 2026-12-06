@@ -14,13 +14,12 @@ PyTorch, then draws them with a short Manim scene you can change.
 
 ## Run on Colab
 
-Open the notebook in Colab and run the cells in order. The first code cell
-installs Manim and manim-torch.
+Open the notebook in Colab with its badge and run the cells in order. The
+first code cell installs Manim and manim-torch from PyPI.
 
-While the repository is private, Colab can't install manim-torch from GitHub.
-Download the `wheel` artifact from the latest CI run (Actions, the run,
-Artifacts), unzip it, upload `manim_torch-*.whl` to Colab's file panel, then
-run the first cell.
+To try changes that aren't released yet, download the `wheel` artifact from
+a CI run (Actions, the run, Artifacts), unzip it, upload `manim_torch-*.whl`
+to Colab's file panel, then run the first cell: it installs the wheel instead.
 
 ## Run locally
 

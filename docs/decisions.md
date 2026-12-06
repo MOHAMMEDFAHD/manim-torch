@@ -38,7 +38,7 @@ problem with a middle pair is still caught before a release.
 Manim Community documents itself with Sphinx and ships a directive that renders
 scenes into the pages, so manim-torch uses Sphinx too. Pages are written in
 Markdown through MyST, and Furo is the theme. CI builds the documentation with
-warnings treated as errors. Where it is hosted is decided at M5.
+warnings treated as errors. It is published to GitHub Pages (see D13).
 
 ## D7. Coverage gate on the core (M1)
 
@@ -93,3 +93,16 @@ snippet with `exec` when it is made, in a fresh namespace, and shows what it
 printed. That means a panel runs whatever code it is given, exactly like a
 Python file would. Films only use code written in this repository. The notes
 beside the lines are `Text`, not `MathTex`, for the reason in D11.
+
+## D13. How releases and the docs site work (M6)
+
+Releases are published from a tag by `.github/workflows/release.yml`, using
+PyPI trusted publishing, so no PyPI token is stored in the repository or its
+settings. The publish job runs in a `pypi` environment that needs the
+maintainer's approval, and only after the built wheel has been installed in a
+clean environment and has rendered a scene. The documentation is built and
+published to GitHub Pages by `.github/workflows/docs.yml` on every push to
+`main`. The steps a maintainer does by hand are in `RELEASING.md`.
+
+The source archive on PyPI holds the package, its tests and the project
+files. The films, notebooks, docs and previews stay in the repository.

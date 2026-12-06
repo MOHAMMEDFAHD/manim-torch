@@ -87,3 +87,7 @@ docs: add installation guide for Windows
 
 Use the issue forms on GitHub. For a security problem, do not open an issue;
 follow [SECURITY.md](SECURITY.md) instead.
+
+## Releases
+
+Maintainers: how to make a release is in [RELEASING.md](RELEASING.md).

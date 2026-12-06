@@ -30,10 +30,20 @@ def test_the_readme_example_renders():
     assert len(scene.mobjects) == 4
 
 
-def test_the_readme_gif_exists():
+def test_the_readme_works_on_pypi():
+    # PyPI shows the README without the repository, so links and images must
+    # be full URLs, and every image must exist in the repository.
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for path in re.findall(r"!\[[^\]]*\]\((docs/[^)]+)\)", readme):
-        assert (ROOT / path).exists(), path
+    targets = re.findall(r"\]\(([^)]+)\)", readme)
+    assert targets
+    assert all(t.startswith("https://") for t in targets), [
+        t for t in targets if not t.startswith("https://")
+    ]
+    raw = "https://raw.githubusercontent.com/MOHAMMEDFAHD/manim-torch/main/"
+    images = [t for t in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme) if t.startswith(raw)]
+    assert images
+    for url in images:
+        assert (ROOT / url.removeprefix(raw)).exists(), url
 
 
 def test_every_film_has_a_gallery_entry_with_previews():

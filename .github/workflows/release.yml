@@ -1,0 +1,105 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 builds the package, tests the wheel in a clean
+# environment, publishes it to PyPI after a maintainer approves the "pypi"
+# environment, and then creates the GitHub release. See RELEASING.md.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(python -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('src/manim_torch/__init__.py').read()).group(1))")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME but version $version"; exit 1; }
+      - name: Check that the changelog has this version
+        run: python scripts/release_notes.py "${GITHUB_REF_NAME#v}" > /dev/null
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  smoke-test:
+    name: Install the wheel and render
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Install system libraries for Manim
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config ffmpeg
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install dist/*.whl
+      - name: Import, check the version and the plugin, and render a scene
+        run: |
+          python -c "import manim_torch; assert manim_torch.__version__ == '${GITHUB_REF_NAME#v}'"
+          manim plugins --list | grep -q manim_torch
+          cat > scene.py <<'PY'
+          import torch
+          from manim import Create, Scene
+          from manim_torch import MemoryRibbon, TensorGrid, ViewLink
+
+          class Smoke(Scene):
+              def construct(self):
+                  x = torch.arange(6).reshape(2, 3)
+                  grid, ribbon = TensorGrid(x.T).shift([0, 1.2, 0]), MemoryRibbon(x).shift([0, -1.8, 0])
+                  self.add(grid, ribbon)
+                  self.play(Create(ViewLink(grid, ribbon)))
+          PY
+          manim -ql scene.py Smoke
+          test -s media/videos/scene/480p15/Smoke.mp4
+
+  publish:
+    name: Publish to PyPI
+    needs: smoke-test
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/manim-torch
+    permissions:
+      id-token: write  # trusted publishing: no API token is stored anywhere
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    name: GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release with the changelog section as notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/release_notes.py "${GITHUB_REF_NAME#v}" > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md

@@ -6,8 +6,11 @@ authors:
   - given-names: Mohammed
     family-names: Fahd
     email: mohammedalabrah@gmail.com
+version: "0.1.0"
+date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/MOHAMMEDFAHD/manim-torch"
+url: "https://mohammedfahd.github.io/manim-torch/"
 keywords:
   - manim
   - pytorch

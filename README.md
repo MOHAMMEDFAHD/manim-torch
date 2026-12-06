@@ -8,23 +8,23 @@ broadcasting actually stretch? Where do gradients go on the way back?
 manim-torch draws these things, and every number you see on screen comes
 from PyTorch itself when the scene renders.
 
-![The L.03 film: a matrix moves the plane, and x lands on A @ x](docs/_static/gallery/l03_linear_map.gif)
+![The L.03 film: a matrix moves the plane, and x lands on A @ x](https://raw.githubusercontent.com/MOHAMMEDFAHD/manim-torch/main/docs/_static/gallery/l03_linear_map.gif)
 
-> **Status:** in development, not released yet. All six films render, each
-> with a Colab notebook. The Colab links work once the repository is public.
+> **Status:** 0.1.0, the first release. It is alpha software: the drawings
+> work and are tested, but their options may still change.
 
 ## The films
 
 | ID | Film | Notebook |
 | --- | --- | --- |
-| T.04 | [Strides and memory layout](gallery/t04_strides.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb) |
-| T.08 | [Broadcasting](gallery/t08_broadcasting.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb) |
-| L.03 | [A matrix as a linear map](gallery/l03_linear_map.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb) |
-| L.13 | [Eigenvalues and eigenvectors](gallery/l13_eigen.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) |
-| D.08 | [Reverse-mode differentiation](gallery/d08_reverse_mode.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb) |
-| D.10 | [Backpropagation through a small network](gallery/d10_backprop_mlp.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb) |
+| T.04 | [Strides and memory layout](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t04_strides.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb) |
+| T.08 | [Broadcasting](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t08_broadcasting.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb) |
+| L.03 | [A matrix as a linear map](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l03_linear_map.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb) |
+| L.13 | [Eigenvalues and eigenvectors](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l13_eigen.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) |
+| D.08 | [Reverse-mode differentiation](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d08_reverse_mode.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb) |
+| D.10 | [Backpropagation through a small network](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d10_backprop_mlp.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb) |
 
-See the [gallery](docs/gallery.md) for what each one shows.
+See the [gallery](https://mohammedfahd.github.io/manim-torch/gallery.html) for what each one shows.
 
 ## A short example
 
@@ -60,18 +60,13 @@ nothing is copied.
 
 ## Install
 
-Not on PyPI yet. Once 0.1.0 is out:
-
 ```bash
 pip install manim-torch
 ```
 
-Until then, install it from this repository (you need access while it is
-private):
-
-```bash
-pip install "manim-torch @ git+https://github.com/MOHAMMEDFAHD/manim-torch"
-```
+This installs PyTorch and Manim Community too, if you don't have them. For a
+smaller PyTorch without GPU support, install it first:
+`pip install torch --index-url https://download.pytorch.org/whl/cpu`.
 
 Manim needs a few system libraries (Cairo, Pango and FFmpeg); see the
 [Manim installation guide](https://docs.manim.community/en/stable/installation.html).
@@ -91,7 +86,7 @@ pytest
 ```
 
 `manim plugins --list` should now show `manim_torch`. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the full set of checks.
+[CONTRIBUTING.md](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/CONTRIBUTING.md) for the full set of checks.
 
 ## Roadmap
 
@@ -103,10 +98,10 @@ pytest
 | M3 | Autograd, and the D.08 film | done |
 | M4 | Linear maps and a small network: L.03, L.13, D.10 | done |
 | M5 | Code panels, trace files and documentation | done |
-| M6 | Release 0.1.0 | next |
+| M6 | Release 0.1.0 | done |
 
-Why things are built the way they are: [docs/decisions.md](docs/decisions.md).
+Why things are built the way they are: [the design decisions](https://mohammedfahd.github.io/manim-torch/decisions.html).
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/LICENSE).
