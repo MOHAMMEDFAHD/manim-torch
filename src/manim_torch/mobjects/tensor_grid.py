@@ -101,8 +101,12 @@ class TensorGrid(VGroup):
         self._cells: list[TensorCell] = []
         for index, square, label in zip(indices, squares, labels, strict=True):
             cell = TensorCell(index, square, label)
-            # Deeper layers sit behind the front one.
+            # Deeper layers sit behind the front one. Numbers sit two levels
+            # above their cell, so wires drawn at level 1 (ViewLink) pass
+            # under them.
             cell.set_z_index(-_block(index))
+            if label is not None:
+                label.set_z_index(2 - _block(index))
             self._cells.append(cell)
         self.cells = VGroup(*self._cells)
         """All cells, in row-major order of the tensor's elements."""

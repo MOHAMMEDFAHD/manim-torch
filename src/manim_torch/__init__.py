@@ -21,6 +21,7 @@ if TYPE_CHECKING:
         RibbonCell,
         TensorCell,
         TensorGrid,
+        ViewLink,
     )
 
 __version__ = "0.0.1.dev0"
@@ -31,12 +32,13 @@ __all__ = [
     "TensorCell",
     "TensorGrid",
     "Theme",
+    "ViewLink",
     "__version__",
     "get_theme",
     "set_theme",
 ]
 
-_DRAWINGS = ("MemoryRibbon", "RibbonCell", "TensorCell", "TensorGrid")
+_DRAWINGS = ("MemoryRibbon", "RibbonCell", "TensorCell", "TensorGrid", "ViewLink")
 
 
 def __getattr__(name: str) -> Any:

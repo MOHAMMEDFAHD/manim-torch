@@ -2,5 +2,6 @@
 
 from manim_torch.mobjects.memory_ribbon import MemoryRibbon, RibbonCell
 from manim_torch.mobjects.tensor_grid import TensorCell, TensorGrid
+from manim_torch.mobjects.view_link import ViewLink
 
-__all__ = ["MemoryRibbon", "RibbonCell", "TensorCell", "TensorGrid"]
+__all__ = ["MemoryRibbon", "RibbonCell", "TensorCell", "TensorGrid", "ViewLink"]
