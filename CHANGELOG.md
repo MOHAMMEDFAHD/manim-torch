@@ -7,6 +7,12 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `core.trace.export_trace`: every value a film shows as JSON for the
+  project website, with a JSON Schema shipped in the package and described
+  in `docs/trace_schema.md`.
+- `scripts/build_web.py`: renders each film and writes
+  `web/<film_id>/{video.mp4, poster.png, captions.vtt, trace.json}` and
+  `web/index.json`.
 - `MLPDiagram`: a small network as circles and lines, with line thickness
   from the weights, values and δ in the neurons, forward and backward
   animations, and lines redrawn by the weight gradients.

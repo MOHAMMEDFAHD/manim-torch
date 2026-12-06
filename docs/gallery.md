@@ -24,6 +24,21 @@ manim -qm gallery/t04_strides.py StridesFilm
 `-qm` renders at 720p. Use `-ql` for a quick 480p check or `-qh` for 1080p.
 The video and its `.vtt` captions are written under `media/videos/`.
 
+## Build the files for the website
+
+`scripts/build_web.py` renders every film and writes what the project website
+needs into `web/<film_id>/`: `video.mp4`, `poster.png` (the last frame),
+`captions.vtt` and `trace.json` (every value the film shows, see
+[Trace files](trace_schema.md)). It also writes `web/index.json`, which lists
+the films.
+
+```bash
+python scripts/build_web.py                  # all films at 1080p
+python scripts/build_web.py --quality l      # a quick 480p build
+python scripts/build_web.py --only l03_linear_map
+python scripts/build_web.py --trace-only     # traces only, no rendering
+```
+
 ## Notebooks
 
 Each film has a Colab notebook in `notebooks/`. It checks the same ideas with
