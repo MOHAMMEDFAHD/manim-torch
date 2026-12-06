@@ -67,3 +67,37 @@ jobs:
         run: pytest --cov=src/manim_torch/core --cov-fail-under=95
       - name: Check that Manim lists the plugin
         run: manim plugins --list | grep -q manim_torch
+
+  notebooks:
+    name: Notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install system libraries for Manim
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config ffmpeg
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev]"
+      - name: Run every notebook top to bottom
+        run: pytest --nbmake notebooks
+
+  wheel:
+    # The wheel is saved with each run, so it can be uploaded to Colab while
+    # the repository is private.
+    name: Wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build
+      - run: python -m build --wheel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl
+          retention-days: 30

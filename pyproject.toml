@@ -39,6 +39,7 @@ dev = [
   "jsonschema>=4.23",
   "pre-commit>=4",
   "pytest-cov>=6",
+  "nbmake>=1.5",
 ]
 docs = [
   "sphinx>=8",
@@ -78,6 +79,9 @@ convention = "google"
 "examples/**" = ["D", "F403", "F405"]
 # Films write maths symbols such as × on purpose.
 "gallery/**" = ["RUF001"]
+# Notebooks teach: `from manim import *` is the usual Manim style, names used
+# inside %%manim cells look unused to ruff, and zip(strict=...) is noise here.
+"notebooks/**" = ["F401", "F403", "F405", "E501", "B905", "D"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["manim_torch", "_film"]
