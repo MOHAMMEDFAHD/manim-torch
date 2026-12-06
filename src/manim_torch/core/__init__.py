@@ -12,6 +12,8 @@ the drawing layers turn into shapes:
   operations a block of PyTorch code runs, as a graph.
 - :mod:`~manim_torch.core.graph_layout`: where each node of that graph sits.
 - :mod:`~manim_torch.core.linear_map`: what a 2 x 2 matrix does to the plane.
+- :mod:`~manim_torch.core.mlp`: one example forward and backward through a
+  small network, with every activation, error signal and gradient.
 - :mod:`~manim_torch.core.eigen`: the vectors a 2 x 2 matrix keeps on their
   own line, and how much it stretches them.
 
