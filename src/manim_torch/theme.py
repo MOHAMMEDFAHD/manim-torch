@@ -49,6 +49,8 @@ class Theme:
     """Reddish purple, for boolean tensors."""
     complex_color: str = "#E69F00"
     """Orange, for complex tensors."""
+    ghost_opacity: float = 0.35
+    """Opacity of cells that only repeat memory shown elsewhere (stride 0)."""
     fill_opacity: float = 0.25
     """How strongly a cell is tinted with its dtype colour (cells stay opaque)."""
 
@@ -58,6 +60,8 @@ class Theme:
     """Gradients flowing backward."""
     highlight_color: str = "#F0E442"
     """Yellow, for drawing attention to a cell."""
+    error_color: str = "#D55E00"
+    """Vermillion, for things PyTorch refuses (always shown with words too)."""
 
     heat_negative: str = "#D55E00"
     """Heat-map colour for the most negative value."""
@@ -73,6 +77,8 @@ class Theme:
             raise ValueError(f"digits must be at least 1, got {self.digits}")
         if self.max_cells < 1:
             raise ValueError(f"max_cells must be at least 1, got {self.max_cells}")
+        if not 0 <= self.ghost_opacity <= 1:
+            raise ValueError(f"ghost_opacity must be between 0 and 1, got {self.ghost_opacity}")
         if not 0 <= self.fill_opacity <= 1:
             raise ValueError(f"fill_opacity must be between 0 and 1, got {self.fill_opacity}")
 

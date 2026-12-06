@@ -137,3 +137,20 @@ def test_side_by_side_layers_show_every_number_in_a_row():
 def test_layers_must_be_a_known_choice():
     with pytest.raises(ValueError, match="layers"):
         TensorGrid(torch.zeros(2, 2, 2), layers="diagonal")
+
+
+def test_repeated_cells_are_the_stride_zero_copies():
+    grid = TensorGrid(torch.tensor([10.0, 20.0, 30.0]).expand(4, 3))
+    repeats = {cell.index for cell in grid.repeated_cells()}
+    assert repeats == {(r, c) for r in range(1, 4) for c in range(3)}
+    assert TensorGrid(torch.zeros(2, 3)).repeated_cells() == []
+
+
+def test_repeated_cells_follow_the_storage_not_the_shape():
+    column = torch.tensor([[1.0], [2.0]]).expand(2, 3)
+    assert {c.index for c in TensorGrid(column).repeated_cells()} == {
+        (0, 1),
+        (0, 2),
+        (1, 1),
+        (1, 2),
+    }
