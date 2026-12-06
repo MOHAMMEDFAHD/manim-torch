@@ -71,3 +71,7 @@ def test_float_text_has_at_most_digits_significant_digits(x):
     # Leading zeros never count; trailing zeros of a whole number (1000) do not either.
     digits = mantissa.replace(".", "").lstrip("0") if "." in mantissa else mantissa.strip("0")
     assert len(digits) <= DEFAULT_DIGITS
+
+
+def test_one_digit_scientific_has_no_decimal_point():
+    assert fmt(12345.0, digits=1) == "1e+04"

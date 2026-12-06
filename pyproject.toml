@@ -38,6 +38,7 @@ dev = [
   "mypy>=1.15",
   "jsonschema>=4.23",
   "pre-commit>=4",
+  "pytest-cov>=6",
 ]
 docs = [
   "sphinx>=8",
@@ -85,6 +86,14 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 module = "manim_torch.core.*"
 strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["manim_torch"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

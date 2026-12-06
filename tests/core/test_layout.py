@@ -74,3 +74,7 @@ def test_positions_are_unique(shape):
     layout = grid_layout(shape)
     positions = {(c.slice, c.block, c.row, c.col) for c in layout.cells}
     assert len(positions) == len(layout.cells)
+
+
+def test_rank_property():
+    assert grid_layout((2, 3, 4)).rank == 3
