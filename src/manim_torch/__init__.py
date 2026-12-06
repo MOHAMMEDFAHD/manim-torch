@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING, Any
 from manim_torch.theme import Theme, get_theme, set_theme
 
 if TYPE_CHECKING:
+    from manim_torch.core.recorder import OpRecorder
     from manim_torch.mobjects import (
+        CompGraph,
+        GraphBox,
         MemoryRibbon,
         RibbonCell,
         ShapeBadge,
@@ -28,7 +31,10 @@ if TYPE_CHECKING:
 __version__ = "0.0.1.dev0"
 
 __all__ = [
+    "CompGraph",
+    "GraphBox",
     "MemoryRibbon",
+    "OpRecorder",
     "RibbonCell",
     "ShapeBadge",
     "TensorCell",
@@ -40,10 +46,21 @@ __all__ = [
     "set_theme",
 ]
 
-_DRAWINGS = ("MemoryRibbon", "RibbonCell", "ShapeBadge", "TensorCell", "TensorGrid", "ViewLink")
+_DRAWINGS = (
+    "CompGraph",
+    "GraphBox",
+    "MemoryRibbon",
+    "RibbonCell",
+    "ShapeBadge",
+    "TensorCell",
+    "TensorGrid",
+    "ViewLink",
+)
 
 
 def __getattr__(name: str) -> Any:
     if name in _DRAWINGS:
         return getattr(import_module("manim_torch.mobjects"), name)
+    if name == "OpRecorder":
+        return import_module("manim_torch.core.recorder").OpRecorder
     raise AttributeError(f"module 'manim_torch' has no attribute {name!r}")
