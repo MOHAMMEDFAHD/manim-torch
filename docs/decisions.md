@@ -24,3 +24,11 @@ the CUDA wheels are several gigabytes.
 `pip index versions manim-torch` finds no distribution and the PyPI project
 page does not exist, so the name looks free. It is not reserved until the first
 upload, which waits for approval at M6.
+
+## D5. Smaller CI matrix on pull requests (M0)
+
+The repository is private until M6, and private repositories have a limited
+monthly allowance of GitHub Actions minutes. Pull requests therefore test two
+pairs, the oldest (Python 3.11, PyTorch 2.14.1) and the newest (Python 3.13,
+PyTorch 2.15.0). Pushes to `main` and manual runs test all six pairs, so a
+problem with a middle pair is still caught before a release.
