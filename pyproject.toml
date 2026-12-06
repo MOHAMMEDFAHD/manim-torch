@@ -96,5 +96,6 @@ show_missing = true
 skip_covered = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+testpaths = ["tests", "src/manim_torch"]
+# Docstring examples run as tests, so the documentation cannot drift from the code.
+addopts = "-ra --strict-markers --doctest-modules"
