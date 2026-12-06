@@ -7,6 +7,9 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- The D.08 Reverse-mode differentiation film (`gallery/d08_reverse_mode.py`)
+  and its notebook: record y = sin(x * w) + x, then walk back from y one
+  backward function at a time, with x collecting gradients from two paths.
 - `OpRecorder`: run PyTorch code inside `with OpRecorder() as rec:` and get
   the operations back as a graph with real values. `rec.graph.backward(y)`
   asks autograd for every gradient, and `check_against_autograd()` checks
