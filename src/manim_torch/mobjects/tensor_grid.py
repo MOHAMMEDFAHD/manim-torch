@@ -27,6 +27,7 @@ from manim import (
 
 from manim_torch.core.format import fmt
 from manim_torch.core.layout import GridLayout, grid_layout, normalize_index
+from manim_torch.core.storage import storage_map
 from manim_torch.mobjects._cells import cell_labels
 from manim_torch.theme import Theme, get_theme
 
@@ -153,6 +154,26 @@ class TensorGrid(VGroup):
         keeps the text it was created with and is only reshaped.
         """
         return fmt(self.values[normalize_index(index, self.shape)], digits=self.theme.digits)
+
+    def repeated_cells(self) -> list[TensorCell]:
+        """Return the cells that read a storage cell an earlier cell already reads.
+
+        After ``expand`` or broadcasting, a stride-0 dimension makes many
+        elements read one storage cell. The first one, in row-major order, is
+        the real value; the others are repeats. Films draw them as ghosts.
+
+        Example:
+            >>> grid = TensorGrid(torch.tensor([1, 2, 3]).expand(2, 3))
+            >>> [cell.index for cell in grid.repeated_cells()]
+            [(1, 0), (1, 1), (1, 2)]
+        """
+        seen: set[int] = set()
+        repeats = []
+        for cell, (_, address) in zip(self._cells, storage_map(self.tensor).addresses, strict=True):
+            if address in seen:
+                repeats.append(cell)
+            seen.add(address)
+        return repeats
 
     def axis_arrows(self) -> VGroup:
         """Return arrows along the last three dimensions, each labelled ``dim k``.

@@ -7,6 +7,11 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- The T.08 Broadcasting film (`gallery/t08_broadcasting.py`): lining shapes up
+  from the right, size-1 dims stretching with stride 0, gradients adding up
+  over the stretched rows, and a case PyTorch refuses.
+- `TensorGrid.repeated_cells()`: the cells that only repeat storage another
+  cell already reads, drawn as faint copies in the films.
 - The first film, T.04 Strides and memory layout (`gallery/t04_strides.py`):
   finding `x[1, 2, 3]` in memory with its strides, what each stride counts,
   and the same tensor in `channels_last` order. Subtitles are saved as a

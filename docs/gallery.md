@@ -7,6 +7,7 @@ and its subtitles are saved next to the video as a WebVTT caption file.
 | ID | Film | File |
 | --- | --- | --- |
 | T.04 | Strides and memory layout | `gallery/t04_strides.py` |
+| T.08 | Broadcasting | `gallery/t08_broadcasting.py` |
 
 ## Render a film
 
