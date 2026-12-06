@@ -19,3 +19,12 @@ def test_supported_versions() -> None:
     major, minor = (int(x) for x in torch.__version__.split("+")[0].split(".")[:2])
     assert (major, minor) >= (2, 14)
     assert manim.__version__.startswith("0.22.")
+
+
+def test_importing_the_package_does_not_load_manim() -> None:
+    import subprocess
+    import sys
+
+    code = "import sys, manim_torch; print('manim' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "False"
