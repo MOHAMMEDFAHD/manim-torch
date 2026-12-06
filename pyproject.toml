@@ -38,6 +38,7 @@ dev = [
   "mypy>=1.15",
   "jsonschema>=4.23",
   "pre-commit>=4",
+  "pytest-cov>=6",
 ]
 docs = [
   "sphinx>=8",
@@ -67,14 +68,16 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D"]
-ignore = ["D105", "D107", "D203", "D213"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
 "examples/**" = ["D", "F403", "F405"]
 
 [tool.mypy]
-python_version = "3.11"
 mypy_path = "src"
 packages = ["manim_torch"]
 warn_unused_configs = true
@@ -84,6 +87,15 @@ warn_unused_ignores = true
 module = "manim_torch.core.*"
 strict = true
 
+[tool.coverage.run]
+branch = true
+source = ["manim_torch"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+testpaths = ["tests", "src/manim_torch"]
+# Docstring examples run as tests, so the documentation cannot drift from the code.
+addopts = "-ra --strict-markers --doctest-modules"

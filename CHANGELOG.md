@@ -7,6 +7,14 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- The tensor core, `manim_torch.core`, checked against PyTorch:
+  `format.fmt` rounds every number for display; `layout.grid_layout` places
+  the elements of a tensor of any rank in a grid; `storage.storage_map` and
+  `storage.storage_values` give the storage address of every element of a
+  strided view; `broadcast.broadcast_plan` and `broadcast.expanded_strides`
+  explain broadcasting; `reduce.reduction_plan` lists what each output of a
+  reduction combines.
+- CI requires 95% branch coverage of the core.
 - Package scaffold: `manim-torch` registered as a Manim plugin through the
   `manim.plugins` entry point, ruff and mypy configuration (strict on `core`),
   and a test that keeps `manim_torch.core` free of Manim imports.

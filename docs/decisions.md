@@ -39,3 +39,9 @@ Manim Community documents itself with Sphinx and ships a directive that renders
 scenes into the pages, so manim-torch uses Sphinx too. Pages are written in
 Markdown through MyST, and Furo is the theme. CI builds the documentation with
 warnings treated as errors. Where it is hosted is decided at M5.
+
+## D7. Coverage gate on the core (M1)
+
+CI fails if `manim_torch.core` falls below 95% branch coverage. The drawing
+layers are measured but not gated, because frame tests cover them better
+than line counts do.
