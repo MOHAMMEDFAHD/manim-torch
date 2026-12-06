@@ -11,6 +11,7 @@ the drawing layers turn into shapes:
 - :mod:`~manim_torch.core.recorder`: ``OpRecorder``, which writes down the
   operations a block of PyTorch code runs, as a graph.
 - :mod:`~manim_torch.core.graph_layout`: where each node of that graph sits.
+- :mod:`~manim_torch.core.linear_map`: what a 2 x 2 matrix does to the plane.
 
 Rule: nothing in ``manim_torch.core`` may import ``manim``. The test
 ``tests/core/test_import_rule.py`` enforces it.

@@ -7,6 +7,15 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `TorchLinearMapScene`: Manim's linear transformation scene, driven by torch
+  matrices. It checks each matrix, can undo the last one, and draws the
+  matrix with each column in its basis vector's colour. It also works around
+  a Manim 0.22.1 bug where a second matrix in a row crashed.
+- `core.linear_map`: the columns, determinant and rank of a 2 x 2 matrix,
+  and `A @ x` split into scaled columns, all from PyTorch.
+- The L.03 film, A matrix as a linear map (`gallery/l03_linear_map.py`),
+  and its notebook.
+- `Theme.i_hat_color` and `Theme.j_hat_color` for the basis vectors.
 - The D.08 Reverse-mode differentiation film (`gallery/d08_reverse_mode.py`)
   and its notebook: record y = sin(x * w) + x, then walk back from y one
   backward function at a time, with x collecting gradients from two paths.

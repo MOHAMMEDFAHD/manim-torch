@@ -35,6 +35,13 @@ The public API is what each module lists in `__all__`.
 .. autoclass:: manim_torch.GraphBox
 ```
 
+## Moving the plane
+
+```{eval-rst}
+.. autoclass:: manim_torch.TorchLinearMapScene
+   :members: total_matrix, apply_torch_matrix, undo_last, add_torch_vector, matrix_mobject, add_moving_mobject
+```
+
 ## Theme
 
 ```{eval-rst}
@@ -93,5 +100,12 @@ every result is checked against PyTorch in the tests.
 
 ```{eval-rst}
 .. automodule:: manim_torch.core.graph_layout
+   :members:
+```
+
+## Linear maps
+
+```{eval-rst}
+.. automodule:: manim_torch.core.linear_map
    :members:
 ```
