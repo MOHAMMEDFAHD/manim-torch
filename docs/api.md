@@ -26,6 +26,15 @@ The public API is what each module lists in `__all__`.
    :members: refresh
 ```
 
+## Drawing a computation
+
+```{eval-rst}
+.. autoclass:: manim_torch.CompGraph
+   :members: box, forward_tokens, backward_tokens, grad_label
+
+.. autoclass:: manim_torch.GraphBox
+```
+
 ## Theme
 
 ```{eval-rst}
@@ -70,5 +79,19 @@ every result is checked against PyTorch in the tests.
 
 ```{eval-rst}
 .. automodule:: manim_torch.core.reduce
+   :members:
+```
+
+## Recording a computation
+
+```{eval-rst}
+.. automodule:: manim_torch.core.recorder
+   :members:
+```
+
+## Graph layout
+
+```{eval-rst}
+.. automodule:: manim_torch.core.graph_layout
    :members:
 ```

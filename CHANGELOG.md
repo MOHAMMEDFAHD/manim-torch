@@ -7,6 +7,14 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `OpRecorder`: run PyTorch code inside `with OpRecorder() as rec:` and get
+  the operations back as a graph with real values. `rec.graph.backward(y)`
+  asks autograd for every gradient, and `check_against_autograd()` checks
+  the recorded edges against autograd's own graph.
+- `core.graph_layout`: places a recorded graph in columns so every arrow
+  points right. The same graph always gets the same picture.
+- `CompGraph`: draws a recorded graph as boxes and arrows, with dots that
+  run forward and then back, and the gradient under each box.
 - Colab notebooks for T.04 and T.08 (`notebooks/`): check the ideas with
   real PyTorch, then draw your own tensor. CI runs both top to bottom and
   saves a wheel for Colab while the repository is private.
