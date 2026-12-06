@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 import torch
@@ -49,13 +49,17 @@ class TensorGrid(VGroup):
     The last dimension runs left to right and the one before it top to
     bottom. A third dimension becomes layers stacked up and to the right, and
     further dimensions become a row of such stacks. Only the front layer of a
-    stack shows its numbers; the layers behind it show as cells. Above ``theme.max_cells``
+    stack shows its numbers; the layers behind it show as cells. With
+    ``layers="side_by_side"`` the layers sit in a row instead, so every
+    number is visible. Above ``theme.max_cells``
     elements the numbers are dropped and the cells become a heat map, with a
     caption saying so.
 
     Args:
         tensor: The tensor to draw. Its values are read once, here.
         show_values: Write each value in its cell (ignored for heat maps).
+        layers: ``"stacked"`` draws a third dimension as layers behind each
+            other; ``"side_by_side"`` puts them in a row.
         theme: Sizes and colours; defaults to :func:`manim_torch.get_theme`.
         **kwargs: Passed on to :class:`manim.VGroup`.
 
@@ -74,6 +78,7 @@ class TensorGrid(VGroup):
         tensor: torch.Tensor,
         show_values: bool = True,
         theme: Theme | None = None,
+        layers: Literal["stacked", "side_by_side"] = "stacked",
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
@@ -84,7 +89,10 @@ class TensorGrid(VGroup):
             )
         if tensor.numel() == 0:
             raise ValueError(f"the tensor has shape {tuple(tensor.shape)} and no elements to draw")
+        if layers not in ("stacked", "side_by_side"):
+            raise ValueError(f'layers must be "stacked" or "side_by_side", got {layers!r}')
         self.theme = theme or get_theme()
+        self.layers = layers
         self.tensor = tensor
         """The tensor as given, kept for its strides and storage (see ViewLink)."""
         self.values = tensor.detach().cpu().clone()
@@ -104,9 +112,9 @@ class TensorGrid(VGroup):
             # Deeper layers sit behind the front one. Numbers sit two levels
             # above their cell, so wires drawn at level 1 (ViewLink) pass
             # under them.
-            cell.set_z_index(-_block(index))
+            cell.set_z_index(-self._depth(index))
             if label is not None:
-                label.set_z_index(2 - _block(index))
+                label.set_z_index(2 - self._depth(index))
             self._cells.append(cell)
         self.cells = VGroup(*self._cells)
         """All cells, in row-major order of the tensor's elements."""
@@ -167,7 +175,12 @@ class TensorGrid(VGroup):
         ]
         if rank >= 2:
             specs.append((rank - 2, top_left + LEFT * 0.35, bottom_left + LEFT * 0.35, LEFT))
-        if rank >= 3:
+        if rank >= 3 and self.layers == "side_by_side":
+            last = VGroup(*(c for c in self._cells if _block(c.index) == self.shape[-3] - 1))
+            start = front.get_bottom() + DOWN * 0.35
+            end = last.get_bottom() + DOWN * 0.35
+            specs.append((rank - 3, start, end, DOWN))
+        elif rank >= 3:
             dx, dy = self.theme.block_offset
             depth = (self.shape[-3] - 1) * np.array([dx, dy, 0.0]) + np.array(
                 [size, size, 0.0]
@@ -245,7 +258,7 @@ class TensorGrid(VGroup):
         labels = cell_labels([self.text(*index) for index in indices], squares, self.theme)
         for index, label in zip(indices, labels, strict=True):
             # Numbers of the layers behind would peek out at the edges.
-            if _block(index) > 0:
+            if self._depth(index) > 0:
                 label.set_opacity(0)
         return labels
 
@@ -253,11 +266,21 @@ class TensorGrid(VGroup):
         t = self.theme
         size = t.cell_size
         cell = self.layout.cell(*index)
+        width = self.layout.n_cols * size
+        if self.layers == "side_by_side":
+            gap = t.slice_gap / 2
+            slice_width = self.layout.n_blocks * (width + gap) - gap + t.slice_gap
+            x = cell.slice * slice_width + cell.block * (width + gap) + cell.col * size
+            return np.array([x, -cell.row * size, 0.0])
         dx, dy = t.block_offset
-        slice_width = self.layout.n_cols * size + (self.layout.n_blocks - 1) * dx + t.slice_gap
+        slice_width = width + (self.layout.n_blocks - 1) * dx + t.slice_gap
         x = cell.slice * slice_width + cell.col * size + cell.block * dx
         y = -cell.row * size + cell.block * dy
         return np.array([x, y, 0.0])
+
+    def _depth(self, index: Sequence[int]) -> int:
+        # How far behind the front a cell is drawn: its layer when stacked, 0 in a row.
+        return _block(index) if self.layers == "stacked" else 0
 
     def _heat_color(self, index: Sequence[int]) -> Any:
         t = self.theme

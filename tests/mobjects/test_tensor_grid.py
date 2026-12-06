@@ -122,3 +122,18 @@ def test_a_scene_using_every_method_runs():
     }
     with tempconfig(settings):
         Demo().render()
+
+
+def test_side_by_side_layers_show_every_number_in_a_row():
+    grid = TensorGrid(torch.arange(24).reshape(2, 3, 4), layers="side_by_side")
+    first, second = grid.cell(0, 0, 3), grid.cell(1, 0, 0)
+    assert second.square.get_center()[0] > first.square.get_center()[0]
+    assert np.isclose(second.square.get_center()[1], first.square.get_center()[1])
+    assert second.label.get_fill_opacity() == 1
+    assert grid.text(1, 2, 3) == "23"
+    assert len(grid.axis_arrows()) == 3
+
+
+def test_layers_must_be_a_known_choice():
+    with pytest.raises(ValueError, match="layers"):
+        TensorGrid(torch.zeros(2, 2, 2), layers="diagonal")
