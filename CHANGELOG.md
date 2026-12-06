@@ -7,6 +7,11 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `TensorGrid`: draws a tensor of any rank as cells, with its values, axis
+  arrows, a highlight animation and an animation for new values. Large
+  tensors become a heat map with a caption.
+- `Theme`, `get_theme` and `set_theme`: sizes, fonts and a colour-blind-safe
+  palette shared by every drawing.
 - The tensor core, `manim_torch.core`, checked against PyTorch:
   `format.fmt` rounds every number for display; `layout.grid_layout` places
   the elements of a tensor of any rank in a grid; `storage.storage_map` and

@@ -1,11 +1,31 @@
-"""manim-torch: animate what happens inside PyTorch with Manim Community.
+"""manim-torch: animations of what PyTorch does inside, made with Manim Community.
 
-Every number a manim-torch scene shows is computed by PyTorch at render time.
-All computation lives in :mod:`manim_torch.core`, which never imports Manim;
-the drawing layers (mobjects, scenes, animations) only turn those results into
-shapes.
+Every number a manim-torch scene shows comes from PyTorch when the scene
+renders. The maths lives in :mod:`manim_torch.core`, which never imports
+Manim; the drawings only turn its results into shapes.
+
+Importing ``manim_torch`` is cheap: the drawing classes, which need Manim,
+load the first time you use one.
 """
+
+from __future__ import annotations
+
+from importlib import import_module
+from typing import TYPE_CHECKING, Any
+
+from manim_torch.theme import Theme, get_theme, set_theme
+
+if TYPE_CHECKING:
+    from manim_torch.mobjects import TensorCell, TensorGrid
 
 __version__ = "0.0.1.dev0"
 
-__all__ = ["__version__"]
+__all__ = ["TensorCell", "TensorGrid", "Theme", "__version__", "get_theme", "set_theme"]
+
+_LAZY = {"TensorCell": "manim_torch.mobjects", "TensorGrid": "manim_torch.mobjects"}
+
+
+def __getattr__(name: str) -> Any:
+    if name in _LAZY:
+        return getattr(import_module(_LAZY[name]), name)
+    raise AttributeError(f"module 'manim_torch' has no attribute {name!r}")

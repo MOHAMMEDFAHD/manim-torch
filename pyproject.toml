@@ -89,7 +89,9 @@ strict = true
 
 [tool.coverage.run]
 branch = true
-source = ["manim_torch"]
+# Paths, not package names: naming a package makes coverage import it (and so
+# PyTorch) before the tests start, which breaks PyTorch's import later.
+source = ["src/manim_torch"]
 
 [tool.coverage.report]
 show_missing = true
