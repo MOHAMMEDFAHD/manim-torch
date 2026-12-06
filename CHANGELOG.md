@@ -7,6 +7,12 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- A docs gallery with a short looping preview of each film, what it shows,
+  and links to its source and notebook. `scripts/build_previews.py` makes
+  the previews from a `build_web.py` folder.
+- Open-in-Colab badges in the README, the gallery and every notebook.
+- The README shows a film, the six films, and a short example that the
+  tests render.
 - `CodePanel`: code on screen with a note beside each line, `focus(i)` to
   light up a line, and `output()` to show what the code really printed. The
   D.10 film's code beat now uses it.
