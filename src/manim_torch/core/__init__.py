@@ -8,6 +8,9 @@ the drawing layers turn into shapes:
 - :mod:`~manim_torch.core.storage`: the storage address of every element.
 - :mod:`~manim_torch.core.broadcast`: how shapes line up when they broadcast.
 - :mod:`~manim_torch.core.reduce`: which elements a reduction combines.
+- :mod:`~manim_torch.core.recorder`: ``OpRecorder``, which writes down the
+  operations a block of PyTorch code runs, as a graph.
+- :mod:`~manim_torch.core.graph_layout`: where each node of that graph sits.
 
 Rule: nothing in ``manim_torch.core`` may import ``manim``. The test
 ``tests/core/test_import_rule.py`` enforces it.
