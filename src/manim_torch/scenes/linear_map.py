@@ -152,7 +152,9 @@ class TorchLinearMapScene(LinearTransformationScene):
         )
         return arrow
 
-    def show_eigenvectors(self, matrix: torch.Tensor, length: float = 7.0) -> EigenLines:
+    def show_eigenvectors(
+        self, matrix: torch.Tensor, length: float = 7.0, label_at: float = 3.6
+    ) -> EigenLines:
         """Draw the line of each real eigenvector of ``matrix``, labelled with its eigenvalue.
 
         ``matrix`` sends every vector on such a line back onto the same line,
@@ -162,6 +164,7 @@ class TorchLinearMapScene(LinearTransformationScene):
         Args:
             matrix: A real 2 x 2 tensor.
             length: How far each dashed line reaches from the origin.
+            label_at: How far from the origin each ``λ`` label sits.
 
         Raises:
             ValueError: If the eigenvalues are complex, so no real vector
@@ -187,7 +190,7 @@ class TorchLinearMapScene(LinearTransformationScene):
                 color=color,
             )
             normal = [-direction[1], direction[0], 0.0]
-            spot = [2.6 * d + 0.35 * n for d, n in zip(direction, normal, strict=True)]
+            spot = [label_at * d + 0.35 * n for d, n in zip(direction, normal, strict=True)]
             label.move_to((spot[0], spot[1], 0.0))
             box = BackgroundRectangle(
                 label, color=self.theme.background_color, fill_opacity=0.85, buff=0.06
