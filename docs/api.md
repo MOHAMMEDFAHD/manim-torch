@@ -35,6 +35,13 @@ The public API is what each module lists in `__all__`.
 .. autoclass:: manim_torch.GraphBox
 ```
 
+## Showing code
+
+```{eval-rst}
+.. autoclass:: manim_torch.CodePanel
+   :members: focus, output
+```
+
 ## Drawing a network
 
 ```{eval-rst}
@@ -137,5 +144,12 @@ every result is checked against PyTorch in the tests.
 
 ```{eval-rst}
 .. automodule:: manim_torch.core.trace
+   :members:
+```
+
+## Running snippets
+
+```{eval-rst}
+.. automodule:: manim_torch.core.snippet
    :members:
 ```

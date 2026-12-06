@@ -7,6 +7,11 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `CodePanel`: code on screen with a note beside each line, `focus(i)` to
+  light up a line, and `output()` to show what the code really printed. The
+  D.10 film's code beat now uses it.
+- `core.snippet.run_snippet`: runs a code snippet in a fresh namespace and
+  captures its output.
 - `core.trace.export_trace`: every value a film shows as JSON for the
   project website, with a JSON Schema shipped in the package and described
   in `docs/trace_schema.md`.

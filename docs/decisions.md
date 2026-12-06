@@ -85,3 +85,11 @@ The D.10 storyboard suggested `MathTex` lines with `TransformMatchingTex`.
 The films use `Text` with Unicode (δ², a¹ᵀ, ⊙) instead, so neither the films
 nor the notebooks need a LaTeX install, which keeps Colab setup fast. The
 current line lights up while the diagram shows that step.
+
+## D12. CodePanel runs its code (M5)
+
+A code panel's output must be the real output, so `CodePanel` runs its
+snippet with `exec` when it is made, in a fresh namespace, and shows what it
+printed. That means a panel runs whatever code it is given, exactly like a
+Python file would. Films only use code written in this repository. The notes
+beside the lines are `Text`, not `MathTex`, for the reason in D11.
