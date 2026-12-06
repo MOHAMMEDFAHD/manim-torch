@@ -11,6 +11,8 @@ venv/
 .hypothesis/
 .coverage
 htmlcov/
+# Sphinx output
+docs/_build/
 # Manim render output
 media/
 # Built web bundle is produced by scripts/build_web.py

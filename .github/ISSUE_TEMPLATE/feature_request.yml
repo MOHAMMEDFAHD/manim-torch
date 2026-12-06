@@ -1,0 +1,22 @@
+name: Feature or concept request
+description: Suggest a new animation, component or concept.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept ID
+      description: The encyclopedia ID if there is one, for example T.04. Leave empty otherwise.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What it should show
+      description: The PyTorch behaviour to animate and what a viewer should understand from it.
+    validations:
+      required: true
+  - type: textarea
+    id: pytorch
+    attributes:
+      label: PyTorch code
+      description: The PyTorch calls the animation is about.
+      render: python

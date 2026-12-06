@@ -13,3 +13,5 @@ All notable changes to this project are recorded here. The format follows
 - Continuous integration: lint, type check, tests and a plugin check on Python
   3.11-3.13 with PyTorch 2.14 and 2.15; pre-commit hooks; Dependabot for
   workflow updates.
+- Contributing guide, code of conduct, security policy, citation file, issue
+  and pull-request templates, and a documentation skeleton built in CI.
