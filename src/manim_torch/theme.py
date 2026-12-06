@@ -38,6 +38,8 @@ class Theme:
     background_color: str = "#000000"
     """The scene background; cell tints are blended with it so cells are opaque."""
     text_color: str = "#F2F2F2"
+    muted_text_color: str = "#9AA0A6"
+    """Grey, for secondary text such as storage addresses."""
     stroke_color: str = "#9AA0A6"
     float_color: str = "#56B4E9"
     """Sky blue, for floating-point tensors."""
