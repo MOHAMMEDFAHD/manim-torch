@@ -1,8 +1,27 @@
 # API reference
 
-The public API is what each module lists in `__all__`. Everything in
-`manim_torch.core` is plain Python and PyTorch: it never imports Manim, and
-every result it returns is checked against PyTorch in the test suite.
+The public API is what each module lists in `__all__`.
+
+## Drawing tensors
+
+```{eval-rst}
+.. autoclass:: manim_torch.TensorGrid
+   :members: shape, cell, text, axis_arrows, highlight, update_values
+
+.. autoclass:: manim_torch.TensorCell
+```
+
+## Theme
+
+```{eval-rst}
+.. automodule:: manim_torch.theme
+   :members:
+```
+
+## The core
+
+Everything below is plain Python and PyTorch. It never imports Manim, and
+every result is checked against PyTorch in the tests.
 
 ## Number formatting
 
