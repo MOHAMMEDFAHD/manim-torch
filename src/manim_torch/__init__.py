@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     )
     from manim_torch.scenes import TorchLinearMapScene
 
-__version__ = "0.0.1.dev0"
+__version__ = "0.1.0"
 
 __all__ = [
     "CodePanel",
