@@ -1,17 +1,69 @@
 # Gallery
 
-Each film is one file in the `gallery/` folder of the repository, named by its
-concept ID. Every number a film shows is computed by PyTorch when it renders,
-and its subtitles are saved next to the video as a WebVTT caption file.
+Six short films, each one file in the `gallery/` folder of the repository.
+Every number a film shows is computed by PyTorch when it renders, and its
+subtitles are saved next to the video as a WebVTT caption file. Each film has
+a Colab notebook where you check the same ideas with real PyTorch and draw
+your own version.
 
-| ID | Film | File | Notebook |
-| --- | --- | --- | --- |
-| T.04 | Strides and memory layout | `gallery/t04_strides.py` | `notebooks/t04_strides.ipynb` |
-| T.08 | Broadcasting | `gallery/t08_broadcasting.py` | `notebooks/t08_broadcasting.ipynb` |
-| L.03 | A matrix as a linear map | `gallery/l03_linear_map.py` | `notebooks/l03_linear_map.ipynb` |
-| L.13 | Eigenvalues and eigenvectors | `gallery/l13_eigen.py` | `notebooks/l13_eigen.ipynb` |
-| D.08 | Reverse-mode differentiation | `gallery/d08_reverse_mode.py` | `notebooks/d08_reverse_mode.ipynb` |
-| D.10 | Backpropagation through a small network | `gallery/d10_backprop_mlp.py` | `notebooks/d10_backprop_mlp.ipynb` |
+```{note}
+The Colab links work once the repository is public. Until then, see
+`notebooks/README.md` for running them with a wheel.
+```
+
+## T.04 Strides and memory layout
+
+![T.04 Strides and memory layout](_static/gallery/t04_strides.gif)
+
+Find `x[1, 2, 3]` in memory with its strides, see what each stride counts, and store the same image tensor in `channels_last` order.
+
+- Film: [`gallery/t04_strides.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t04_strides.py), scene `StridesFilm`
+- Notebook: [`notebooks/t04_strides.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb)
+
+## T.08 Broadcasting
+
+![T.08 Broadcasting](_static/gallery/t08_broadcasting.gif)
+
+Line shapes up from the right, watch size-1 dims stretch with stride 0 and no copies, see gradients add up over the stretched rows, and meet a shape PyTorch refuses.
+
+- Film: [`gallery/t08_broadcasting.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t08_broadcasting.py), scene `BroadcastingFilm`
+- Notebook: [`notebooks/t08_broadcasting.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb)
+
+## L.03 A matrix as a linear map
+
+![L.03 A matrix as a linear map](_static/gallery/l03_linear_map.gif)
+
+The columns of A are where î and ĵ land, so `A @ x` is a sum of scaled columns. Then a rotation, a scaling and a projection, each with its determinant.
+
+- Film: [`gallery/l03_linear_map.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l03_linear_map.py), scene `LinearMapFilm`
+- Notebook: [`notebooks/l03_linear_map.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb)
+
+## L.13 Eigenvalues and eigenvectors
+
+![L.13 Eigenvalues and eigenvectors](_static/gallery/l13_eigen.gif)
+
+Find the arrows a matrix keeps on their lines, see it become a plain stretch along them, meet a rotation's complex eigenvalues, and see why the gradient of `eigh` blows up.
+
+- Film: [`gallery/l13_eigen.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l13_eigen.py), scene `EigenFilm`
+- Notebook: [`notebooks/l13_eigen.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb)
+
+## D.08 Reverse-mode differentiation
+
+![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
+
+Record `y = sin(x * w) + x`, then walk back from y one backward function at a time, with x collecting gradients from two paths.
+
+- Film: [`gallery/d08_reverse_mode.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d08_reverse_mode.py), scene `ReverseModeFilm`
+- Notebook: [`notebooks/d08_reverse_mode.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb)
+
+## D.10 Backpropagation through a small network
+
+![D.10 Backpropagation through a small network](_static/gallery/d10_backprop_mlp.gif)
+
+One example forward and backward through a 3-5-3 network: δ at the output, each gradient as δ times a value, δ sent back through the weights, and one SGD step.
+
+- Film: [`gallery/d10_backprop_mlp.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d10_backprop_mlp.py), scene `BackpropFilm`
+- Notebook: [`notebooks/d10_backprop_mlp.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb)
 
 ## Render a film
 
