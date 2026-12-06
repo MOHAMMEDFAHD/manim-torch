@@ -7,6 +7,14 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `MLPDiagram`: a small network as circles and lines, with line thickness
+  from the weights, values and δ in the neurons, forward and backward
+  animations, and lines redrawn by the weight gradients.
+- `core.mlp`: one example forward and backward through an `nn.Sequential`
+  of `nn.Linear` layers with tanh, ReLU or sigmoid, with every δ and
+  gradient from autograd, and `sgd_step`.
+- The D.10 film, Backpropagation through a small network
+  (`gallery/d10_backprop_mlp.py`), and its notebook.
 - `TorchLinearMapScene.show_eigenvectors`: a dashed line for each real
   eigenvector, labelled with its eigenvalue. For complex eigenvalues it says
   why there is nothing to draw.

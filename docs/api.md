@@ -35,6 +35,13 @@ The public API is what each module lists in `__all__`.
 .. autoclass:: manim_torch.GraphBox
 ```
 
+## Drawing a network
+
+```{eval-rst}
+.. autoclass:: manim_torch.MLPDiagram
+   :members: edge, forward_animation, backward_animation, gradient_edges, weight_edges, show_labels, hide_labels
+```
+
 ## Moving the plane
 
 ```{eval-rst}
@@ -116,5 +123,12 @@ every result is checked against PyTorch in the tests.
 
 ```{eval-rst}
 .. automodule:: manim_torch.core.eigen
+   :members:
+```
+
+## Small networks
+
+```{eval-rst}
+.. automodule:: manim_torch.core.mlp
    :members:
 ```

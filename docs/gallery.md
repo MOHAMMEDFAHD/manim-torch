@@ -11,6 +11,7 @@ and its subtitles are saved next to the video as a WebVTT caption file.
 | L.03 | A matrix as a linear map | `gallery/l03_linear_map.py` | `notebooks/l03_linear_map.ipynb` |
 | L.13 | Eigenvalues and eigenvectors | `gallery/l13_eigen.py` | `notebooks/l13_eigen.ipynb` |
 | D.08 | Reverse-mode differentiation | `gallery/d08_reverse_mode.py` | `notebooks/d08_reverse_mode.ipynb` |
+| D.10 | Backpropagation through a small network | `gallery/d10_backprop_mlp.py` | `notebooks/d10_backprop_mlp.ipynb` |
 
 ## Render a film
 

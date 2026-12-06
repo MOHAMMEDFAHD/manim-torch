@@ -8,9 +8,8 @@ broadcasting actually stretch? Where do gradients go on the way back?
 manim-torch draws these things, and every number you see on screen comes
 from PyTorch itself when the scene renders.
 
-> **Status:** in development, not released yet. Five of the six films
-> render, each with a Colab notebook: T.04, T.08, D.08, L.03 and L.13.
-> D.10 comes next.
+> **Status:** in development, not released yet. All six films render, each
+> with a Colab notebook: T.04, T.08, D.08, L.03, L.13 and D.10.
 
 ## What it will show first
 

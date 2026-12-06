@@ -68,3 +68,20 @@ can't tell apart. `TorchLinearMapScene` uses the theme's `i_hat_color` (sky
 blue) and `j_hat_color` (orange) instead, and gives the columns of a matrix
 the same colours, so the link between ĵ and the second column holds. Labels
 always say which is which too.
+
+## D10. One example, cross-entropy, for networks (M4)
+
+`mlp_trace` and `MLPDiagram` follow one example through the network, so
+each neuron holds one number that can be written inside it. The loss is
+cross-entropy against one class, the case the D.10 film teaches. Batches are
+covered in the D.10 notebook, where δ is divided by the batch size and
+`∂L/∂W = Δᵀ X`. The supported layers are `nn.Linear` with tanh, ReLU or
+sigmoid; anything else raises an error instead of being drawn wrong. A layer
+may have at most 8 neurons, so every number stays readable.
+
+## D11. Equations as text, not LaTeX (M4)
+
+The D.10 storyboard suggested `MathTex` lines with `TransformMatchingTex`.
+The films use `Text` with Unicode (δ², a¹ᵀ, ⊙) instead, so neither the films
+nor the notebooks need a LaTeX install, which keeps Colab setup fast. The
+current line lights up while the diagram shows that step.
