@@ -14,5 +14,6 @@ does.
 
 gallery
 api
+trace_schema
 decisions
 ```

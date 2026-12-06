@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MOHAMMEDFAHD/manim-torch/trace_schema.json",
+  "title": "manim-torch trace",
+  "description": "Every value a manim-torch film shows, as written by manim_torch.core.trace.export_trace.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "film_id",
+    "torch_version",
+    "manim_torch_version",
+    "objects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "manim-torch/trace"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "film_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "torch_version": {
+      "type": "string"
+    },
+    "manim_torch_version": {
+      "type": "string"
+    },
+    "objects": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
+    }
+  },
+  "$defs": {
+    "real": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "enum": [
+            "nan",
+            "inf",
+            "-inf"
+          ]
+        }
+      ]
+    },
+    "scalar": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/real"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/real"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "nested_values": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nested_values"
+          }
+        }
+      ],
+      "description": "Nested lists shaped like the tensor. For a complex dtype each leaf is [real, imaginary]; read dtype to tell."
+    },
+    "nested_text": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nested_text"
+          }
+        }
+      ]
+    },
+    "tensor": {
+      "type": "object",
+      "required": [
+        "kind",
+        "shape",
+        "stride",
+        "storage_offset",
+        "dtype",
+        "values",
+        "display"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "tensor"
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "stride": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "storage_offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "values": {
+          "$ref": "#/$defs/nested_values"
+        },
+        "display": {
+          "$ref": "#/$defs/nested_text"
+        }
+      }
+    },
+    "number": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value",
+        "display"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "number"
+        },
+        "value": {
+          "$ref": "#/$defs/scalar"
+        },
+        "display": {
+          "type": "string"
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "none": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "none"
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "kind",
+        "nodes",
+        "edges"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "graph"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "inputs",
+              "grad_fn",
+              "value",
+              "grad"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string"
+              },
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "grad_fn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/tensor"
+              },
+              "grad": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/tensor"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "kind",
+        "type",
+        "parameters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "module"
+        },
+        "type": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/tensor"
+          }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "kind",
+        "type",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "record"
+        },
+        "type": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "list"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/tensor"
+        },
+        {
+          "$ref": "#/$defs/number"
+        },
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/none"
+        },
+        {
+          "$ref": "#/$defs/graph"
+        },
+        {
+          "$ref": "#/$defs/module"
+        },
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "$ref": "#/$defs/list"
+        }
+      ]
+    }
+  }
+}

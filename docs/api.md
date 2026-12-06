@@ -132,3 +132,10 @@ every result is checked against PyTorch in the tests.
 .. automodule:: manim_torch.core.mlp
    :members:
 ```
+
+## Trace files
+
+```{eval-rst}
+.. automodule:: manim_torch.core.trace
+   :members:
+```
