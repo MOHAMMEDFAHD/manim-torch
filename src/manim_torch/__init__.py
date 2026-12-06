@@ -18,6 +18,7 @@ from manim_torch.theme import Theme, get_theme, set_theme
 if TYPE_CHECKING:
     from manim_torch.core.recorder import OpRecorder
     from manim_torch.mobjects import (
+        CodePanel,
         CompGraph,
         GraphBox,
         MemoryRibbon,
@@ -33,6 +34,7 @@ if TYPE_CHECKING:
 __version__ = "0.0.1.dev0"
 
 __all__ = [
+    "CodePanel",
     "CompGraph",
     "GraphBox",
     "MLPDiagram",
@@ -51,6 +53,7 @@ __all__ = [
 ]
 
 _DRAWINGS = (
+    "CodePanel",
     "CompGraph",
     "GraphBox",
     "MLPDiagram",
