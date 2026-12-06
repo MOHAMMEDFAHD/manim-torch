@@ -12,6 +12,8 @@ the drawing layers turn into shapes:
   operations a block of PyTorch code runs, as a graph.
 - :mod:`~manim_torch.core.graph_layout`: where each node of that graph sits.
 - :mod:`~manim_torch.core.linear_map`: what a 2 x 2 matrix does to the plane.
+- :mod:`~manim_torch.core.eigen`: the vectors a 2 x 2 matrix keeps on their
+  own line, and how much it stretches them.
 
 Rule: nothing in ``manim_torch.core`` may import ``manim``. The test
 ``tests/core/test_import_rule.py`` enforces it.
