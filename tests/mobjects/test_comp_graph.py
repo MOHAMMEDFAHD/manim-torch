@@ -139,3 +139,26 @@ def test_a_lone_leaf_has_nothing_to_animate():
     with OpRecorder(names={"a": a}) as rec:
         torch.zeros(1)
     assert isinstance(CompGraph(rec.graph).forward_tokens(), Wait)
+
+
+def test_drawings_can_be_copied():
+    # Manim copies mobjects for FadeOut, Transform and more.
+    graph, y = d08_graph()
+    graph.backward(y)
+    drawing = CompGraph(graph)
+    twin = drawing.copy()
+    assert twin.box("x").node is drawing.box("x").node
+    assert twin.grad_label("x").text == drawing.grad_label("x").text
+
+
+def test_dots_and_labels_follow_a_moved_and_scaled_drawing():
+    graph, y = d08_graph()
+    graph.backward(y)
+    drawing = CompGraph(graph).scale(1.5).shift([1.0, -0.5, 0.0])
+    move = drawing.forward_tokens().animations[0].animations[0]
+    move.begin()
+    move.interpolate(1 - 1e-9)
+    heads = [a.get_end() for (_, e), a in drawing.arrows.items() if e == 2]
+    assert any(np.allclose(move.mobject.get_center(), p, atol=0.05) for p in heads)
+    plain_label = CompGraph(graph).grad_label("x")
+    assert np.isclose(drawing.grad_label("x").height, plain_label.height * 1.5)

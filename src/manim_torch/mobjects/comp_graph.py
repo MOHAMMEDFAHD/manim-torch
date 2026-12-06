@@ -147,11 +147,11 @@ class CompGraph(VGroup):
         self._paths: dict[tuple[int, int], VMobject] = {}
         for edge in graph.edges:
             self.arrows[edge], self._paths[edge] = self._arrow_for(*edge)
-        self.add(*self.arrows.values(), *self.boxes.values())
-        shift = ORIGIN - self.get_center()
+        # The paths the dots travel along are hidden parts of the drawing, so
+        # they move and scale with it.
+        hidden_paths = VGroup(*self._paths.values()).set_stroke(opacity=0)
+        self.add(hidden_paths, *self.arrows.values(), *self.boxes.values())
         self.move_to(ORIGIN)
-        for path in self._paths.values():
-            path.shift(shift)
 
     def _arrow_for(self, start: int, end: int) -> tuple[TipableVMobject, VMobject]:
         # Returns the arrow and the bare path the tokens travel along.
@@ -238,7 +238,8 @@ class CompGraph(VGroup):
             font_size=self.theme.label_size,
             color=self.theme.gradient_color,
         )
-        return label.next_to(box.frame, DOWN, buff=0.12)
+        scale = box.frame.width / BOX_WIDTH  # follow the drawing if it was scaled
+        return label.scale(scale).next_to(box.frame, DOWN, buff=0.12 * scale)
 
     def _tokens(self, backward: bool, color: str, run_time: float) -> Animation:
         columns = sorted({self.layout.column[end] for _, end in self.graph.edges})
