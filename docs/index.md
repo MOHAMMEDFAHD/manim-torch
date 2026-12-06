@@ -1,12 +1,12 @@
 # manim-torch
 
-A Manim Community plugin that animates what happens inside PyTorch: tensor
+Animations of what PyTorch does inside, made with Manim Community: tensor
 memory and views, broadcasting, reductions, linear maps and autograd. Every
-number on screen is computed by PyTorch when the scene renders.
+number on screen comes from PyTorch itself when the scene renders.
 
 ```{note}
-manim-torch is in development and has not been released yet. These pages grow
-with each milestone.
+manim-torch is in development and not released yet. These pages grow as it
+does.
 ```
 
 ```{toctree}
