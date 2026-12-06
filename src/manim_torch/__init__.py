@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from manim_torch.mobjects import (
         MemoryRibbon,
         RibbonCell,
+        ShapeBadge,
         TensorCell,
         TensorGrid,
         ViewLink,
@@ -29,6 +30,7 @@ __version__ = "0.0.1.dev0"
 __all__ = [
     "MemoryRibbon",
     "RibbonCell",
+    "ShapeBadge",
     "TensorCell",
     "TensorGrid",
     "Theme",
@@ -38,7 +40,7 @@ __all__ = [
     "set_theme",
 ]
 
-_DRAWINGS = ("MemoryRibbon", "RibbonCell", "TensorCell", "TensorGrid", "ViewLink")
+_DRAWINGS = ("MemoryRibbon", "RibbonCell", "ShapeBadge", "TensorCell", "TensorGrid", "ViewLink")
 
 
 def __getattr__(name: str) -> Any:
