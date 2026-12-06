@@ -11,6 +11,21 @@ The public API is what each module lists in `__all__`.
 .. autoclass:: manim_torch.TensorCell
 ```
 
+## Drawing memory
+
+```{eval-rst}
+.. autoclass:: manim_torch.MemoryRibbon
+   :members: cell, pointer_to
+
+.. autoclass:: manim_torch.RibbonCell
+
+.. autoclass:: manim_torch.ViewLink
+   :members: tensor, rewire
+
+.. autoclass:: manim_torch.ShapeBadge
+   :members: refresh
+```
+
 ## Theme
 
 ```{eval-rst}

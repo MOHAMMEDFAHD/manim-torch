@@ -16,16 +16,34 @@ from typing import TYPE_CHECKING, Any
 from manim_torch.theme import Theme, get_theme, set_theme
 
 if TYPE_CHECKING:
-    from manim_torch.mobjects import TensorCell, TensorGrid
+    from manim_torch.mobjects import (
+        MemoryRibbon,
+        RibbonCell,
+        ShapeBadge,
+        TensorCell,
+        TensorGrid,
+        ViewLink,
+    )
 
 __version__ = "0.0.1.dev0"
 
-__all__ = ["TensorCell", "TensorGrid", "Theme", "__version__", "get_theme", "set_theme"]
+__all__ = [
+    "MemoryRibbon",
+    "RibbonCell",
+    "ShapeBadge",
+    "TensorCell",
+    "TensorGrid",
+    "Theme",
+    "ViewLink",
+    "__version__",
+    "get_theme",
+    "set_theme",
+]
 
-_LAZY = {"TensorCell": "manim_torch.mobjects", "TensorGrid": "manim_torch.mobjects"}
+_DRAWINGS = ("MemoryRibbon", "RibbonCell", "ShapeBadge", "TensorCell", "TensorGrid", "ViewLink")
 
 
 def __getattr__(name: str) -> Any:
-    if name in _LAZY:
-        return getattr(import_module(_LAZY[name]), name)
+    if name in _DRAWINGS:
+        return getattr(import_module("manim_torch.mobjects"), name)
     raise AttributeError(f"module 'manim_torch' has no attribute {name!r}")

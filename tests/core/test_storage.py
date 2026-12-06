@@ -8,6 +8,7 @@ from manim_torch.core.storage import (
     shares_storage,
     storage_map,
     storage_values,
+    summarize_layout,
 )
 
 
@@ -123,3 +124,28 @@ def test_one_to_one_matches_a_direct_count(base_and_view):
 @given(shapes())
 def test_contiguous_strides_match_pytorch(shape):
     assert contiguous_strides(shape) == torch.empty(shape).stride()
+
+
+def test_summary_of_a_transposed_slice():
+    t = torch.arange(12, dtype=torch.int32).reshape(3, 4)[1:].T
+    summary = summarize_layout(t)
+    assert summary.shape == (4, 2)
+    assert summary.strides == (1, 4)
+    assert summary.offset == 4
+    assert summary.dtype == "int32"
+    assert not summary.is_contiguous
+
+
+def test_summary_text_writes_one_element_tuples_like_python():
+    assert "shape (5,)   stride (1,)" in summarize_layout(torch.zeros(5)).text()
+    assert "shape ()" in summarize_layout(torch.tensor(1.0)).text()
+
+
+@given(strided_views())
+def test_summary_matches_pytorch(base_and_view):
+    _, view = base_and_view
+    summary = summarize_layout(view)
+    assert summary.shape == tuple(view.shape)
+    assert summary.strides == view.stride()
+    assert summary.offset == view.storage_offset()
+    assert summary.is_contiguous == view.is_contiguous()

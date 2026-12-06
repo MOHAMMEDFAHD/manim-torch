@@ -7,6 +7,13 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `MemoryRibbon`: the flat storage behind a tensor, with addresses, the
+  cells a view skips drawn dim, and an arrow at the storage offset.
+- `ViewLink`: a wire from every element of a view to the storage cell it
+  reads, so `t.T`, slices and `expand` can be seen sharing memory.
+- `ShapeBadge`: shape, strides, offset, dtype and contiguity in one line,
+  following a tensor as a scene changes it.
+- `core.storage.summarize_layout`, the data behind `ShapeBadge`.
 - `TensorGrid`: draws a tensor of any rank as cells, with its values, axis
   arrows, a highlight animation and an animation for new values. Large
   tensors become a heat map with a caption.

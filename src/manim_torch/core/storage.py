@@ -21,11 +21,13 @@ import torch
 from manim_torch.core.layout import normalize_index
 
 __all__ = [
+    "LayoutSummary",
     "StorageMap",
     "contiguous_strides",
     "shares_storage",
     "storage_map",
     "storage_values",
+    "summarize_layout",
 ]
 
 
@@ -74,6 +76,53 @@ class StorageMap:
     def elements_at(self, address: int) -> tuple[tuple[int, ...], ...]:
         """Return the indices of all elements stored at ``address`` (none, one, or several)."""
         return tuple(index for index, a in self.addresses if a == address)
+
+
+@dataclass(frozen=True)
+class LayoutSummary:
+    """The facts about a tensor's memory layout that a badge shows."""
+
+    shape: tuple[int, ...]
+    strides: tuple[int, ...]
+    offset: int
+    dtype: str
+    """The dtype without the ``torch.`` prefix, such as ``float32``."""
+    is_contiguous: bool
+
+    def text(self) -> str:
+        """Return the summary as one line of text.
+
+        Example:
+            >>> summarize_layout(torch.zeros(2, 3).T).text()
+            'shape (3, 2)   stride (1, 3)   offset 0   float32   not contiguous'
+        """
+        contiguous = "contiguous" if self.is_contiguous else "not contiguous"
+        return (
+            f"shape {_tuple(self.shape)}   stride {_tuple(self.strides)}   "
+            f"offset {self.offset}   {self.dtype}   {contiguous}"
+        )
+
+
+def summarize_layout(tensor: torch.Tensor) -> LayoutSummary:
+    """Read a tensor's shape, strides, offset, dtype and contiguity.
+
+    Example:
+        >>> summarize_layout(torch.arange(6)[2:]).offset
+        2
+    """
+    _check_plain_strided(tensor)
+    return LayoutSummary(
+        shape=tuple(int(n) for n in tensor.shape),
+        strides=tuple(int(s) for s in tensor.stride()),
+        offset=int(tensor.storage_offset()),
+        dtype=str(tensor.dtype).removeprefix("torch."),
+        is_contiguous=tensor.is_contiguous(),
+    )
+
+
+def _tuple(values: tuple[int, ...]) -> str:
+    # (3,) for one element, like Python writes it.
+    return f"({values[0]},)" if len(values) == 1 else str(values)
 
 
 def storage_map(tensor: torch.Tensor) -> StorageMap:

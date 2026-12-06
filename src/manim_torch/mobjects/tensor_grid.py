@@ -27,6 +27,7 @@ from manim import (
 
 from manim_torch.core.format import fmt
 from manim_torch.core.layout import GridLayout, grid_layout, normalize_index
+from manim_torch.mobjects._cells import cell_labels
 from manim_torch.theme import Theme, get_theme
 
 __all__ = ["TensorCell", "TensorGrid"]
@@ -84,7 +85,10 @@ class TensorGrid(VGroup):
         if tensor.numel() == 0:
             raise ValueError(f"the tensor has shape {tuple(tensor.shape)} and no elements to draw")
         self.theme = theme or get_theme()
+        self.tensor = tensor
+        """The tensor as given, kept for its strides and storage (see ViewLink)."""
         self.values = tensor.detach().cpu().clone()
+        """A copy of the values, read once; this is what the cells show."""
         self.layout: GridLayout = grid_layout(self.values.shape)
         self.is_heat_map = self.values.numel() > self.theme.max_cells
         self.show_values = show_values and not self.is_heat_map
@@ -97,8 +101,12 @@ class TensorGrid(VGroup):
         self._cells: list[TensorCell] = []
         for index, square, label in zip(indices, squares, labels, strict=True):
             cell = TensorCell(index, square, label)
-            # Deeper layers sit behind the front one.
+            # Deeper layers sit behind the front one. Numbers sit two levels
+            # above their cell, so wires drawn at level 1 (ViewLink) pass
+            # under them.
             cell.set_z_index(-_block(index))
+            if label is not None:
+                label.set_z_index(2 - _block(index))
             self._cells.append(cell)
         self.cells = VGroup(*self._cells)
         """All cells, in row-major order of the tensor's elements."""
@@ -197,6 +205,7 @@ class TensorGrid(VGroup):
             raise ValueError(
                 f"the grid shows shape {self.shape}; the new tensor has shape {tuple(tensor.shape)}"
             )
+        self.tensor = tensor
         self.values = tensor.detach().cpu().clone()
         changes: list[Animation] = []
         if self.is_heat_map:
@@ -233,20 +242,8 @@ class TensorGrid(VGroup):
     def _make_labels(
         self, indices: Sequence[Sequence[int]], squares: Sequence[Rectangle]
     ) -> list[Text]:
-        t = self.theme
-        labels = [
-            Text(self.text(*index), font=t.font, font_size=t.font_size, color=t.text_color)
-            for index in indices
-        ]
-        # One size for every number in the grid: shrink them all together if
-        # the widest one does not fit its cell.
-        widest = max(label.width for label in labels)
-        if widest > t.cell_size * 0.85:
-            factor = t.cell_size * 0.85 / widest
-            for label in labels:
-                label.scale(factor)
-        for index, label, square in zip(indices, labels, squares, strict=True):
-            label.move_to(square.get_center())
+        labels = cell_labels([self.text(*index) for index in indices], squares, self.theme)
+        for index, label in zip(indices, labels, strict=True):
             # Numbers of the layers behind would peek out at the edges.
             if _block(index) > 0:
                 label.set_opacity(0)
