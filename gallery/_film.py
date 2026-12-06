@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from manim import DOWN, UL, FadeIn, FadeOut, Scene, Text
+from manim import DOWN, UL, BackgroundRectangle, FadeIn, FadeOut, Scene, Text, VGroup, VMobject
 
 from manim_torch import get_theme
 
@@ -26,12 +26,14 @@ class Film(Scene):
     title = ""
 
     def setup(self) -> None:
+        super().setup()  # lets a film also be, say, a TorchLinearMapScene
         self.captions: list[tuple[float, str]] = []
-        self._subtitle: Text | None = None
+        self._subtitle: VGroup | None = None
         theme = get_theme()
         if self.title:
             heading = Text(self.title, font=theme.font, font_size=24, color=theme.muted_text_color)
-            self.add(heading.to_corner(UL, buff=0.35))
+            # Foreground mobjects stay on top, even of a plane that moves.
+            self.add_foreground_mobjects(self.backed(heading.to_corner(UL, buff=0.35)))
 
     def say(self, words: str, run_time: float = 0.6) -> None:
         """Show ``words`` as the subtitle, replacing the one before.
@@ -43,13 +45,23 @@ class Film(Scene):
         if new.width > 12.5:
             new.scale_to_fit_width(12.5)
         new.to_edge(DOWN, buff=0.3)
+        backed = self.backed(new)
         self.captions.append((self.renderer.time, words))
         if self._subtitle is None:
-            self.play(FadeIn(new), run_time=run_time)
+            self.play(FadeIn(backed), run_time=run_time)
         else:
-            self.play(FadeOut(self._subtitle), FadeIn(new), run_time=run_time)
-        self._subtitle = new
+            self.remove_foreground_mobjects(self._subtitle)
+            self.play(FadeOut(self._subtitle), FadeIn(backed), run_time=run_time)
+        self._subtitle = backed
+        self.add_foreground_mobjects(backed)
         self.wait(len(words.split()) * SECONDS_PER_WORD + LOOK_TIME)
+
+    @staticmethod
+    def backed(mob: VMobject, buff: float = 0.1) -> VGroup:
+        """Put a dark box behind ``mob`` so it stays readable over a grid."""
+        theme = get_theme()
+        box = BackgroundRectangle(mob, color=theme.background_color, fill_opacity=0.85, buff=buff)
+        return VGroup(box, mob)
 
     def tear_down(self) -> None:
         movie = getattr(self.renderer.file_writer, "movie_file_path", None)
