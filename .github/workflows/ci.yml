@@ -85,8 +85,8 @@ jobs:
         run: pytest --nbmake notebooks
 
   wheel:
-    # The wheel is saved with each run, so it can be uploaded to Colab while
-    # the repository is private.
+    # The wheel is saved with each run, so unreleased changes can be tried on
+    # Colab by uploading it (see notebooks/README.md).
     name: Wheel
     runs-on: ubuntu-latest
     steps:

@@ -6,11 +6,6 @@ subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
 your own version.
 
-```{note}
-The Colab links work once the repository is public. Until then, see
-`notebooks/README.md` for running them with a wheel.
-```
-
 ## T.04 Strides and memory layout
 
 ![T.04 Strides and memory layout](_static/gallery/t04_strides.gif)
