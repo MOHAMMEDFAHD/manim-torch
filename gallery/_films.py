@@ -1,0 +1,37 @@
+"""The films in the gallery: module, scene class and numbers function for each.
+
+Used by ``scripts/build_web.py`` and the tests, so every film is built and
+checked the same way.
+"""
+
+from __future__ import annotations
+
+import importlib
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass(frozen=True)
+class FilmEntry:
+    """Where one film lives."""
+
+    film_id: str
+    module: str
+    scene: str
+    numbers: str
+
+    def load(self) -> tuple[type[Any], Callable[[], dict[str, Any]]]:
+        """Import the film's module and return its scene class and numbers function."""
+        module = importlib.import_module(self.module)
+        return getattr(module, self.scene), getattr(module, self.numbers)
+
+
+FILMS = (
+    FilmEntry("t04_strides", "t04_strides", "StridesFilm", "t04_numbers"),
+    FilmEntry("t08_broadcasting", "t08_broadcasting", "BroadcastingFilm", "t08_numbers"),
+    FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
+    FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
+    FilmEntry("d08_reverse_mode", "d08_reverse_mode", "ReverseModeFilm", "d08_numbers"),
+    FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
+)

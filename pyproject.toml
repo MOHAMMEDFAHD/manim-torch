@@ -84,7 +84,7 @@ convention = "google"
 "notebooks/**" = ["F401", "F403", "F405", "E501", "B905", "D"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["manim_torch", "_film"]
+known-first-party = ["manim_torch", "_film", "_films"]
 
 [tool.mypy]
 mypy_path = "src"
