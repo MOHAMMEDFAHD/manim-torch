@@ -7,6 +7,12 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- The first film, T.04 Strides and memory layout (`gallery/t04_strides.py`):
+  finding `x[1, 2, 3]` in memory with its strides, what each stride counts,
+  and the same tensor in `channels_last` order. Subtitles are saved as a
+  WebVTT caption file next to the video.
+- `TensorGrid(..., layers="side_by_side")` puts the layers of a 3-D tensor in
+  a row, so every number is visible.
 - `MemoryRibbon`: the flat storage behind a tensor, with addresses, the
   cells a view skips drawn dim, and an arrow at the storage offset.
 - `ViewLink`: a wire from every element of a view to the storage cell it

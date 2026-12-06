@@ -76,6 +76,11 @@ convention = "google"
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
 "examples/**" = ["D", "F403", "F405"]
+# Films write maths symbols such as × on purpose.
+"gallery/**" = ["RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["manim_torch", "_film"]
 
 [tool.mypy]
 mypy_path = "src"

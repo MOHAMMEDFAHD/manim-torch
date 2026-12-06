@@ -12,6 +12,7 @@ does.
 ```{toctree}
 :maxdepth: 2
 
+gallery
 api
 decisions
 ```
