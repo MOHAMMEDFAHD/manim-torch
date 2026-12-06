@@ -28,6 +28,7 @@ def test_film_runs_and_says_what_pytorch_computed():
         film = LinearMapFilm()
         film.render()
     words = " ".join(w for _, w in film.captions)
+    assert film.poster is not None
     assert "= (3, 1). That is A @ x." in words
     assert "rotation by 90 degrees. det = 1" in words
     assert "The rank is 1" in words

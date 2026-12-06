@@ -144,6 +144,7 @@ class LinearMapFilm(Film, TorchLinearMapScene):
             f"So x lands on {fmt(x[0])}·{point(first)} + {fmt(x[1])}·{point(second)} "
             f"= {point(total)}. That is A @ x."
         )
+        self.mark_poster()
         self.play(FadeOut(dashed, dot, label))
         self.undo_last()
 

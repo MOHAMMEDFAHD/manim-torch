@@ -157,6 +157,7 @@ class EigenFilm(Film, TorchLinearMapScene):
             f"{len(stayers)} arrows stayed on their lines. "
             "Those lines are the eigenvector directions of A."
         )
+        self.mark_poster()
         q, w = eigen.vectors, eigen.values
         self.say(f"Along {point(q[:, 1])}, A stretches every arrow by λ = {fmt(w[1])}.")
         self.say(

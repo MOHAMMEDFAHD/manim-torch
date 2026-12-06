@@ -38,6 +38,7 @@ def test_film_runs_and_says_what_pytorch_computed():
         film = EigenFilm()
         film.render()
     words = " ".join(w for _, w in film.captions)
+    assert film.poster is not None
     assert "4 arrows stayed on their lines" in words
     assert "λ = 3" in words
     assert "1 + 3 = 4" in words

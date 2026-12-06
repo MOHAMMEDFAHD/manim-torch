@@ -37,6 +37,7 @@ def test_film_runs_and_says_what_pytorch_computed():
         film = BackpropFilm()
         film.render()
     words = " ".join(w for _, w in film.captions)
+    assert film.poster is not None
     assert "x = (1.54, -0.293, -2.18)" in words
     assert "-log 0.415 = 0.879" in words
     assert "(-0.585) × (-0.943) = 0.551" in words  # noqa: RUF001

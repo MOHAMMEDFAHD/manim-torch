@@ -27,7 +27,7 @@ The video and its `.vtt` captions are written under `media/videos/`.
 ## Build the files for the website
 
 `scripts/build_web.py` renders every film and writes what the project website
-needs into `web/<film_id>/`: `video.mp4`, `poster.png` (the last frame),
+needs into `web/<film_id>/`: `video.mp4`, `poster.png` (the moment the film marks with `mark_poster()`),
 `captions.vtt` and `trace.json` (every value the film shows, see
 [Trace files](trace_schema.md)). It also writes `web/index.json`, which lists
 the films.

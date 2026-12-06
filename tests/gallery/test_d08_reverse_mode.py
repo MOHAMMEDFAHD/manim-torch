@@ -35,6 +35,7 @@ def test_film_runs_and_says_what_pytorch_computed():
         film = ReverseModeFilm()
         film.render()
     words = " ".join(w for _, w in film.captions)
+    assert film.poster is not None
     assert "sin(6) = -0.279" in words
     assert "cos(6) = 0.96" in words
     assert "1 + 2.88 = 3.88" in words

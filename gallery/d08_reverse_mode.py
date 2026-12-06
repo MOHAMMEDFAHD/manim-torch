@@ -163,6 +163,7 @@ class ReverseModeFilm(Film):
             f"x is used twice, so its two gradients add up: "
             f"{fmt(n['add_to_x'])} + {fmt(n['mul_to_x'])} = {fmt(g.box('x').node.grad)}."
         )
+        self.mark_poster()
         self.say("One pass from y back to the start gave the gradient for every input.")
 
     def code(self, n: dict[str, Any], formula: Text) -> None:

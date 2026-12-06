@@ -218,6 +218,7 @@ class BackpropFilm(Film):
             f"The biggest here: {factor(l2.delta[i])} × {factor(l1.a[j])} "
             f"= {fmt(l2.weight_grad[i, j])}."
         )
+        self.mark_poster()
         self.play(FadeOut(label), Transform(net.edges[1], net.weight_edges(1)))
 
         self.focus(7)

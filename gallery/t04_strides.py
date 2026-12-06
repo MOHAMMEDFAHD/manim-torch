@@ -133,6 +133,7 @@ class StridesFilm(Film):
         )
         self.play(FadeOut(sum_text), FadeIn(final), Create(wire))
         self.say(f"x[{i0}, {i1}, {i2}] is {fmt(n['value'])}, stored at address {n['address']}.")
+        self.mark_poster()
 
         # 4. What each stride counts.
         # The formula has done its job; clear the space above the ribbon.

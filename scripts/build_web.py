@@ -3,7 +3,7 @@
 For each film in the gallery this writes ``<out>/<film_id>/``:
 
 - ``video.mp4``: the film, at 1080p unless ``--quality`` says otherwise
-- ``poster.png``: the film's last frame
+- ``poster.png``: the moment the film marks with ``mark_poster()``, or its last frame
 - ``captions.vtt``: the subtitles, timed to the video
 - ``trace.json``: every value the film shows, as described in docs/trace_schema.md
 
@@ -65,7 +65,7 @@ def build_video(entry: FilmEntry, folder: Path, quality: str) -> dict[str, Any]:
         movie = Path(film.renderer.file_writer.movie_file_path)
         shutil.copyfile(movie, folder / "video.mp4")
         shutil.copyfile(movie.with_suffix(".vtt"), folder / "captions.vtt")
-        frame = film.renderer.get_frame()
+        frame = film.poster if film.poster is not None else film.renderer.get_frame()
         Image.fromarray(frame).convert("RGB").save(folder / "poster.png")
         height, width = frame.shape[:2]
         return {
@@ -73,6 +73,7 @@ def build_video(entry: FilmEntry, folder: Path, quality: str) -> dict[str, Any]:
             "width": width,
             "height": height,
             "duration": round(film.renderer.time, 3),
+            "poster_from": "marked" if film.poster is not None else "last_frame",
         }
 
 

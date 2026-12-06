@@ -205,6 +205,7 @@ class BroadcastingFilm(Film):
             f"Its strides are {stride}: stride 0 down the rows, so all 12 cells "
             f"read the same {n['b'].numel()} numbers."
         )
+        self.mark_poster()
 
         self.play(FadeIn(equals), FadeIn(out_grid))
         self.say("Each row of the result adds the same b. Nothing was copied to do it.")

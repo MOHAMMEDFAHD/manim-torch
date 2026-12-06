@@ -30,6 +30,7 @@ def test_film_runs_and_says_what_pytorch_computed():
         film = StridesFilm()
         film.render()
     words = [w for _, w in film.captions]
+    assert film.poster is not None
     n = t04_numbers()
     assert any(f"stored at address {n['address']}" in w for w in words)
     assert any(f"Its strides are {n['strides']}" in w for w in words)

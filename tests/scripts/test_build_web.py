@@ -38,6 +38,7 @@ def test_a_full_build_of_one_film(tmp_path):
     with Image.open(folder / "poster.png") as poster:
         assert poster.size == (film["width"], film["height"]) == (854, 480)
     assert film["title"].startswith("D.08")
+    assert film["poster_from"] == "marked"
     assert film["duration"] > 30
 
 

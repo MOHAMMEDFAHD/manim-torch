@@ -40,6 +40,7 @@ def test_film_runs_and_says_what_pytorch_computed():
         film = BroadcastingFilm()
         film.render()
     words = " ".join(w for _, w in film.captions)
+    assert film.poster is not None
     n = t08_numbers()
     assert f"The result has shape {n['plan'].result}" in words
     assert "b.grad is (4, 3, 4)" in words

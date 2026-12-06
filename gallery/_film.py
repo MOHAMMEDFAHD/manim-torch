@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from manim import DOWN, UL, BackgroundRectangle, FadeIn, FadeOut, Scene, Text, VGroup, VMobject
 
@@ -29,6 +30,7 @@ class Film(Scene):
         super().setup()  # lets a film also be, say, a TorchLinearMapScene
         self.captions: list[tuple[float, str]] = []
         self._subtitle: VGroup | None = None
+        self.poster: Any = None
         theme = get_theme()
         if self.title:
             heading = Text(self.title, font=theme.font, font_size=24, color=theme.muted_text_color)
@@ -55,6 +57,14 @@ class Film(Scene):
         self._subtitle = backed
         self.add_foreground_mobjects(backed)
         self.wait(len(words.split()) * SECONDS_PER_WORD + LOOK_TIME)
+
+    def mark_poster(self) -> None:
+        """Keep the frame on screen now as the film's poster image.
+
+        ``scripts/build_web.py`` saves it as ``poster.png``. A film that never
+        calls this gets its last frame instead.
+        """
+        self.poster = self.renderer.get_frame().copy()
 
     @staticmethod
     def backed(mob: VMobject, buff: float = 0.1) -> VGroup:
