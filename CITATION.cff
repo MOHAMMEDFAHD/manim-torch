@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use manim-torch in your work, please cite it as below."
+title: "manim-torch: animations of PyTorch internals for Manim Community"
+type: software
+authors:
+  - given-names: Mohammed
+    family-names: Fahd
+    email: mohammedalabrah@gmail.com
+license: MIT
+repository-code: "https://github.com/MOHAMMEDFAHD/manim-torch"
+keywords:
+  - manim
+  - pytorch
+  - visualization
+  - education
+  - autograd

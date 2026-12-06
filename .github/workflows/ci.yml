@@ -26,6 +26,20 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The package's own modules import neither PyTorch nor Manim yet, so the
+      # docs build installs it without dependencies to stay fast.
+      - run: pip install --no-deps -e . && pip install "sphinx>=8" "furo>=2024.8.6" "myst-parser>=4"
+      - name: Build documentation (warnings are errors)
+        run: sphinx-build -W --keep-going -b html docs docs/_build/html
+
   test:
     # Pull requests run the oldest and newest supported pair to save
     # Actions minutes; pushes to main and manual runs test every pair.

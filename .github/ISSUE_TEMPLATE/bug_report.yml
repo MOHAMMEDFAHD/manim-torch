@@ -1,0 +1,26 @@
+name: Bug report
+description: Something is drawn wrong, a number on screen is wrong, or the library fails.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Code to reproduce
+      description: The smallest scene or script that shows the problem.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `python -c "import manim, torch, manim_torch, sys; print(sys.version, manim.__version__, torch.__version__, manim_torch.__version__)"` and your operating system.
+    validations:
+      required: true

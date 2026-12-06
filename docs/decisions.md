@@ -32,3 +32,10 @@ monthly allowance of GitHub Actions minutes. Pull requests therefore test two
 pairs, the oldest (Python 3.11, PyTorch 2.14.1) and the newest (Python 3.13,
 PyTorch 2.15.0). Pushes to `main` and manual runs test all six pairs, so a
 problem with a middle pair is still caught before a release.
+
+## D6. Sphinx with MyST and Furo for documentation (M0)
+
+Manim Community documents itself with Sphinx and ships a directive that renders
+scenes into the pages, so manim-torch uses Sphinx too. Pages are written in
+Markdown through MyST, and Furo is the theme. CI builds the documentation with
+warnings treated as errors. Where it is hosted is decided at M5.
