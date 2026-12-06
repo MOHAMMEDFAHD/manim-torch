@@ -1,3 +1,5 @@
+import copy
+
 import pytest
 import torch
 from hypothesis import given
@@ -151,8 +153,17 @@ def test_random_chains_match_autograd(x0, w0, steps):
     rec.graph.backward(out)
     gx, gw = torch.autograd.grad(out, [x, w], allow_unused=True)
     by_name = {n.name: n for n in rec.graph}
-    assert by_name["x"].grad.item() == gx.item()
+    # Exactly equal, where nan (from exp overflowing) matches nan.
+    same = {"rtol": 0, "atol": 0, "equal_nan": True}
+    torch.testing.assert_close(by_name["x"].grad, gx, **same)
     if gw is None:
         assert "w" not in by_name  # w was never used, so it has no node
     else:
-        assert by_name["w"].grad.item() == gw.item()
+        torch.testing.assert_close(by_name["w"].grad, gw, **same)
+
+
+def test_deep_copies_share_the_nodes():
+    graph, *_ = record_d08()
+    copied = copy.deepcopy(graph)
+    assert copied is not graph
+    assert all(a is b for a, b in zip(copied, graph, strict=True))

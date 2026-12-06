@@ -57,6 +57,12 @@ class Node:
         """Whether the tensor came from outside the recorded block."""
         return not self.inputs and self.grad_fn is None
 
+    def __deepcopy__(self, memo: dict[int, Any]) -> Node:
+        # A node is a record of what happened, so a copy is the same record.
+        # PyTorch can't deep-copy a tensor in the middle of a graph, and Manim
+        # deep-copies drawings (and the nodes they hold) all the time.
+        return self
+
 
 @dataclass
 class Graph:
