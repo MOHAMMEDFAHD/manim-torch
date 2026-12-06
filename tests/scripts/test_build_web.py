@@ -39,6 +39,7 @@ def test_a_full_build_of_one_film(tmp_path):
         assert poster.size == (film["width"], film["height"]) == (854, 480)
     assert film["title"].startswith("D.08")
     assert film["poster_from"] == "marked"
+    assert 0 < film["poster_time"] < film["duration"]
     assert film["duration"] > 30
 
 

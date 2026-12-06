@@ -74,6 +74,9 @@ def build_video(entry: FilmEntry, folder: Path, quality: str) -> dict[str, Any]:
             "height": height,
             "duration": round(film.renderer.time, 3),
             "poster_from": "marked" if film.poster is not None else "last_frame",
+            "poster_time": round(
+                film.poster_time if film.poster_time is not None else film.renderer.time, 3
+            ),
         }
 
 

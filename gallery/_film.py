@@ -31,6 +31,7 @@ class Film(Scene):
         self.captions: list[tuple[float, str]] = []
         self._subtitle: VGroup | None = None
         self.poster: Any = None
+        self.poster_time: float | None = None
         theme = get_theme()
         if self.title:
             heading = Text(self.title, font=theme.font, font_size=24, color=theme.muted_text_color)
@@ -65,6 +66,7 @@ class Film(Scene):
         calls this gets its last frame instead.
         """
         self.poster = self.renderer.get_frame().copy()
+        self.poster_time = self.renderer.time
 
     @staticmethod
     def backed(mob: VMobject, buff: float = 0.1) -> VGroup:
