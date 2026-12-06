@@ -1,57 +1,76 @@
 # manim-torch
 
-A [Manim Community](https://www.manim.community/) plugin that animates what happens
-inside PyTorch: tensor memory and views, broadcasting, reductions, linear maps and
-autograd. Every number on screen is computed by PyTorch when the scene renders.
+Animations of what PyTorch does inside, made with
+[Manim Community](https://www.manim.community/).
 
-> **Status: in development (milestone M0, scaffold).** Nothing is released yet.
-> The first release, 0.1.0, will render six pilot films: T.04 strides, T.08
-> broadcasting, L.03 matrix as a linear map, L.13 eigenvectors, D.08 reverse mode
-> and D.10 backpropagation through a small MLP.
+How does a tensor sit in memory? Why does `t.T` cost nothing? What does
+broadcasting actually stretch? Where do gradients go on the way back?
+manim-torch draws these things, and every number you see on screen comes
+from PyTorch itself when the scene renders.
 
-## Design rules
+> **Status:** in development, not released yet. The tensor core is done
+> (milestone M1); the first drawings come next.
 
-1. Every number on screen comes from PyTorch at render time; the only change allowed
-   is display rounding by one function, `manim_torch.core.format.fmt`.
-2. All computation lives in `manim_torch.core`, which never imports Manim. Drawing
-   code only turns its results into shapes.
-3. Unsupported input raises a clear `ValueError` instead of drawing something
-   misleading.
+## What it will show first
+
+The first release, 0.1.0, comes with six short films:
+
+| ID | Topic |
+| --- | --- |
+| T.04 | Strides and memory layout |
+| T.08 | Broadcasting |
+| L.03 | A matrix as a linear map |
+| L.13 | Eigenvalues and eigenvectors |
+| D.08 | Reverse-mode differentiation |
+| D.10 | Backpropagation through a small network |
+
+## Three rules the code keeps
+
+1. Numbers come from PyTorch. The only change on the way to the screen is
+   rounding, done in one place: `manim_torch.core.format.fmt`.
+2. The maths lives in `manim_torch.core`, which never imports Manim. The
+   drawing code only turns its results into shapes.
+3. If the library can't draw something correctly, it says so with a clear
+   `ValueError` instead of drawing something wrong.
 
 ## Install
 
-Not on PyPI yet. The first release, 0.1.0, will be installable with
-`pip install manim-torch`.
-
-## Develop
-
-Requirements: Python 3.11–3.13, the system libraries Manim needs (Cairo, Pango,
-FFmpeg; see the [Manim installation guide](https://docs.manim.community/en/stable/installation.html)).
+Not on PyPI yet. Once 0.1.0 is out:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+pip install manim-torch
+```
+
+## Work on it
+
+You need Python 3.11 to 3.13 and the system libraries Manim uses (Cairo,
+Pango and FFmpeg; see the
+[Manim installation guide](https://docs.manim.community/en/stable/installation.html)).
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # on Windows: .venv\Scripts\activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e ".[dev]"
-ruff check . && ruff format --check .
-mypy
 pytest
 ```
 
-To check that Manim sees the plugin: `manim plugins --list` should list `manim_torch`.
+`manim plugins --list` should now show `manim_torch`. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the full set of checks.
 
 ## Roadmap
 
-| Milestone | Content |
+| Step | What it adds |
 | --- | --- |
-| M0 | Scaffold: packaging, CI, lint, type check |
-| M1 | Pure tensor core: layout, storage, broadcast, reduce, format |
-| M2 | Tensor mobjects; films and notebooks T.04, T.08 |
-| M3 | Autograd recorder and graph; film and notebook D.08 |
-| M4 | Linear-map scene and MLP diagram; L.03, L.13, D.10 |
-| M5 | Code panels, notebook CI, web trace export, docs |
+| M0 | Project setup and CI |
+| M1 | The tensor core: layout, storage, broadcasting, reductions |
+| M2 | Tensor drawings, and the T.04 and T.08 films |
+| M3 | Autograd, and the D.08 film |
+| M4 | Linear maps and a small network: L.03, L.13, D.10 |
+| M5 | Code panels, trace files and documentation |
 | M6 | Release 0.1.0 |
 
-Design choices are recorded in [docs/decisions.md](docs/decisions.md).
+Why things are built the way they are: [docs/decisions.md](docs/decisions.md).
 
 ## Licence
 

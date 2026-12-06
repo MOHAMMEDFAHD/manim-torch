@@ -1,19 +1,19 @@
 # Contributing to manim-torch
 
-Thank you for helping. This guide explains how to set up the project, how
-changes are made, and what a pull request needs before it is merged.
+Thanks for helping. This page covers setting up, making a change, and what
+a pull request needs before it's merged.
 
-The repository is private while the first release is prepared. Once it is
-public, everyone is welcome to open issues and pull requests.
+The repository is private until the first release. After that, anyone is
+welcome to open issues and pull requests.
 
 ## Ground rules
 
-Every change must keep the project's three design rules:
+Every change keeps the project's three rules:
 
 1. Every number on screen is computed by PyTorch at render time. Display
    rounding happens only in `manim_torch.core.format.fmt`.
 2. `manim_torch.core` never imports Manim. A test enforces this.
-3. Input the library cannot draw correctly raises a clear `ValueError`.
+3. If the library can't draw something correctly, it raises a clear `ValueError`.
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -44,19 +44,19 @@ mypy
 pytest
 ```
 
-Any function you add to `manim_torch.core` needs tests that compare its result
-with what PyTorch computes.
+If you add a function to `manim_torch.core`, test it against what PyTorch
+computes.
 
 ## Make a change
 
-1. Open an issue first for anything larger than a small fix, so the approach
-   can be agreed before you write code.
+1. For anything bigger than a small fix, open an issue first so we can agree
+   on the approach before you write code.
 2. Create a branch from `main` named after the kind of change:
    `feat/tensor-grid`, `fix/broadcast-error`, `docs/install-guide`.
 3. Keep each pull request to one change, and add a line to `CHANGELOG.md`
    under "Unreleased".
-4. Open the pull request. It is merged with **Squash and merge** once CI is
-   green and it has been reviewed.
+4. Open the pull request. Once CI is green and it's reviewed, it's merged
+   with **Squash and merge**.
 
 ## Commit messages
 
