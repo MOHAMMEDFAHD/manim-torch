@@ -50,3 +50,16 @@ def _prod(shape):
     for n in shape:
         out *= n
     return out
+
+
+@st.composite
+def broadcastable_shapes(draw, n: int = 2, max_rank: int = 4, max_size: int = 4):
+    """``n`` shapes that broadcast together: each drops leading dimensions of a
+    common result shape and turns some sizes into 1."""
+    result = draw(shapes(min_rank=0, max_rank=max_rank, max_size=max_size))
+    out = []
+    for _ in range(n):
+        keep = draw(st.integers(0, len(result)))
+        tail = result[len(result) - keep :]
+        out.append(tuple(1 if draw(st.booleans()) else size for size in tail))
+    return out
