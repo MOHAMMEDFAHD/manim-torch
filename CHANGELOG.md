@@ -7,6 +7,9 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Colab notebooks for T.04 and T.08 (`notebooks/`): check the ideas with
+  real PyTorch, then draw your own tensor. CI runs both top to bottom and
+  saves a wheel for Colab while the repository is private.
 - The T.08 Broadcasting film (`gallery/t08_broadcasting.py`): lining shapes up
   from the right, size-1 dims stretching with stride 0, gradients adding up
   over the stretched rows, and a case PyTorch refuses.
