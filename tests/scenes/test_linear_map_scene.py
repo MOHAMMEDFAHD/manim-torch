@@ -119,3 +119,45 @@ def test_matrix_columns_use_the_basis_colours():
             grid.cell(row, 1).square.get_fill_color().to_hex().lower() == theme.j_hat_color.lower()
         )
     assert [grid.cell(0, c).label.text for c in range(2)] == ["2", "1"]
+
+
+def test_eigen_lines_follow_eigh():
+    a = torch.tensor([[2.0, 1.0], [1.0, 2.0]])
+    seen = {}
+
+    def construct(scene):
+        seen["lines"] = scene.show_eigenvectors(a, length=5)
+
+    run(construct)
+    lines = seen["lines"]
+    _, q = torch.linalg.eigh(a.double())
+    assert [label[1].text for label in lines.labels] == ["λ=1", "λ=3"]  # Text drops spaces
+    for k, span in enumerate(lines.spans):
+        assert np.allclose(span.get_end()[:2], 5 * q[:, k].numpy(), atol=0.05)
+        assert np.allclose(span.get_start()[:2], -5 * q[:, k].numpy(), atol=0.05)
+
+
+def test_eigen_lines_stay_put_when_the_matrix_is_applied():
+    a = torch.tensor([[2.0, 1.0], [1.0, 2.0]])
+    seen = {}
+
+    def construct(scene):
+        lines = scene.show_eigenvectors(a)
+        v = lines.eigen.vectors[:, 1]
+        arrow = scene.add_torch_vector(v, animate=False)
+        scene.apply_torch_matrix(a)
+        tip_end = arrow.get_end()[:2]
+        seen["cross"] = tip_end[0] * v[1].item() - tip_end[1] * v[0].item()
+        seen["length"] = float(np.linalg.norm(tip_end))
+
+    run(construct)
+    assert abs(seen["cross"]) < 1e-6
+    assert seen["length"] == pytest.approx(3.0)
+
+
+def test_complex_eigenvalues_have_no_lines():
+    def construct(scene):
+        scene.show_eigenvectors(torch.tensor([[0.0, -1.0], [1.0, 0.0]]))
+
+    with pytest.raises(ValueError, match="complex"):
+        run(construct)

@@ -5,14 +5,41 @@ from __future__ import annotations
 from typing import Any
 
 import torch
-from manim import Arrow, LinearTransformationScene, Mobject, Transform
+from manim import (
+    Arrow,
+    BackgroundRectangle,
+    DashedLine,
+    LinearTransformationScene,
+    Mobject,
+    Text,
+    Transform,
+    VGroup,
+)
 from manim.typing import MappingFunction
 
+from manim_torch.core.eigen import Eigen2D, eigen_2d
+from manim_torch.core.format import fmt
 from manim_torch.core.linear_map import LinearMap2D, inverse_2d, linear_map_2d
 from manim_torch.mobjects.tensor_grid import TensorGrid
 from manim_torch.theme import Theme, get_theme
 
-__all__ = ["TorchLinearMapScene"]
+__all__ = ["EigenLines", "TorchLinearMapScene"]
+
+
+class EigenLines(VGroup):
+    """The lines a matrix keeps in place: one dashed line per real eigenvector.
+
+    Attributes:
+        eigen: The eigenvalues and eigenvectors, from :func:`~manim_torch.core.eigen.eigen_2d`.
+        spans: One dashed line through the origin per eigenvector.
+        labels: ``λ = ...`` next to each line, written with :func:`~manim_torch.core.format.fmt`.
+    """
+
+    def __init__(self, eigen: Eigen2D, spans: VGroup, labels: VGroup) -> None:
+        super().__init__(spans, labels)
+        self.eigen = eigen
+        self.spans = spans
+        self.labels = labels
 
 
 class TorchLinearMapScene(LinearTransformationScene):
@@ -124,6 +151,49 @@ class TorchLinearMapScene(LinearTransformationScene):
             coords, color=color or self.theme.highlight_color, animate=animate, **kwargs
         )
         return arrow
+
+    def show_eigenvectors(self, matrix: torch.Tensor, length: float = 7.0) -> EigenLines:
+        """Draw the line of each real eigenvector of ``matrix``, labelled with its eigenvalue.
+
+        ``matrix`` sends every vector on such a line back onto the same line,
+        stretched by the eigenvalue, so the lines don't move when the matrix
+        is applied. This returns the drawing; add or animate it yourself.
+
+        Args:
+            matrix: A real 2 x 2 tensor.
+            length: How far each dashed line reaches from the origin.
+
+        Raises:
+            ValueError: If the eigenvalues are complex, so no real vector
+                stays on its line (a rotation, for example).
+        """
+        eigen = eigen_2d(matrix)
+        if eigen.vectors is None:
+            values = ", ".join(fmt(v) for v in eigen.values)
+            raise ValueError(
+                f"the eigenvalues are complex ({values}), so no real vector stays on its line"
+            )
+        color = self.theme.highlight_color
+        spans, labels = VGroup(), VGroup()
+        for k in range(2):
+            v = eigen.vectors[:, k].tolist()
+            direction = [v[0], v[1], 0.0]
+            end = [length * c for c in direction]
+            spans.add(DashedLine([-c for c in end], end, color=color, stroke_width=3))
+            label = Text(
+                f"λ = {fmt(eigen.values[k])}",
+                font=self.theme.font,
+                font_size=self.theme.font_size,
+                color=color,
+            )
+            normal = [-direction[1], direction[0], 0.0]
+            spot = [2.6 * d + 0.35 * n for d, n in zip(direction, normal, strict=True)]
+            label.move_to((spot[0], spot[1], 0.0))
+            box = BackgroundRectangle(
+                label, color=self.theme.background_color, fill_opacity=0.85, buff=0.06
+            )
+            labels.add(VGroup(box, label))
+        return EigenLines(eigen, spans, labels)
 
     def matrix_mobject(self, matrix: torch.Tensor) -> TensorGrid:
         """Draw a 2 x 2 matrix as a grid, each column in its basis vector's colour.
