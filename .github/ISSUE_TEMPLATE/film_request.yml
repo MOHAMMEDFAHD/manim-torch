@@ -1,0 +1,50 @@
+name: Film request
+description: Ask for a film about one of the encyclopedia's concepts, or offer to make one.
+title: "Film: "
+labels: ["film"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each film explains one concept, with every number computed by PyTorch.
+        The six films in `gallery/` show the pattern, and
+        [Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html)
+        walks through the steps.
+  - type: input
+    id: concept
+    attributes:
+      label: Concept ID and name
+      description: For example "T.05 Views - reshape, transpose, permute".
+    validations:
+      required: true
+  - type: textarea
+    id: understand
+    attributes:
+      label: What a viewer should understand
+      description: Two or three sentences. What is the one idea the film must get across?
+    validations:
+      required: true
+  - type: textarea
+    id: pytorch
+    attributes:
+      label: PyTorch code
+      description: The calls the film is about, with the numbers you would use.
+      render: python
+  - type: checkboxes
+    id: drawings
+    attributes:
+      label: Drawings it could use
+      description: Tick the ones that fit. It's fine if the film needs a new one.
+      options:
+        - label: TensorGrid, MemoryRibbon, ViewLink, ShapeBadge (tensors and memory)
+        - label: CompGraph, OpRecorder (autograd)
+        - label: TorchLinearMapScene (2 x 2 matrices)
+        - label: MLPDiagram (small networks)
+        - label: CodePanel (code and its output)
+        - label: It needs a new drawing
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Making it
+      options:
+        - label: I'd like to make this film myself.

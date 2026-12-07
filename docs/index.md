@@ -11,6 +11,7 @@ for the six films and their notebooks.
 :maxdepth: 2
 
 gallery
+adding_a_film
 api
 trace_schema
 decisions

@@ -6,6 +6,18 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- A guide to adding a film (`docs/adding_a_film.md`), with a small example
+  film that the tests render.
+- A Film request issue form, a sharper bug form, and links to Discussions and
+  the security policy instead of blank issues.
+- A "Ways to help" section and the meaning of each label in `CONTRIBUTING.md`,
+  and a Contributing section in the README.
+
+### Changed
+- Pull requests now test every supported Python and PyTorch pair.
+- The notebooks hide pydub's harmless escape-sequence warnings on Python 3.13.
+
 ## [0.1.0] - 2026-12-07
 
 The first release. Every number a manim-torch scene shows comes from PyTorch

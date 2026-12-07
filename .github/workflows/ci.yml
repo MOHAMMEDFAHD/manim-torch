@@ -42,13 +42,14 @@ jobs:
         run: sphinx-build -W --keep-going -b html docs docs/_build/html
 
   test:
-    # Pull requests run the oldest and newest supported pair to save
-    # Actions minutes; pushes to main and manual runs test every pair.
+    # Every supported pair, on pull requests too (see decision D5).
     name: Test (Python ${{ matrix.python }}, PyTorch ${{ matrix.torch }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"python":"3.11","torch":"2.14.1"},{"python":"3.13","torch":"2.15.0"}]}' || '{"python":["3.11","3.12","3.13"],"torch":["2.14.1","2.15.0"]}') }}
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+        torch: ["2.14.1", "2.15.0"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

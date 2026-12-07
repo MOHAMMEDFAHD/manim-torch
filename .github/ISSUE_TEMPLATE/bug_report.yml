@@ -2,11 +2,22 @@ name: Bug report
 description: Something is drawn wrong, a number on screen is wrong, or the library fails.
 labels: ["bug"]
 body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - The library (pip install manim-torch)
+        - A film in gallery/
+        - A notebook
+        - The docs
+    validations:
+      required: true
   - type: textarea
     id: what-happened
     attributes:
       label: What happened
-      description: What you saw, and what you expected instead.
+      description: What you saw, and what you expected instead. If a number on screen is wrong, say what PyTorch gives for it.
     validations:
       required: true
   - type: textarea

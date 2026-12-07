@@ -3,8 +3,35 @@
 Thanks for helping. This page covers setting up, making a change, and what
 a pull request needs before it's merged.
 
-The repository is private until the first release. After that, anyone is
-welcome to open issues and pull requests.
+Anyone is welcome to open issues and pull requests.
+
+## Ways to help
+
+- **Make a film.** The encyclopedia has 196 concepts, and six of them have
+  films. Pick an open issue labelled `film`, or open a Film request for the
+  concept you'd like to make.
+  [Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html)
+  walks through the steps.
+- **Start small.** Issues labelled `good first issue` are short and say which
+  files to change.
+- **Report what looks wrong.** A number on screen that differs from PyTorch
+  is a bug, and so is anything that overlaps or is hard to read.
+- **Ask.** Questions and half-formed ideas are welcome in
+  [Discussions](https://github.com/MOHAMMEDFAHD/manim-torch/discussions).
+
+### Labels
+
+| Label | Means |
+| --- | --- |
+| `good first issue` | Small and well described: a good way in |
+| `help wanted` | Bigger, and nobody is working on it yet |
+| `film` | A film for one of the encyclopedia's concepts |
+| `core` | Maths in `manim_torch.core` |
+| `drawing` | A drawing in `manim_torch.mobjects` or `manim_torch.scenes` |
+| `notebooks` | The Colab notebooks |
+| `docs` | Documentation |
+| `bug` | Something is wrong |
+| `enhancement` | A new feature or option |
 
 ## Ground rules
 
@@ -55,8 +82,9 @@ computes.
    `feat/tensor-grid`, `fix/broadcast-error`, `docs/install-guide`.
 3. Keep each pull request to one change, and add a line to `CHANGELOG.md`
    under "Unreleased".
-4. Open the pull request. Once CI is green and it's reviewed, it's merged
-   with **Squash and merge**.
+4. Open the pull request. CI runs on every supported Python and PyTorch
+   pair, and once it's green and the change is reviewed, it's merged with
+   **Squash and merge**.
 
 ## Commit messages
 
@@ -85,7 +113,8 @@ docs: add installation guide for Windows
 
 ## Report a bug or ask for a feature
 
-Use the issue forms on GitHub. For a security problem, do not open an issue;
+Use the issue forms on GitHub: Bug report, Film request or Feature idea. For
+a question, use Discussions. For a security problem, don't open an issue;
 follow [SECURITY.md](SECURITY.md) instead.
 
 ## Releases

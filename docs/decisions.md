@@ -25,13 +25,14 @@ the CUDA wheels are several gigabytes.
 page does not exist, so the name looks free. It is not reserved until the first
 upload, which waits for approval at M6.
 
-## D5. Smaller CI matrix on pull requests (M0)
+## D5. Which pairs CI tests (M0, changed at M7)
 
-The repository is private until M6, and private repositories have a limited
-monthly allowance of GitHub Actions minutes. Pull requests therefore test two
-pairs, the oldest (Python 3.11, PyTorch 2.14.1) and the newest (Python 3.13,
-PyTorch 2.15.0). Pushes to `main` and manual runs test all six pairs, so a
-problem with a middle pair is still caught before a release.
+CI tests three Python versions (3.11 to 3.13) with the two newest PyTorch
+releases (2.14 and 2.15). While the repository was private, Actions minutes
+were limited, so pull requests tested only the oldest and newest pair. Since
+the repository became public at 0.1.0, Actions minutes are free, so pull
+requests test all six pairs too, and a problem with a middle pair is caught
+before merging.
 
 ## D6. Sphinx with MyST and Furo for documentation (M0)
 
