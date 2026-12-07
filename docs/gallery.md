@@ -1,10 +1,19 @@
 # Gallery
 
-Six short films, each one file in the `gallery/` folder of the repository.
+Seven short films, each one file in the `gallery/` folder of the repository.
 Every number a film shows is computed by PyTorch when it renders, and its
 subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
 your own version.
+
+## T.01 Tensor as an n-dimensional array
+
+![T.01 Tensor as an n-dimensional array](_static/gallery/t01_tensor.gif)
+
+Build a tensor one rank at a time, from a single number to a stack of tables, and read its `shape`, `ndim` and `numel` at each step. Then see rank 4 as a row of blocks, and one dtype and one device shared by every element.
+
+- Film: [`gallery/t01_tensor.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t01_tensor.py), scene `TensorFilm`
+- Notebook: [`notebooks/t01_tensor.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb)
 
 ## T.04 Strides and memory layout
 

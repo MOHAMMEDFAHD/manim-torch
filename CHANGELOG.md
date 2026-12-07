@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Film T.01, a tensor as an n-dimensional array, with its notebook.
 - A guide to adding a film (`docs/adding_a_film.md`), with a small example
   film that the tests render.
 - A Film request issue form, a sharper bug form, and links to Discussions and

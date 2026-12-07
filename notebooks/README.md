@@ -5,6 +5,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 
 | ID | Notebook |
 | --- | --- |
+| T.01 | [Tensor as an n-dimensional array](t01_tensor.ipynb) |
 | T.04 | [Strides and memory layout](t04_strides.ipynb) |
 | T.08 | [Broadcasting](t08_broadcasting.ipynb) |
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |

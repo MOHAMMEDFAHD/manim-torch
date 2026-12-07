@@ -28,6 +28,7 @@ class FilmEntry:
 
 
 FILMS = (
+    FilmEntry("t01_tensor", "t01_tensor", "TensorFilm", "t01_numbers"),
     FilmEntry("t04_strides", "t04_strides", "StridesFilm", "t04_numbers"),
     FilmEntry("t08_broadcasting", "t08_broadcasting", "BroadcastingFilm", "t08_numbers"),
     FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
