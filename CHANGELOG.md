@@ -24,6 +24,9 @@ All notable changes to this project are recorded here. The format follows
   and a Contributing section in the README.
 
 ### Changed
+- Film T.04 rebuilt to meet the film standard. It adds offsets, stepped
+  slices, overlapping windows as a 1-D convolution, and strides in elements
+  against NumPy's bytes.
 - Pull requests now test every supported Python and PyTorch pair.
 - The notebooks hide pydub's harmless escape-sequence warnings on Python 3.13.
 
