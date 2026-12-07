@@ -73,7 +73,7 @@ Compute a dot product from its parts, then see it as the length of a times b's s
 
 ![L.03 A matrix as a linear map](_static/gallery/l03_linear_map.gif)
 
-The columns of A are where î and ĵ land, so `A @ x` is a sum of scaled columns. Then a rotation, a scaling and a projection, each with its determinant.
+Watch î and ĵ land on the columns of A and every other vector follow, then check linearity with numbers. Apply one map after another to get the single matrix `A @ B`, see why two `nn.Linear` layers with nothing between them collapse into one, and why a bias makes `nn.Linear` affine. Then a rotation, a scaling, and a projection that sends î and ĵ to the same point.
 
 - Film: [`gallery/l03_linear_map.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l03_linear_map.py), scene `LinearMapFilm`
 - Notebook: [`notebooks/l03_linear_map.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb)
