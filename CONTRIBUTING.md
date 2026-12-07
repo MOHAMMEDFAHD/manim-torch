@@ -7,11 +7,13 @@ Anyone is welcome to open issues and pull requests.
 
 ## Ways to help
 
-- **Make a film.** The encyclopedia has 196 concepts, and six of them have
-  films. Pick an open issue labelled `film`, or open a Film request for the
-  concept you'd like to make.
+- **Make a film.** The encyclopedia has 196 concepts, and a few of them have
+  films so far. Pick an open issue labelled `film`, or open a Film request for
+  the concept you'd like to make.
   [Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html)
-  walks through the steps.
+  walks through the steps, and the
+  [film standard](https://mohammedfahd.github.io/manim-torch/film_standard.html)
+  says what a finished film must be.
 - **Start small.** Issues labelled `good first issue` are short and say which
   files to change.
 - **Report what looks wrong.** A number on screen that differs from PyTorch

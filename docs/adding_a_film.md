@@ -2,8 +2,11 @@
 
 Each film explains one concept from the encyclopedia, and every number it
 shows is computed by PyTorch when it renders. This page walks through adding
-one. The six films in `gallery/` all follow these steps, so open one next to
+one. The films in `gallery/` all follow these steps, so open one next to
 this page: `t08_broadcasting.py` is a good first read.
+
+Every film has to meet the [film standard](film_standard.md): read it
+first, since it sets what the steps below must produce.
 
 Before you start, open a **Film request** issue (or comment on an existing
 one) so nobody else makes the same film at the same time.
