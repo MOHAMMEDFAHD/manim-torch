@@ -46,7 +46,7 @@ Wire two grids, `A` and `A.T`, to one row of memory and see that a transpose red
 
 ![T.08 Broadcasting](_static/gallery/t08_broadcasting.gif)
 
-Line shapes up from the right, watch size-1 dims stretch with stride 0 and no copies, see gradients add up over the stretched rows, and meet a shape PyTorch refuses.
+Line shapes up from the right and watch size-1 dims stretch with stride 0 and no copies, as when `nn.Linear` adds its bias to a batch. Compare `expand` with `repeat`, stretch both sides into an outer product, and see the bias gradient add up over the batch. Then the cases PyTorch refuses, and a silent bug it doesn't: predictions of shape (N,) against targets of shape (N, 1).
 
 - Film: [`gallery/t08_broadcasting.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t08_broadcasting.py), scene `BroadcastingFilm`
 - Notebook: [`notebooks/t08_broadcasting.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb)
