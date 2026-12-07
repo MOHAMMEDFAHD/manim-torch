@@ -1,6 +1,6 @@
 # Gallery
 
-Nine short films, each one file in the `gallery/` folder of the repository.
+Ten short films, each one file in the `gallery/` folder of the repository.
 Every number a film shows is computed by PyTorch when it renders, and its
 subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
@@ -50,6 +50,15 @@ Line shapes up from the right, watch size-1 dims stretch with stride 0 and no co
 
 - Film: [`gallery/t08_broadcasting.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t08_broadcasting.py), scene `BroadcastingFilm`
 - Notebook: [`notebooks/t08_broadcasting.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb)
+
+## T.11 Reductions along an axis
+
+![T.11 Reductions along an axis](_static/gallery/t11_reductions.gif)
+
+Watch cells slide together and fold into one number along dim 0, dim 1 and every axis. See why `keepdim=True` matters, including a square matrix where leaving it out gives a wrong answer with no error. Then `max` and `argmax`, the gradients of sum and max, variance with `correction` 1 and 0, and per-channel means as BatchNorm computes them.
+
+- Film: [`gallery/t11_reductions.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t11_reductions.py), scene `ReductionsFilm`
+- Notebook: [`notebooks/t11_reductions.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t11_reductions.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t11_reductions.ipynb)
 
 ## L.03 A matrix as a linear map
 
