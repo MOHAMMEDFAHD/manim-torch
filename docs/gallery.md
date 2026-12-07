@@ -28,7 +28,7 @@ Count a tensor's elements one dimension at a time, then put the same 24 numbers 
 
 ![T.04 Strides and memory layout](_static/gallery/t04_strides.gif)
 
-Find `x[1, 2, 3]` in memory with its strides, see what each stride counts, and store the same image tensor in `channels_last` order.
+Memory is one row of numbers, and strides are the rule for reading it. Find `x[1, 2, 3]` in three jumps, see what each stride counts, then read the same memory from an offset, with a step, and with overlapping windows that turn a 1-D convolution into a matrix product. Then `channels_last` for images, and why NumPy's strides are eight times bigger.
 
 - Film: [`gallery/t04_strides.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t04_strides.py), scene `StridesFilm`
 - Notebook: [`notebooks/t04_strides.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb)
