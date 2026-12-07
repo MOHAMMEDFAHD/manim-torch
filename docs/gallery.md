@@ -1,6 +1,6 @@
 # Gallery
 
-Seven short films, each one file in the `gallery/` folder of the repository.
+Eight short films, each one file in the `gallery/` folder of the repository.
 Every number a film shows is computed by PyTorch when it renders, and its
 subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
@@ -14,6 +14,15 @@ Build a tensor one rank at a time, from a single number to a stack of tables, an
 
 - Film: [`gallery/t01_tensor.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t01_tensor.py), scene `TensorFilm`
 - Notebook: [`notebooks/t01_tensor.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb)
+
+## T.03 Shape, rank and number of elements
+
+![T.03 Shape, rank and number of elements](_static/gallery/t03_shape.gif)
+
+Count a tensor's elements one dimension at a time, then put the same 24 numbers in other shapes and watch PyTorch refuse one that doesn't fit. See why `(3,)`, `(1, 3)` and `(3, 1)` are different tensors, empty a tensor with a size-0 dimension, and count a layer's parameters and bytes.
+
+- Film: [`gallery/t03_shape.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t03_shape.py), scene `ShapeFilm`
+- Notebook: [`notebooks/t03_shape.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t03_shape.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t03_shape.ipynb)
 
 ## T.04 Strides and memory layout
 
