@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film T.11, reductions along an axis, with its notebook.
 - Film T.05, views: reshape, transpose and permute, with its notebook.
 - Film T.03, shape, rank and number of elements, with its notebook.
 - Film T.01, a tensor as an n-dimensional array, with its notebook. It picks
