@@ -102,6 +102,17 @@ pytest
 
 Why things are built the way they are: [the design decisions](https://mohammedfahd.github.io/manim-torch/decisions.html).
 
+## Contributing
+
+Films for more of the encyclopedia's 196 concepts are the most useful help.
+Start with an issue labelled
+[good first issue](https://github.com/MOHAMMEDFAHD/manim-torch/labels/good%20first%20issue)
+or [film](https://github.com/MOHAMMEDFAHD/manim-torch/labels/film), read
+[Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html),
+and ask anything in [Discussions](https://github.com/MOHAMMEDFAHD/manim-torch/discussions).
+The setup and checks are in
+[CONTRIBUTING.md](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/CONTRIBUTING.md).
+
 ## Licence
 
 MIT. See [LICENSE](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/LICENSE).

@@ -31,8 +31,8 @@ Settings → Rules → Rulesets → New branch ruleset, for the default branch:
 - Restrict deletions, and block force pushes.
 - Require a pull request before merging.
 - Require status checks to pass: Lint and format, Documentation, Notebooks,
-  Wheel, Test (Python 3.11, PyTorch 2.14.1) and Test (Python 3.13, PyTorch
-  2.15.0).
+  Wheel, and the six Test jobs, Test (Python 3.11, PyTorch 2.14.1) to
+  Test (Python 3.13, PyTorch 2.15.0).
 
 And in Settings → General → Pull Requests, allow squash merging only.
 
