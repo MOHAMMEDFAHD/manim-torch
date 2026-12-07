@@ -1,22 +1,22 @@
-name: Feature or concept request
-description: Suggest a new animation, component or concept.
+name: Feature idea
+description: Suggest a new drawing, an option for an existing one, or a change to the tools.
 labels: ["enhancement"]
 body:
-  - type: input
-    id: concept
-    attributes:
-      label: Concept ID
-      description: The encyclopedia ID if there is one, for example T.04. Leave empty otherwise.
   - type: textarea
     id: idea
     attributes:
-      label: What it should show
-      description: The PyTorch behaviour to animate and what a viewer should understand from it.
+      label: What you'd like
+      description: What should be possible that isn't now? For a new film, use the Film request form instead.
     validations:
       required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What would it let you show or do?
   - type: textarea
     id: pytorch
     attributes:
       label: PyTorch code
-      description: The PyTorch calls the animation is about.
+      description: The PyTorch calls it is about, if any.
       render: python
