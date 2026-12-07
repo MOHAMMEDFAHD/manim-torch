@@ -1,9 +1,21 @@
 """L.03 A matrix as a linear map.
 
-The columns of A are where the basis vectors land. Every other vector
-follows, because A @ x is x[0] times the first column plus x[1] times the
-second. Grid lines stay straight, parallel and evenly spaced, and the origin
-stays put.
+Goal: a matrix moves the whole plane, and its columns say where î and ĵ land.
+Every other vector follows, because A @ x is x[0] times the first column plus
+x[1] times the second. Grid lines stay straight, parallel and evenly spaced,
+and the origin stays put.
+
+Misunderstanding it corrects: that nn.Linear is a linear map. With its bias
+it moves the origin, so it is affine. And with no activation between them, two
+nn.Linear layers collapse into one matrix, which is why networks need one.
+
+Steps: î, ĵ and the columns of A; apply A and follow x; linearity checked
+with numbers; one map after another is the product A @ B, and order matters;
+nn.Linear's bias moves the origin; rotation, scaling, and a projection that
+sends î and ĵ to the same point, so it has no inverse.
+
+Sources: PyTorch docs for ``torch.matmul``, ``torch.linalg.matrix_rank``,
+``torch.linalg.det`` and ``nn.Linear``. Encyclopedia entry L.03.
 
 Render it with:
 
@@ -40,6 +52,9 @@ X = [1.0, 1.0]
 ROTATION = [[0.0, -1.0], [1.0, 0.0]]
 SCALING = [[1.5, 0.0], [0.0, 0.5]]
 PROJECTION = [[1.0, 1.0], [0.5, 0.5]]
+Z = [-1.0, 2.0]
+ALPHA, BETA = 2.0, 3.0
+BIAS = [1.0, -0.5]
 
 
 def point(v: torch.Tensor) -> str:
@@ -53,7 +68,35 @@ def l03_numbers() -> dict[str, Any]:
     rotation, scaling, projection = (torch.tensor(m) for m in (ROTATION, SCALING, PROJECTION))
     turn = linear_map_2d(rotation).matrix  # float64, so 90 comes out as exactly 90
     angle = math.degrees(torch.atan2(turn[1, 0], turn[0, 0]).item())
+    z = torch.tensor(Z)
+    left = a @ (ALPHA * x + BETA * z)
+    right = ALPHA * (a @ x) + BETA * (a @ z)
+    product = a @ rotation
+    layer = torch.nn.Linear(2, 2)
+    with torch.no_grad():
+        layer.weight.copy_(a)
+        layer.bias.copy_(torch.tensor(BIAS))
+    origin_image = layer(torch.zeros(2)).detach()
+    # B first, then A, with no activation between: one matrix, A @ B.
+    first_layer = torch.nn.Linear(2, 2, bias=False)
+    second_layer = torch.nn.Linear(2, 2, bias=False)
+    with torch.no_grad():
+        first_layer.weight.copy_(rotation)
+        second_layer.weight.copy_(a)
+    stacked = torch.nn.Sequential(first_layer, second_layer)(x).detach()
+    p = torch.tensor(PROJECTION)
     return {
+        "z": z,
+        "linear_left": left,
+        "linear_right": right,
+        "product": product,
+        "product_info": linear_map_2d(product),
+        "reverse": rotation @ a,
+        "origin_image": origin_image,
+        "layer_x": layer(x).detach(),
+        "stacked": stacked,
+        "p_i": p @ torch.tensor([1.0, 0.0]),
+        "p_j": p @ torch.tensor([0.0, 1.0]),
         "a": a,
         "x": x,
         "map": linear_map_2d(a),
@@ -74,10 +117,96 @@ class LinearMapFilm(Film, TorchLinearMapScene):
     def construct(self) -> None:
         """Play the film."""
         n = l03_numbers()
+        self.promise()
         self.basis(n)
         self.move(n)
+        self.linearity(n)
+        self.compose(n)
+        self.affine(n)
         self.gallery(n)
         self.code(n)
+
+    def promise(self) -> None:
+        """Beat 0: what the film shows."""
+        lines = VGroup(
+            self.text("A matrix moves the whole plane.", size=32),
+            self.text("Its columns say where î and ĵ land.", self.theme.highlight_color, 28),
+        ).arrange(DOWN, buff=0.35)
+        card = self.backed(lines)
+        self.play(FadeIn(card))
+        self.add_foreground_mobjects(card)
+        self.say("Follow two arrows, and every other vector follows them.")
+        self.remove_foreground_mobjects(card)
+        self.play(FadeOut(card))
+
+    def corner_note(self, *lines: str) -> VGroup:
+        """A few lines of text on a dark box, top left under the title."""
+        group = VGroup(*(self.text(line, size=24) for line in lines))
+        group.arrange(DOWN, aligned_edge=LEFT, buff=0.18)
+        group.to_corner(UP + LEFT, buff=0.6).shift(DOWN * 0.5)
+        return self.backed(group)
+
+    def linearity(self, n: dict[str, Any]) -> None:
+        """Linearity, checked with numbers."""
+        note = self.corner_note(
+            f"z = {point(n['z'])}",
+            f"A({fmt(ALPHA)}x + {fmt(BETA)}z) = {point(n['linear_left'])}",
+            f"{fmt(ALPHA)}·Ax + {fmt(BETA)}·Az = {point(n['linear_right'])}",
+        )
+        self.play(FadeIn(note))
+        self.add_foreground_mobjects(note)
+        self.say("That is what 'linear' means: mix vectors first or map them first, same answer.")
+        self.say(f"For x and z = {point(n['z'])}: both sides give {point(n['linear_left'])}.")
+        self.remove_foreground_mobjects(note)
+        self.play(FadeOut(note))
+
+    def compose(self, n: dict[str, Any]) -> None:
+        """One map after another is the product of the matrices."""
+        rotation = n["rotation"][0]
+        self.show_matrix(rotation)
+        self.apply_torch_matrix(rotation, path_arc=math.pi / 2)
+        self.say("First turn the plane a quarter turn: call that B.")
+        self.show_matrix(n["a"])
+        self.apply_torch_matrix(n["a"])
+        first, second = n["product_info"].columns
+        self.say(f"Then apply A. Now î sits at {point(first)} and ĵ at {point(second)}.")
+        self.show_matrix(n["product"], name="A @ B =")
+        self.say("Those are the columns of the single matrix A @ B. Two moves, one matrix.")
+        note = self.corner_note(
+            f"B @ A has columns {point(n['reverse'][:, 0])}, {point(n['reverse'][:, 1])}"
+        )
+        self.play(FadeIn(note))
+        self.add_foreground_mobjects(note)
+        self.say("B @ A is a different matrix: the order of the moves matters.")
+        self.say(
+            "Two nn.Linear layers with nothing between them collapse into one matrix like this."
+        )
+        self.say("That is why networks put an activation, such as ReLU, between layers.")
+        self.remove_foreground_mobjects(note)
+        self.play(FadeOut(note))
+        self.undo_last()
+        self.undo_last(path_arc=-math.pi / 2)
+
+    def affine(self, n: dict[str, Any]) -> None:
+        """nn.Linear's bias moves the origin."""
+        self.show_matrix(n["a"])
+        origin = Dot([0, 0, 0], color=self.theme.error_color)
+        self.play(FadeIn(origin))
+        note = self.corner_note(
+            f"layer = nn.Linear(2, 2), weight A, bias {point(torch.tensor(BIAS))}",
+            f"layer(torch.zeros(2)) = {point(n['origin_image'])}",
+        )
+        self.play(FadeIn(note))
+        self.add_foreground_mobjects(note)
+        target = [*n["origin_image"].tolist(), 0.0]
+        self.play(origin.animate.move_to(target), run_time=1.5)
+        self.say(
+            f"nn.Linear adds a bias after A. Zero no longer stays at zero: it goes to "
+            f"{point(n['origin_image'])}."
+        )
+        self.say("A map that moves the origin is not linear. With a bias, nn.Linear is affine.")
+        self.remove_foreground_mobjects(note)
+        self.play(FadeOut(note), FadeOut(origin))
 
     def text(self, words: str, color: str | None = None, size: float = 26) -> Text:
         """A label in the theme's font."""
@@ -148,10 +277,10 @@ class LinearMapFilm(Film, TorchLinearMapScene):
         self.play(FadeOut(dashed, dot, label))
         self.undo_last()
 
-    def show_matrix(self, matrix: torch.Tensor) -> None:
+    def show_matrix(self, matrix: torch.Tensor, name: str = "A =") -> None:
         """Swap the matrix in the corner for another one."""
         grid = self.matrix_mobject(matrix)
-        name = self.text("A =", size=30)
+        name = self.text(name, size=30)
         panel = self.backed_group(name, grid)
         self.remove_foreground_mobjects(self.panel)
         self.play(FadeOut(self.panel), FadeIn(panel))
@@ -178,19 +307,26 @@ class LinearMapFilm(Film, TorchLinearMapScene):
         projection, info = n["projection"]
         self.show_matrix(projection)
         self.apply_torch_matrix(projection)
+        self.say("Here both columns lie on one line, so the whole plane collapses onto it.")
+        self.say(f"The rank is {info.rank} and det = {fmt(info.det)}: no area is left.")
         self.say(
-            f"Here both columns lie on one line. The rank is {info.rank} "
-            f"and det = {fmt(info.det)}: the whole plane collapses onto that line."
+            f"î and ĵ both land on {point(n['p_i'])}. Two arrows became one point, "
+            "so no matrix can undo this."
         )
 
     def code(self, n: dict[str, Any]) -> None:
         """The same numbers in code."""
         a, x = n["a"].tolist(), n["x"].tolist()
+        rows = [
+            ("A @ x", point(n["a_at_x"])),
+            ("x[0] * A[:, 0] + x[1] * A[:, 1]", point(n["sum"].total)),
+            ("layer(x)", f"A @ x + b = {point(n['layer_x'])}"),
+        ]
+        width = max(len(call) for call, _ in rows)
         code = [
             f"A = torch.tensor({a})",
             f"x = torch.tensor({x})",
-            f"A @ x                            # {point(n['a_at_x'])}",
-            f"x[0] * A[:, 0] + x[1] * A[:, 1]  # {point(n['sum'].total)}",
+            *(f"{call.ljust(width)}  # {note}" for call, note in rows),
         ]
         lines = VGroup(*(Text(line, font="Monospace", font_size=24) for line in code))
         lines.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
