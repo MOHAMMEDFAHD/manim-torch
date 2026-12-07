@@ -10,7 +10,7 @@ your own version.
 
 ![T.01 Tensor as an n-dimensional array](_static/gallery/t01_tensor.gif)
 
-Build a tensor one rank at a time, from a single number to a stack of tables, and read its `shape`, `ndim` and `numel` at each step. Then see rank 4 as a row of blocks, and one dtype and one device shared by every element.
+Build a tensor one rank at a time, from a single number to a stack of tables, and pick one element at each rank to see that rank is the number of indices. Then see an empty tensor, a batch of images as rank 4, and the one dtype and one device every element shares.
 
 - Film: [`gallery/t01_tensor.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t01_tensor.py), scene `TensorFilm`
 - Notebook: [`notebooks/t01_tensor.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb)

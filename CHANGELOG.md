@@ -7,7 +7,11 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
-- Film T.01, a tensor as an n-dimensional array, with its notebook.
+- A film standard (`docs/film_standard.md`): what every film must cover,
+  how it is paced, and when it counts as done.
+- Film T.01, a tensor as an n-dimensional array, with its notebook. It picks
+  one element at each rank, and covers an empty tensor, a batch of images as
+  rank 4, and dtype and device.
 - A guide to adding a film (`docs/adding_a_film.md`), with a small example
   film that the tests render.
 - A Film request issue form, a sharper bug form, and links to Discussions and
