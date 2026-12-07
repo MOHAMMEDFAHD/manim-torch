@@ -1,6 +1,6 @@
 # Gallery
 
-Eight short films, each one file in the `gallery/` folder of the repository.
+Nine short films, each one file in the `gallery/` folder of the repository.
 Every number a film shows is computed by PyTorch when it renders, and its
 subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
@@ -32,6 +32,15 @@ Find `x[1, 2, 3]` in memory with its strides, see what each stride counts, and s
 
 - Film: [`gallery/t04_strides.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t04_strides.py), scene `StridesFilm`
 - Notebook: [`notebooks/t04_strides.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t04_strides.ipynb)
+
+## T.05 Views: reshape, transpose, permute
+
+![T.05 Views: reshape, transpose, permute](_static/gallery/t05_views.gif)
+
+Wire two grids, `A` and `A.T`, to one row of memory and see that a transpose redraws the wires and moves no data. Write through one view and read it in the other, watch `view` refuse and `contiguous()` copy, tell `reshape(3, 2)` apart from a transpose, and move an image batch from `(N, H, W, C)` to `(N, C, H, W)` with `permute`.
+
+- Film: [`gallery/t05_views.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t05_views.py), scene `ViewsFilm`
+- Notebook: [`notebooks/t05_views.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t05_views.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t05_views.ipynb)
 
 ## T.08 Broadcasting
 
