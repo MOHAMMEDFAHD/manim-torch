@@ -34,6 +34,7 @@ FILMS = (
     FilmEntry("t05_views", "t05_views", "ViewsFilm", "t05_numbers"),
     FilmEntry("t08_broadcasting", "t08_broadcasting", "BroadcastingFilm", "t08_numbers"),
     FilmEntry("t11_reductions", "t11_reductions", "ReductionsFilm", "t11_numbers"),
+    FilmEntry("l01_dot_product", "l01_dot_product", "DotProductFilm", "l01_numbers"),
     FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
     FilmEntry("d08_reverse_mode", "d08_reverse_mode", "ReverseModeFilm", "d08_numbers"),

@@ -1,6 +1,6 @@
 # Gallery
 
-Ten short films, each one file in the `gallery/` folder of the repository.
+Eleven short films, each one file in the `gallery/` folder of the repository.
 Every number a film shows is computed by PyTorch when it renders, and its
 subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
@@ -59,6 +59,15 @@ Watch cells slide together and fold into one number along dim 0, dim 1 and every
 
 - Film: [`gallery/t11_reductions.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t11_reductions.py), scene `ReductionsFilm`
 - Notebook: [`notebooks/t11_reductions.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t11_reductions.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t11_reductions.ipynb)
+
+## L.01 Dot product, cosine similarity, cross product
+
+![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
+
+Compute a dot product from its parts, then see it as the length of a times b's shadow. Turn b and watch PyTorch's value go from positive through zero to negative, stretch b to see why a big dot product doesn't mean "alike", and strip out length with cosine similarity. Then a zero vector and the `eps` guard, attention scores as dot products of a query with its keys, and the cross product as a vector at right angles with the area as its length.
+
+- Film: [`gallery/l01_dot_product.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l01_dot_product.py), scene `DotProductFilm`
+- Notebook: [`notebooks/l01_dot_product.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l01_dot_product.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l01_dot_product.ipynb)
 
 ## L.03 A matrix as a linear map
 
