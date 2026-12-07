@@ -40,10 +40,26 @@ def test_the_readme_works_on_pypi():
         t for t in targets if not t.startswith("https://")
     ]
     raw = "https://raw.githubusercontent.com/MOHAMMEDFAHD/manim-torch/main/"
-    images = [t for t in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme) if t.startswith(raw)]
+    links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme)
+    links += re.findall(r'<img src="([^"]+)"', readme)
+    images = [t for t in links if t.startswith(raw)]
+    assert any(t.endswith("logo-light.png") for t in images)
     assert images
     for url in images:
         assert (ROOT / url.removeprefix(raw)).exists(), url
+
+
+def test_the_logo_files_are_there_and_see_through():
+    conf = (ROOT / "docs" / "conf.py").read_text(encoding="utf-8")
+    static = ROOT / "docs" / "_static"
+    for name in ("logo-light.png", "logo-dark.png", "favicon.png", "icon.png"):
+        if name != "icon.png":
+            assert name in conf, name
+        with Image.open(static / name) as im:
+            assert im.mode == "RGBA", name
+            assert im.getpixel((0, 0))[3] == 0, name  # the corner is transparent
+    with Image.open(static / "favicon.png") as im:
+        assert im.size == (64, 64)
 
 
 def test_every_film_has_a_gallery_entry_with_previews():

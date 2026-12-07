@@ -1,5 +1,9 @@
 # manim-torch
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MOHAMMEDFAHD/manim-torch/main/docs/_static/logo-light.png" width="420" alt="manim-torch logo">
+</p>
+
 Animations of what PyTorch does inside, made with
 [Manim Community](https://www.manim.community/).
 

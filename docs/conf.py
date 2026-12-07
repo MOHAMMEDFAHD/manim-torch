@@ -19,3 +19,12 @@ exclude_patterns = ["_build"]
 
 html_theme = "furo"
 html_title = f"manim-torch {release}"
+
+html_static_path = ["_static"]
+html_favicon = "_static/favicon.png"
+html_theme_options = {
+    "light_logo": "logo-light.png",
+    "dark_logo": "logo-dark.png",
+    # The logo already says "manim-torch".
+    "sidebar_hide_name": True,
+}
