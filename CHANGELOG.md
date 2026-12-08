@@ -24,6 +24,10 @@ All notable changes to this project are recorded here. The format follows
   and a Contributing section in the README.
 
 ### Changed
+- Film D.10 rebuilt to meet the film standard. It adds a batch of 4, with
+  the gradients as matrix products checked against `loss.backward()`, tanh
+  saturating on large inputs, and gradient size by depth in a 10-layer tanh
+  network.
 - Film D.08 rebuilt to meet the film standard. It adds the saved tensors,
   the graph freed after backward, .grad accumulating, vector-Jacobian
   products checked against the full Jacobian, and one backward for every

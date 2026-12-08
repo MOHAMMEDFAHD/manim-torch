@@ -100,7 +100,7 @@ Record `y = sin(x * w) + x` and see what each node saves for later, then walk ba
 
 ![D.10 Backpropagation through a small network](_static/gallery/d10_backprop_mlp.gif)
 
-One example forward and backward through a 3-5-3 network: δ at the output, each gradient as δ times a value, δ sent back through the weights, and one SGD step.
+One example forward and backward through a 3-5-3 network: δ at the output, each gradient as δ times a value, δ sent back through the weights, and one SGD step. Then a batch of 4, where the gradients become Δᵀ times the inputs and the bias gradient is δ summed over the batch; tanh saturating on large inputs; and gradients shrinking layer by layer in a 10-layer tanh network.
 
 - Film: [`gallery/d10_backprop_mlp.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d10_backprop_mlp.py), scene `BackpropFilm`
 - Notebook: [`notebooks/d10_backprop_mlp.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb)
