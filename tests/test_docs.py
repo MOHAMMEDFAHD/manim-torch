@@ -43,7 +43,7 @@ def test_the_readme_works_on_pypi():
     links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme)
     links += re.findall(r'<img src="([^"]+)"', readme)
     images = [t for t in links if t.startswith(raw)]
-    assert any(t.endswith("logo-light.png") for t in images)
+    assert any(t.endswith("logo-readme.png") for t in images)
     assert images
     for url in images:
         assert (ROOT / url.removeprefix(raw)).exists(), url
