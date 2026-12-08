@@ -87,6 +87,15 @@ Watch a row of A turn to lie along a column of B, pair up and sum into one entry
 - Film: [`gallery/l04_matmul.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l04_matmul.py), scene `MatmulFilm`
 - Notebook: [`notebooks/l04_matmul.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l04_matmul.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l04_matmul.ipynb)
 
+## L.06 Vector norms
+
+![L.06 Vector norms](_static/gallery/l06_vector_norms.gif)
+
+Measure (3, -4) three ways: 7 along the grid, 5 straight, 4 by its biggest part, and see two norms disagree about which of two vectors is longer. Slide p and watch the unit ball turn from a circle into a diamond and a square, then cave in to a star below p = 1, where the triangle inequality fails. Grow L1 and L2 balls until they touch a line to see why L1 gives zero weights. Then the gradient of each norm, the zero vector and the `eps` in `F.normalize`, and norms along a dim.
+
+- Film: [`gallery/l06_vector_norms.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l06_vector_norms.py), scene `VectorNormsFilm`
+- Notebook: [`notebooks/l06_vector_norms.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l06_vector_norms.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l06_vector_norms.ipynb)
+
 ## L.13 Eigenvalues and eigenvectors
 
 ![L.13 Eigenvalues and eigenvectors](_static/gallery/l13_eigen.gif)
