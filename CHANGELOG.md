@@ -24,6 +24,10 @@ All notable changes to this project are recorded here. The format follows
   and a Contributing section in the README.
 
 ### Changed
+- Film D.08 rebuilt to meet the film standard. It adds the saved tensors,
+  the graph freed after backward, .grad accumulating, vector-Jacobian
+  products checked against the full Jacobian, and one backward for every
+  parameter of a layer.
 - Film L.13 rebuilt to meet the film standard. It adds eigenvectors as
   directions, power iteration and exploding or vanishing growth, and a shear
   with one direction. The rotation step now turns the plane back.
