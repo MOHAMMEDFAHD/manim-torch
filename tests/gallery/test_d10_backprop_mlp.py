@@ -38,6 +38,20 @@ def test_the_step_helps():
     assert n["after"].probs[y] > n["trace"].probs[y]
 
 
+def test_batch_saturation_and_depth():
+    n = d10_numbers()
+    b = n["batch"]
+    assert b["d2_shape"] == (4, 3)
+    assert b["w2_shape"] == (3, 5)
+    assert b["w2"] and b["b2"] and b["w1"]
+    small, large = n["slopes"]
+    assert bool((large < small).all())
+    assert float(large.max()) < 0.02
+    depth = n["depth"]
+    assert len(depth) == 10
+    assert depth[-1] > 50 * depth[0]
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     settings = {
         "dry_run": True,
@@ -56,6 +70,9 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert "allclose prints True" in words
     assert "the loss is 0.879, the same as in the diagram" in words
     assert "from 0.879 to 0.224" in words
+    assert "δ is divided by 4" in words
+    assert "Make the input 10 times bigger" in words
+    assert "The last layer gets 0.0158; the first gets 2.04e-04, about 78 times less" in words
 
 
 def test_last_frame_is_the_same_every_time(tmp_path):
