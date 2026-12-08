@@ -82,7 +82,7 @@ Watch î and ĵ land on the columns of A and every other vector follow, then che
 
 ![L.13 Eigenvalues and eigenvectors](_static/gallery/l13_eigen.gif)
 
-Find the arrows a matrix keeps on their lines, see it become a plain stretch along them, meet a rotation's complex eigenvalues, and see why the gradient of `eigh` blows up.
+Find the arrows a matrix keeps on their lines and see it become a plain stretch along them, then see that any multiple of an eigenvector works. Apply the matrix again and again to watch every arrow turn toward the largest eigenvalue, the reason gradients explode or vanish through repeated weights. Then a rotation's complex eigenvalues, a shear with one direction for a repeated eigenvalue, and why the gradient of `eigh` blows up.
 
 - Film: [`gallery/l13_eigen.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l13_eigen.py), scene `EigenFilm`
 - Notebook: [`notebooks/l13_eigen.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb)

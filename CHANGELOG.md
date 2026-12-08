@@ -24,6 +24,9 @@ All notable changes to this project are recorded here. The format follows
   and a Contributing section in the README.
 
 ### Changed
+- Film L.13 rebuilt to meet the film standard. It adds eigenvectors as
+  directions, power iteration and exploding or vanishing growth, and a shear
+  with one direction. The rotation step now turns the plane back.
 - Film L.03 rebuilt to meet the film standard. It adds linearity checked
   with numbers, composition as A @ B, why stacked linear layers need an
   activation, nn.Linear's bias as an affine shift, and a projection that

@@ -1,7 +1,10 @@
+import itertools
+import math
+
 import numpy as np
 import pytest
 import torch
-from l13_eigen import EigenFilm, gradient_size, l13_numbers
+from l13_eigen import POWERS, STEPS, EigenFilm, gradient_size, l13_numbers
 from manim import tempconfig
 from PIL import Image
 
@@ -27,6 +30,31 @@ def test_eigh_gradient_grows_as_the_gap_shrinks():
     assert np.allclose(products, products[0], rtol=1e-6)
 
 
+def test_any_multiple_of_an_eigenvector_works():
+    n = l13_numbers()
+    assert torch.allclose(n["minus_q"], n["lam_minus_q"])
+    assert torch.allclose(n["two_q"], 2 * n["lam"] * n["q"])
+
+
+def test_powers_turn_every_arrow_toward_the_top_eigenvector():
+    n = l13_numbers()
+    angles = n["walk_angles"]
+    assert len(angles) == POWERS + 1
+    # Each step gets closer to 45 degrees, the lambda = 3 direction.
+    gaps = [abs(45 - a) for a in angles]
+    assert all(later < earlier for earlier, later in itertools.pairwise(gaps))
+    for g, value in n["growth"]:
+        assert value == pytest.approx(g**STEPS, rel=1e-5)
+
+
+def test_the_shear_has_one_direction():
+    n = l13_numbers()
+    assert torch.allclose(n["shear_values"], torch.ones(2, dtype=torch.complex64))
+    assert n["shear_vectors_det"] < 1e-6
+    assert n["shear_stay"] == [0, 8]  # only the horizontal arrows
+    assert math.isclose(n["fan"][0][1].item(), 0.0, abs_tol=1e-12)
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     settings = {
         "dry_run": True,
@@ -44,6 +72,9 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert "1 + 3 = 4" in words
     assert "0+1i and 0-1i" in words
     assert "it is 250" in words
+    assert "That is power iteration" in words
+    assert "grows a vector 117 times" in words
+    assert "the same number twice" in words
 
 
 def test_last_frame_is_the_same_every_time(tmp_path):
