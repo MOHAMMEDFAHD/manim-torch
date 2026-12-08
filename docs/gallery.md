@@ -91,7 +91,7 @@ Find the arrows a matrix keeps on their lines and see it become a plain stretch 
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
 
-Record `y = sin(x * w) + x`, then walk back from y one backward function at a time, with x collecting gradients from two paths.
+Record `y = sin(x * w) + x` and see what each node saves for later, then walk back from y one backward function at a time, with x collecting gradients from two paths. See the graph freed after backward, `.grad` adding up when backward runs twice, and a vector output where backward needs `v` and returns `vᵀJ`, one row of the Jacobian at a time. Then one backward filling every parameter of a layer.
 
 - Film: [`gallery/d08_reverse_mode.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d08_reverse_mode.py), scene `ReverseModeFilm`
 - Notebook: [`notebooks/d08_reverse_mode.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb)
