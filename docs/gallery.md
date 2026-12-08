@@ -78,6 +78,15 @@ Watch î and ĵ land on the columns of A and every other vector follow, then che
 - Film: [`gallery/l03_linear_map.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l03_linear_map.py), scene `LinearMapFilm`
 - Notebook: [`notebooks/l03_linear_map.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l03_linear_map.ipynb)
 
+## L.04 Matrix multiplication and batching
+
+![L.04 Matrix multiplication and batching](_static/gallery/l04_matmul.gif)
+
+Watch a row of A turn to lie along a column of B, pair up and sum into one entry of the product, then fill the other three. See the inner sizes cancel and the error when they don't. Shear then turn in one plane and the single matrix `R @ S` in another, the other order, and why `*` is not the matrix product. Then matmul's rules for 1-D tensors, a batch of products with `bmm`, matmul broadcasting the batch dims, `nn.Linear` as `addmm`, attention scores, the cost 2·m·n·K as a block of cubes counted by `FlopCounterMode`, and `multi_dot` picking the cheap grouping.
+
+- Film: [`gallery/l04_matmul.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l04_matmul.py), scene `MatmulFilm`
+- Notebook: [`notebooks/l04_matmul.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l04_matmul.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l04_matmul.ipynb)
+
 ## L.13 Eigenvalues and eigenvectors
 
 ![L.13 Eigenvalues and eigenvectors](_static/gallery/l13_eigen.gif)
