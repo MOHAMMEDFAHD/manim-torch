@@ -36,7 +36,10 @@ class Film(Scene):
         if self.title:
             heading = Text(self.title, font=theme.font, font_size=24, color=theme.muted_text_color)
             # Foreground mobjects stay on top, even of a plane that moves.
-            self.add_foreground_mobjects(self.backed(heading.to_corner(UL, buff=0.35)))
+            # A high z-index keeps the title above anything a film layers on top.
+            self.add_foreground_mobjects(
+                self.backed(heading.to_corner(UL, buff=0.35)).set_z_index(100)
+            )
 
     def say(self, words: str, run_time: float = 0.6) -> None:
         """Show ``words`` as the subtitle, replacing the one before.
@@ -48,7 +51,7 @@ class Film(Scene):
         if new.width > 12.5:
             new.scale_to_fit_width(12.5)
         new.to_edge(DOWN, buff=0.3)
-        backed = self.backed(new)
+        backed = self.backed(new).set_z_index(100)
         self.captions.append((self.renderer.time, words))
         if self._subtitle is None:
             self.play(FadeIn(backed), run_time=run_time)

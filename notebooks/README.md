@@ -13,6 +13,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | T.11 | [Reductions along an axis](t11_reductions.ipynb) |
 | L.01 | [Dot product, cosine similarity, cross product](l01_dot_product.ipynb) |
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
+| L.04 | [Matrix multiplication and batching](l04_matmul.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
