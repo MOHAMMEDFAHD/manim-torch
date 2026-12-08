@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film L.06, vector norms, with its notebook.
 - Film L.04, matrix multiplication and batching, with its notebook.
 - Film L.01, dot product, cosine similarity and cross product, with its notebook.
 - Film T.11, reductions along an axis, with its notebook.
