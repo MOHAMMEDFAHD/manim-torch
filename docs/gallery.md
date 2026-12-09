@@ -132,6 +132,15 @@ Slice the surface z = x² + 3xy with a vertical plane through (1, 2): along x th
 - Film: [`gallery/d02_directional.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d02_directional.py), scene `DirectionalFilm`
 - Notebook: [`notebooks/d02_directional.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d02_directional.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d02_directional.ipynb)
 
+## D.03 Gradient and gradient fields
+
+![D.03 Gradient and gradient fields](_static/gallery/d03_gradient.gif)
+
+Draw ∇f as an arrow at every point of a stretched bowl and see each arrow cross its contour at a right angle. A probe turns u round a point while a bar shows D_u f, peaking at |∇f| along ∇f. Then the surprise: -∇f misses the way to the minimum by 36°. In code, `backward()` fills `x.grad`, which adds up over two calls until `zero_()`, refuses a non-scalar output, and `torch.func.grad` does the same as a function. Eight steps against the arrows zigzag down the bowl, a first look at gradient descent.
+
+- Film: [`gallery/d03_gradient.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d03_gradient.py), scene `GradientFilm`
+- Notebook: [`notebooks/d03_gradient.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d03_gradient.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d03_gradient.ipynb)
+
 ## D.08 Reverse-mode differentiation
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)

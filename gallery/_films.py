@@ -42,6 +42,7 @@ FILMS = (
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
     FilmEntry("d01_derivative", "d01_derivative", "DerivativeFilm", "d01_numbers"),
     FilmEntry("d02_directional", "d02_directional", "DirectionalFilm", "d02_numbers"),
+    FilmEntry("d03_gradient", "d03_gradient", "GradientFilm", "d03_numbers"),
     FilmEntry("d08_reverse_mode", "d08_reverse_mode", "ReverseModeFilm", "d08_numbers"),
     FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
 )
