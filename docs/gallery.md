@@ -96,6 +96,15 @@ Measure (3, -4) three ways: 7 along the grid, 5 straight, 4 by its biggest part,
 - Film: [`gallery/l06_vector_norms.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l06_vector_norms.py), scene `VectorNormsFilm`
 - Notebook: [`notebooks/l06_vector_norms.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l06_vector_norms.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l06_vector_norms.ipynb)
 
+## L.08 Determinant and log-determinant
+
+![L.08 Determinant and log-determinant](_static/gallery/l08_determinant.gif)
+
+Watch the unit square become a parallelogram of area 5, with ad - bc, PyTorch's LU product and the eigenvalues all agreeing. A mirror gives area -1 and the square changes colour; B then A gives areas 2 then 10, so det(AB) = det A · det B; a singular matrix squashes the square to a line. Then 500 dimensions, where det overflows to inf for 2·I and underflows to 0 for the easy-to-invert 0.5·I, and slogdet keeps both finite.
+
+- Film: [`gallery/l08_determinant.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l08_determinant.py), scene `DeterminantFilm`
+- Notebook: [`notebooks/l08_determinant.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l08_determinant.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l08_determinant.ipynb)
+
 ## L.13 Eigenvalues and eigenvectors
 
 ![L.13 Eigenvalues and eigenvectors](_static/gallery/l13_eigen.gif)
