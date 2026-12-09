@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film D.04, the Jacobian matrix, with its notebook.
 - Film D.03, gradient and gradient fields, with its notebook.
 - Film D.02, partial and directional derivatives, with its notebook.
 - Film D.01, the derivative and finite differences, with its notebook.

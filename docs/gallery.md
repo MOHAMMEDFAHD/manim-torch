@@ -141,6 +141,15 @@ Draw ∇f as an arrow at every point of a stretched bowl and see each arrow cros
 - Film: [`gallery/d03_gradient.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d03_gradient.py), scene `GradientFilm`
 - Notebook: [`notebooks/d03_gradient.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d03_gradient.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d03_gradient.ipynb)
 
+## D.04 The Jacobian matrix
+
+![D.04 The Jacobian matrix](_static/gallery/d04_jacobian.gif)
+
+Bend an (r, θ) grid into arcs and rays with the polar map, then zoom in on one cell: magnified by 1/h, its image straightens until it matches J applied to the square, with the gap shrinking in step with h. J is built entry by entry, its columns the sides of that parallelogram; det J = r is the area factor and the bent cell's area ratio tends to it, while at r = 0 det J is 0. `jacrev` builds rows and `jacfwd` columns, and a map from 3 numbers to 2 has a 2 x 3 Jacobian: outputs first.
+
+- Film: [`gallery/d04_jacobian.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d04_jacobian.py), scene `JacobianFilm`
+- Notebook: [`notebooks/d04_jacobian.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d04_jacobian.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d04_jacobian.ipynb)
+
 ## D.08 Reverse-mode differentiation
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
