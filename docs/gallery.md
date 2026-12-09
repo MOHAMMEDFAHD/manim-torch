@@ -1,6 +1,6 @@
 # Gallery
 
-Eleven short films, each one file in the `gallery/` folder of the repository.
+Short films, each one file in the `gallery/` folder of the repository.
 Every number a film shows is computed by PyTorch when it renders, and its
 subtitles are saved next to the video as a WebVTT caption file. Each film has
 a Colab notebook where you check the same ideas with real PyTorch and draw
@@ -122,6 +122,15 @@ Watch a secant on sin x turn into the tangent as h shrinks, with its slope reach
 
 - Film: [`gallery/d01_derivative.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d01_derivative.py), scene `DerivativeFilm`
 - Notebook: [`notebooks/d01_derivative.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d01_derivative.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d01_derivative.ipynb)
+
+## D.02 Partial and directional derivatives
+
+![D.02 Partial and directional derivatives](_static/gallery/d02_directional.gif)
+
+Slice the surface z = x² + 3xy with a vertical plane through (1, 2): along x the slice has slope 8, along y slope 3, and turned to u = (0.6, 0.8) slope 7.2, which `torch.func.jvp` computes and ∇f · u matches. Then the slope for every direction, a wave whose top is |∇f| = 8.54 along ∇f, steeper than either axis; forward mode against reverse mode; a u of length 2 doubling the answer; and |x| + |y| at its corner, where ∇f · u no longer gives the slope.
+
+- Film: [`gallery/d02_directional.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d02_directional.py), scene `DirectionalFilm`
+- Notebook: [`notebooks/d02_directional.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d02_directional.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d02_directional.ipynb)
 
 ## D.08 Reverse-mode differentiation
 

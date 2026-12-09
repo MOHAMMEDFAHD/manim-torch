@@ -18,6 +18,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.08 | [Determinant and log-determinant](l08_determinant.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
 | D.01 | [The derivative and finite differences](d01_derivative.ipynb) |
+| D.02 | [Partial and directional derivatives](d02_directional.ipynb) |
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
 
