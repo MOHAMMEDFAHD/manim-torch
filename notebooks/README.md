@@ -21,6 +21,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | D.02 | [Partial and directional derivatives](d02_directional.ipynb) |
 | D.03 | [Gradient and gradient fields](d03_gradient.ipynb) |
 | D.04 | [The Jacobian matrix](d04_jacobian.ipynb) |
+| D.05 | [The Hessian and curvature](d05_hessian.ipynb) |
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
 

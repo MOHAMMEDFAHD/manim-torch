@@ -150,6 +150,15 @@ Bend an (r, θ) grid into arcs and rays with the polar map, then zoom in on one 
 - Film: [`gallery/d04_jacobian.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d04_jacobian.py), scene `JacobianFilm`
 - Notebook: [`notebooks/d04_jacobian.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d04_jacobian.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d04_jacobian.ipynb)
 
+## D.05 The Hessian and curvature
+
+![D.05 The Hessian and curvature](_static/gallery/d05_hessian.gif)
+
+A bowl, a dome and a saddle, all with ∇f = 0 at the centre, told apart only by the signs of their Hessian's eigenvalues. On the twisted saddle 2xy the eigenvectors find the diagonal directions where the surface bends up and down. The quadratic model of cos x · cos y hugs the true curve near the point and drifts away farther out, its error growing about a thousand times for ten times the distance. Then a zero eigenvalue the test can't decide, a narrow valley whose eigenvalue ratio of 25 makes gradient descent crawl, and the 4 TB a full Hessian would take for a million parameters.
+
+- Film: [`gallery/d05_hessian.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d05_hessian.py), scene `HessianFilm`
+- Notebook: [`notebooks/d05_hessian.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d05_hessian.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d05_hessian.ipynb)
+
 ## D.08 Reverse-mode differentiation
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
