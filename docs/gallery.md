@@ -159,6 +159,15 @@ A bowl, a dome and a saddle, all with ∇f = 0 at the centre, told apart only by
 - Film: [`gallery/d05_hessian.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d05_hessian.py), scene `HessianFilm`
 - Notebook: [`notebooks/d05_hessian.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d05_hessian.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d05_hessian.ipynb)
 
+## D.06 The computational graph
+
+![D.06 The computational graph](_static/gallery/d06_graph.gif)
+
+Run y = sin(x · w) + x line by line and watch a node appear for each operation, with its value. x feeds two nodes, so two paths lead back to it. The nodes take the names PyTorch gives them, `MulBackward0`, `SinBackward0`, `AddBackward0` and `AccumulateGrad`, and the edges turn round to follow `next_functions`. After `backward()`, x.grad is the sum of its two paths, and the graph is freed, so a second backward is refused. `no_grad` and `detach` record nothing, and an `if` records a different graph each time.
+
+- Film: [`gallery/d06_graph.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d06_graph.py), scene `GraphFilm`
+- Notebook: [`notebooks/d06_graph.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d06_graph.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d06_graph.ipynb)
+
 ## D.08 Reverse-mode differentiation
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
