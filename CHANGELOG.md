@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film D.01, the derivative and finite differences, with its notebook.
 - Film L.08, determinant and log-determinant, with its notebook.
 - Film L.06, vector norms, with its notebook.
 - Film L.04, matrix multiplication and batching, with its notebook.

@@ -40,6 +40,7 @@ FILMS = (
     FilmEntry("l06_vector_norms", "l06_vector_norms", "VectorNormsFilm", "l06_numbers"),
     FilmEntry("l08_determinant", "l08_determinant", "DeterminantFilm", "l08_numbers"),
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
+    FilmEntry("d01_derivative", "d01_derivative", "DerivativeFilm", "d01_numbers"),
     FilmEntry("d08_reverse_mode", "d08_reverse_mode", "ReverseModeFilm", "d08_numbers"),
     FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
 )

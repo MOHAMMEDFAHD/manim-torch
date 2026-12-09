@@ -114,6 +114,15 @@ Find the arrows a matrix keeps on their lines and see it become a plain stretch 
 - Film: [`gallery/l13_eigen.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l13_eigen.py), scene `EigenFilm`
 - Notebook: [`notebooks/l13_eigen.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb)
 
+## D.01 The derivative and finite differences
+
+![D.01 The derivative and finite differences](_static/gallery/d01_derivative.gif)
+
+Watch a secant on sin x turn into the tangent as h shrinks, with its slope reaching cos 1, the number autograd puts in `x.grad`. A central difference gets much closer at the same h: its error falls 100 times per step against 10. Then `torch.gradient` on 13 samples, weaker at the edges and better with `edge_order=2`, and the error against h from 1 to 1e-16 on log scales: slopes 1 and 2, then round-off taking over, which is why smaller h is not always better and why `gradcheck` works in float64.
+
+- Film: [`gallery/d01_derivative.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d01_derivative.py), scene `DerivativeFilm`
+- Notebook: [`notebooks/d01_derivative.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d01_derivative.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d01_derivative.ipynb)
+
 ## D.08 Reverse-mode differentiation
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
