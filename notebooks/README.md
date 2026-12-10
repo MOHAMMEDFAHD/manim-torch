@@ -27,6 +27,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
 | D.09 | [Forward mode and dual numbers](d09_forward_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
+| D.11 | [Graph control: leaves, accumulation, detach and no-grad](d11_graph_control.ipynb) |
 
 ## Run on Colab
 
