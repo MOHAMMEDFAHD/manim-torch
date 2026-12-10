@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film D.07, the multivariate chain rule, with its notebook.
 - Film D.06, the computational graph, with its notebook.
 - Film D.05, the Hessian and curvature, with its notebook.
 - Film D.04, the Jacobian matrix, with its notebook.
