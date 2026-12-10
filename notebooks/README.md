@@ -25,6 +25,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | D.06 | [The computational graph](d06_graph.ipynb) |
 | D.07 | [The multivariate chain rule](d07_chain_rule.ipynb) |
 | D.08 | [Reverse-mode differentiation](d08_reverse_mode.ipynb) |
+| D.09 | [Forward mode and dual numbers](d09_forward_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
 
 ## Run on Colab
