@@ -168,6 +168,15 @@ Run y = sin(x · w) + x line by line and watch a node appear for each operation,
 - Film: [`gallery/d06_graph.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d06_graph.py), scene `GraphFilm`
 - Notebook: [`notebooks/d06_graph.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d06_graph.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d06_graph.ipynb)
 
+## D.07 The multivariate chain rule
+
+![D.07 The multivariate chain rule](_static/gallery/d07_chain_rule.gif)
+
+Follow y = exp(sin(x²)) as three stretches that multiply into x.grad. Then three Jacobians of a small network, drawn with their true shapes, whose product matches `jacrev` of the whole chain. Grouped from the output side every middle result is one row, 64 flops; from the input side a matrix-matrix product comes first, 150 flops, and at width 1000 the gap grows to 500 times, counted by `FlopCounterMode`. Last, a diamond where x reaches y along two paths and their products add up to x.grad.
+
+- Film: [`gallery/d07_chain_rule.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d07_chain_rule.py), scene `ChainRuleFilm`
+- Notebook: [`notebooks/d07_chain_rule.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d07_chain_rule.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d07_chain_rule.ipynb)
+
 ## D.08 Reverse-mode differentiation
 
 ![D.08 Reverse-mode differentiation](_static/gallery/d08_reverse_mode.gif)
