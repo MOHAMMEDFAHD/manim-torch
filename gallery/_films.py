@@ -48,5 +48,6 @@ FILMS = (
     FilmEntry("d06_graph", "d06_graph", "GraphFilm", "d06_numbers"),
     FilmEntry("d07_chain_rule", "d07_chain_rule", "ChainRuleFilm", "d07_numbers"),
     FilmEntry("d08_reverse_mode", "d08_reverse_mode", "ReverseModeFilm", "d08_numbers"),
+    FilmEntry("d09_forward_mode", "d09_forward_mode", "ForwardModeFilm", "d09_numbers"),
     FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
 )

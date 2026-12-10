@@ -186,6 +186,15 @@ Record `y = sin(x * w) + x` and see what each node saves for later, then walk ba
 - Film: [`gallery/d08_reverse_mode.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d08_reverse_mode.py), scene `ReverseModeFilm`
 - Notebook: [`notebooks/d08_reverse_mode.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d08_reverse_mode.ipynb)
 
+## D.09 Forward mode and dual numbers
+
+![D.09 Forward mode and dual numbers](_static/gallery/d09_forward_mode.gif)
+
+Dual numbers a + a'ε with ε² = 0 turn the product rule and the chain rule into plain arithmetic. Run f(x) = (x0 · x1, sin x0) on them: every node carries a value and a tangent, and seeding v = e₁ gives the first column of J, v = e₂ the second, exactly, with no step h, unlike a finite difference. Forward mode fills J column by column and reverse mode row by row; a map from one number to 1000 gets its whole Jacobian from a single `jvp`.
+
+- Film: [`gallery/d09_forward_mode.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d09_forward_mode.py), scene `ForwardModeFilm`
+- Notebook: [`notebooks/d09_forward_mode.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d09_forward_mode.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d09_forward_mode.ipynb)
+
 ## D.10 Backpropagation through a small network
 
 ![D.10 Backpropagation through a small network](_static/gallery/d10_backprop_mlp.gif)
