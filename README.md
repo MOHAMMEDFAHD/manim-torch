@@ -44,6 +44,7 @@ from PyTorch itself when the scene renders.
 | D.09 | [Forward mode and dual numbers](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d09_forward_mode.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d09_forward_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d10_backprop_mlp.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb) |
 | D.11 | [Graph control: leaves, accumulation, detach and no-grad](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d11_graph_control.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d11_graph_control.ipynb) |
+| D.12 | [Custom autograd functions and gradient checking](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d12_gradcheck.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d12_gradcheck.ipynb) |
 
 See the [gallery](https://mohammedfahd.github.io/manim-torch/gallery.html) for what each one shows.
 

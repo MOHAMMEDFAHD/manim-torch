@@ -213,6 +213,15 @@ One example forward and backward through a 3-5-3 network: δ at the output, each
 - Film: [`gallery/d11_graph_control.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d11_graph_control.py), scene `GraphControlFilm`
 - Notebook: [`notebooks/d11_graph_control.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d11_graph_control.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d11_graph_control.ipynb)
 
+## D.12 Custom autograd functions and gradient checking
+
+![D.12 Custom autograd functions and gradient checking](_static/gallery/d12_gradcheck.gif)
+
+A softmax written as a `torch.autograd.Function` with its own backward. `gradcheck` builds the Jacobian twice: row by row from the backward, one basis vector per call, and column by column from ±ε nudges. Every cell is compared within atol + rtol·|J|. A backward that treats softmax as elementwise gets the diagonal right and fails all six off-diagonal cells; a correct backward fails in float32; `gradgradcheck` checks the second derivative.
+
+- Film: [`gallery/d12_gradcheck.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d12_gradcheck.py), scene `GradcheckFilm`
+- Notebook: [`notebooks/d12_gradcheck.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d12_gradcheck.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d12_gradcheck.ipynb)
+
 ## Render a film
 
 From the repository root, after installing the package:
