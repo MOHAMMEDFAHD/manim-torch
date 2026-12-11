@@ -52,4 +52,5 @@ FILMS = (
     FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
     FilmEntry("d11_graph_control", "d11_graph_control", "GraphControlFilm", "d11_numbers"),
     FilmEntry("d12_gradcheck", "d12_gradcheck", "GradcheckFilm", "d12_numbers"),
+    FilmEntry("d13_hessian_vector", "d13_hessian_vector", "HessianVectorFilm", "d13_numbers"),
 )
