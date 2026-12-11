@@ -7,6 +7,12 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `TextAxes`: axes whose tick labels are plain text, so plots render without
+  LaTeX, and a label can be any string, such as `π/2`.
+- `BracketMatrix`: a matrix between square brackets, every number written by
+  `fmt`, with `row`, `column`, `boxes` to mark cells, and `update_values`.
+- `CodeLines`: a few lines of code in a monospace font, coloured by line, that
+  shrink together to fit a width.
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
 - Film D.14, numerical integration, with its notebook.

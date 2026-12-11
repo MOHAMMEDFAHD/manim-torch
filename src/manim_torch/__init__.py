@@ -18,6 +18,8 @@ from manim_torch.theme import Theme, get_theme, set_theme
 if TYPE_CHECKING:
     from manim_torch.core.recorder import OpRecorder
     from manim_torch.mobjects import (
+        BracketMatrix,
+        CodeLines,
         CodePanel,
         CompGraph,
         GraphBox,
@@ -27,6 +29,7 @@ if TYPE_CHECKING:
         ShapeBadge,
         TensorCell,
         TensorGrid,
+        TextAxes,
         ViewLink,
     )
     from manim_torch.scenes import TorchLinearMapScene
@@ -34,6 +37,8 @@ if TYPE_CHECKING:
 __version__ = "0.1.0"
 
 __all__ = [
+    "BracketMatrix",
+    "CodeLines",
     "CodePanel",
     "CompGraph",
     "GraphBox",
@@ -44,6 +49,7 @@ __all__ = [
     "ShapeBadge",
     "TensorCell",
     "TensorGrid",
+    "TextAxes",
     "Theme",
     "TorchLinearMapScene",
     "ViewLink",
@@ -53,6 +59,8 @@ __all__ = [
 ]
 
 _DRAWINGS = (
+    "BracketMatrix",
+    "CodeLines",
     "CodePanel",
     "CompGraph",
     "GraphBox",
@@ -62,6 +70,7 @@ _DRAWINGS = (
     "ShapeBadge",
     "TensorCell",
     "TensorGrid",
+    "TextAxes",
     "ViewLink",
 )
 

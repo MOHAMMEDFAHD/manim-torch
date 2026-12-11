@@ -11,6 +11,13 @@ The public API is what each module lists in `__all__`.
 .. autoclass:: manim_torch.TensorCell
 ```
 
+## Drawing a matrix on paper
+
+```{eval-rst}
+.. autoclass:: manim_torch.BracketMatrix
+   :members: shape, cell, text, row, column, boxes, update_values
+```
+
 ## Drawing memory
 
 ```{eval-rst}
@@ -40,6 +47,16 @@ The public API is what each module lists in `__all__`.
 ```{eval-rst}
 .. autoclass:: manim_torch.CodePanel
    :members: focus, output
+
+.. autoclass:: manim_torch.CodeLines
+   :members: line, source
+```
+
+## Plotting without LaTeX
+
+```{eval-rst}
+.. autoclass:: manim_torch.TextAxes
+   :members: label_texts
 ```
 
 ## Drawing a network
