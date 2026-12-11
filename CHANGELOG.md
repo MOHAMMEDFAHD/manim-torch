@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film D.14, numerical integration, with its notebook.
 - Film D.13, higher-order derivatives and Hessian-vector products, with its
   notebook.
 - Film D.12, custom autograd functions and gradient checking, with its notebook.

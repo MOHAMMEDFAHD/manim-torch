@@ -46,6 +46,7 @@ from PyTorch itself when the scene renders.
 | D.11 | [Graph control: leaves, accumulation, detach and no-grad](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d11_graph_control.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d11_graph_control.ipynb) |
 | D.12 | [Custom autograd functions and gradient checking](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d12_gradcheck.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d12_gradcheck.ipynb) |
 | D.13 | [Higher-order derivatives and Hessian-vector products](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d13_hessian_vector.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d13_hessian_vector.ipynb) |
+| D.14 | [Numerical integration](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d14_integration.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d14_integration.ipynb) |
 
 See the [gallery](https://mohammedfahd.github.io/manim-torch/gallery.html) for what each one shows.
 
