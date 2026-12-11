@@ -50,4 +50,5 @@ FILMS = (
     FilmEntry("d08_reverse_mode", "d08_reverse_mode", "ReverseModeFilm", "d08_numbers"),
     FilmEntry("d09_forward_mode", "d09_forward_mode", "ForwardModeFilm", "d09_numbers"),
     FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
+    FilmEntry("d11_graph_control", "d11_graph_control", "GraphControlFilm", "d11_numbers"),
 )

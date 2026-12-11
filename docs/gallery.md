@@ -204,6 +204,15 @@ One example forward and backward through a 3-5-3 network: δ at the output, each
 - Film: [`gallery/d10_backprop_mlp.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d10_backprop_mlp.py), scene `BackpropFilm`
 - Notebook: [`notebooks/d10_backprop_mlp.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d10_backprop_mlp.ipynb)
 
+## D.11 Graph control: leaves, accumulation, detach and no-grad
+
+![D.11 Graph control: leaves, accumulation, detach and no-grad](_static/gallery/d11_graph_control.gif)
+
+`.grad` drawn as a bucket: three `backward()` calls fill it to 2, 4 and 6, and `zero_grad()` empties it to None. Four micro-batches, each loss divided by 4, add up to the full-batch gradient. `detach()` cuts one path of z = (w·w).detach()·w, so w.grad is 1, not 3, yet the detached tensor shares memory with the original. Then non-leaves and `retain_grad`, `no_grad`, `enable_grad` and `inference_mode`.
+
+- Film: [`gallery/d11_graph_control.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d11_graph_control.py), scene `GraphControlFilm`
+- Notebook: [`notebooks/d11_graph_control.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d11_graph_control.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d11_graph_control.ipynb)
+
 ## Render a film
 
 From the repository root, after installing the package:
