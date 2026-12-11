@@ -53,4 +53,5 @@ FILMS = (
     FilmEntry("d11_graph_control", "d11_graph_control", "GraphControlFilm", "d11_numbers"),
     FilmEntry("d12_gradcheck", "d12_gradcheck", "GradcheckFilm", "d12_numbers"),
     FilmEntry("d13_hessian_vector", "d13_hessian_vector", "HessianVectorFilm", "d13_numbers"),
+    FilmEntry("d14_integration", "d14_integration", "IntegrationFilm", "d14_numbers"),
 )

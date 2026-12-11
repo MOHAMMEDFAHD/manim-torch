@@ -30,6 +30,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | D.11 | [Graph control: leaves, accumulation, detach and no-grad](d11_graph_control.ipynb) |
 | D.12 | [Custom autograd functions and gradient checking](d12_gradcheck.ipynb) |
 | D.13 | [Higher-order derivatives and Hessian-vector products](d13_hessian_vector.ipynb) |
+| D.14 | [Numerical integration](d14_integration.ipynb) |
 
 ## Run on Colab
 

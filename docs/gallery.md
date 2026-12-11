@@ -231,6 +231,15 @@ With `create_graph=True` the backward of f = x³ is recorded as new nodes, and a
 - Film: [`gallery/d13_hessian_vector.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d13_hessian_vector.py), scene `HessianVectorFilm`
 - Notebook: [`notebooks/d13_hessian_vector.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d13_hessian_vector.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d13_hessian_vector.ipynb)
 
+## D.14 Numerical integration
+
+![D.14 Numerical integration](_static/gallery/d14_integration.gif)
+
+Trapezoids fill the area under sin x on [0, π]. Four give 1.89612, and each doubling of n divides the error by about 4, because it goes like h². `cumulative_trapezoid` traces 1 − cos x beside the curve. Under sin x the trapezoids come in low, under eˣ high: the sign follows f″. Then the code, the gradient weights h/2, h, …, h/2, and ROC-AUC as a trapezoid sum.
+
+- Film: [`gallery/d14_integration.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d14_integration.py), scene `IntegrationFilm`
+- Notebook: [`notebooks/d14_integration.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d14_integration.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d14_integration.ipynb)
+
 ## Render a film
 
 From the repository root, after installing the package:
