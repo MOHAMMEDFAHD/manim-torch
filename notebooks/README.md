@@ -28,6 +28,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | D.09 | [Forward mode and dual numbers](d09_forward_mode.ipynb) |
 | D.10 | [Backpropagation through a small network](d10_backprop_mlp.ipynb) |
 | D.11 | [Graph control: leaves, accumulation, detach and no-grad](d11_graph_control.ipynb) |
+| D.12 | [Custom autograd functions and gradient checking](d12_gradcheck.ipynb) |
 
 ## Run on Colab
 

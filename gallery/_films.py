@@ -51,4 +51,5 @@ FILMS = (
     FilmEntry("d09_forward_mode", "d09_forward_mode", "ForwardModeFilm", "d09_numbers"),
     FilmEntry("d10_backprop_mlp", "d10_backprop_mlp", "BackpropFilm", "d10_numbers"),
     FilmEntry("d11_graph_control", "d11_graph_control", "GraphControlFilm", "d11_numbers"),
+    FilmEntry("d12_gradcheck", "d12_gradcheck", "GradcheckFilm", "d12_numbers"),
 )

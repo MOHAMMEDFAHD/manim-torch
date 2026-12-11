@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - A film standard (`docs/film_standard.md`): what every film must cover,
   how it is paced, and when it counts as done.
+- Film D.12, custom autograd functions and gradient checking, with its notebook.
 - Film D.11, graph control: leaves, accumulation, detach and no-grad, with its
   notebook.
 - Film D.09, forward mode and dual numbers, with its notebook.
