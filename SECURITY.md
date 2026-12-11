@@ -2,8 +2,7 @@
 
 ## Supported versions
 
-No version has been released yet. Once 0.1.0 is out, security fixes are made
-for the latest released version.
+Security fixes are made for the latest released version.
 
 ## Reporting a vulnerability
 

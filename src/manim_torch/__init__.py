@@ -34,7 +34,7 @@ if TYPE_CHECKING:
     )
     from manim_torch.scenes import TorchLinearMapScene
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "BracketMatrix",

@@ -6,6 +6,11 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+All fourteen Differentiation films are in, with their notebooks, and the
+library gains three drawings for plots, matrices and code.
+
 ### Added
 - `TextAxes`: axes whose tick labels are plain text, so plots render without
   LaTeX, and a label can be any string, such as `π/2`.
@@ -138,5 +143,6 @@ PyTorch with full branch coverage:
 - Documentation with a gallery, the API reference, the trace format and the
   design decisions.
 
-[Unreleased]: https://github.com/MOHAMMEDFAHD/manim-torch/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/MOHAMMEDFAHD/manim-torch/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.2.0
 [0.1.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.1.0
