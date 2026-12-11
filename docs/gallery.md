@@ -222,6 +222,15 @@ A softmax written as a `torch.autograd.Function` with its own backward. `gradche
 - Film: [`gallery/d12_gradcheck.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d12_gradcheck.py), scene `GradcheckFilm`
 - Notebook: [`notebooks/d12_gradcheck.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d12_gradcheck.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d12_gradcheck.ipynb)
 
+## D.13 Higher-order derivatives and Hessian-vector products
+
+![D.13 Higher-order derivatives and Hessian-vector products](_static/gallery/d13_hessian_vector.gif)
+
+With `create_graph=True` the backward of f = x³ is recorded as new nodes, and a second backward runs through them: 12, then 6. Without it, the second call fails. For f(x, y) = x²y + y³, the gradient arrow moves as the point slides along v, and the difference quotient approaches Hv = (2, 2), computed three ways. A table of n² against n shows why nobody builds the Hessian, and the WGAN-GP gradient penalty trains through a gradient.
+
+- Film: [`gallery/d13_hessian_vector.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d13_hessian_vector.py), scene `HessianVectorFilm`
+- Notebook: [`notebooks/d13_hessian_vector.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d13_hessian_vector.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d13_hessian_vector.ipynb)
+
 ## Render a film
 
 From the repository root, after installing the package:
