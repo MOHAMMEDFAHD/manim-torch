@@ -87,6 +87,15 @@ Watch a row of A turn to lie along a column of B, pair up and sum into one entry
 - Film: [`gallery/l04_matmul.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l04_matmul.py), scene `MatmulFilm`
 - Notebook: [`notebooks/l04_matmul.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l04_matmul.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l04_matmul.ipynb)
 
+## L.05 Einsum and tensor contraction
+
+![L.05 Einsum and tensor contraction](_static/gallery/l05_einsum.gif)
+
+Tensors as nodes and indices as legs. In `ij,jk->ik` the shared leg j joins and disappears, with real values and C[0, 1] = 28 worked out. The trace is a leg that loops back. In attention scores, d is summed while b and h, shared but kept, pass through as batch indices. A chain of three matrices costs 400,000 or 40,000,000 FLOPs depending on the pairing, and without opt_einsum `torch.einsum` goes left to right.
+
+- Film: [`gallery/l05_einsum.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l05_einsum.py), scene `EinsumFilm`
+- Notebook: [`notebooks/l05_einsum.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l05_einsum.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l05_einsum.ipynb)
+
 ## L.06 Vector norms
 
 ![L.06 Vector norms](_static/gallery/l06_vector_norms.gif)

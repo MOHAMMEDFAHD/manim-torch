@@ -14,6 +14,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.01 | [Dot product, cosine similarity, cross product](l01_dot_product.ipynb) |
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
 | L.04 | [Matrix multiplication and batching](l04_matmul.ipynb) |
+| L.05 | [Einsum and tensor contraction](l05_einsum.ipynb) |
 | L.06 | [Vector norms](l06_vector_norms.ipynb) |
 | L.08 | [Determinant and log-determinant](l08_determinant.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
