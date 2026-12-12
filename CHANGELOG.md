@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Film L.12, QR factorization, with its notebook.
 - Film L.05, einsum and tensor contraction, with its notebook.
 
 ## [0.2.0] - 2026-12-12

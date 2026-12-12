@@ -114,6 +114,15 @@ Watch the unit square become a parallelogram of area 5, with ad - bc, PyTorch's 
 - Film: [`gallery/l08_determinant.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l08_determinant.py), scene `DeterminantFilm`
 - Notebook: [`notebooks/l08_determinant.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l08_determinant.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l08_determinant.ipynb)
 
+## L.12 QR factorization
+
+![L.12 QR factorization](_static/gallery/l12_qr.gif)
+
+Three skewed columns in 3-D become three directions at right angles: each loses its shadows on the directions found so far, and the shadow lengths fill R. A Householder mirror sends a1 to (-2.24, 0, 0), which is why `torch.linalg.qr` returns the same Q and R up to column signs. On the 10 x 10 Hilbert matrix, classical Gram-Schmidt's Q is not orthogonal at all, while Householder's is to the last digit.
+
+- Film: [`gallery/l12_qr.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l12_qr.py), scene `QRFilm`
+- Notebook: [`notebooks/l12_qr.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l12_qr.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l12_qr.ipynb)
+
 ## L.13 Eigenvalues and eigenvectors
 
 ![L.13 Eigenvalues and eigenvectors](_static/gallery/l13_eigen.gif)
