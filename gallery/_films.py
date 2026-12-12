@@ -37,6 +37,7 @@ FILMS = (
     FilmEntry("l01_dot_product", "l01_dot_product", "DotProductFilm", "l01_numbers"),
     FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
     FilmEntry("l04_matmul", "l04_matmul", "MatmulFilm", "l04_numbers"),
+    FilmEntry("l05_einsum", "l05_einsum", "EinsumFilm", "l05_numbers"),
     FilmEntry("l06_vector_norms", "l06_vector_norms", "VectorNormsFilm", "l06_numbers"),
     FilmEntry("l08_determinant", "l08_determinant", "DeterminantFilm", "l08_numbers"),
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),

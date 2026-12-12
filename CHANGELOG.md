@@ -6,6 +6,9 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Film L.05, einsum and tensor contraction, with its notebook.
+
 ## [0.2.0] - 2026-12-12
 
 All fourteen Differentiation films are in, with their notebooks, and the
