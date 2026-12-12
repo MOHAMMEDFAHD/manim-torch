@@ -40,6 +40,7 @@ FILMS = (
     FilmEntry("l05_einsum", "l05_einsum", "EinsumFilm", "l05_numbers"),
     FilmEntry("l06_vector_norms", "l06_vector_norms", "VectorNormsFilm", "l06_numbers"),
     FilmEntry("l08_determinant", "l08_determinant", "DeterminantFilm", "l08_numbers"),
+    FilmEntry("l12_qr", "l12_qr", "QRFilm", "l12_numbers"),
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
     FilmEntry("d01_derivative", "d01_derivative", "DerivativeFilm", "d01_numbers"),
     FilmEntry("d02_directional", "d02_directional", "DirectionalFilm", "d02_numbers"),
