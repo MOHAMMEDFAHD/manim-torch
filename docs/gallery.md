@@ -132,6 +132,15 @@ Find the arrows a matrix keeps on their lines and see it become a plain stretch 
 - Film: [`gallery/l13_eigen.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l13_eigen.py), scene `EigenFilm`
 - Notebook: [`notebooks/l13_eigen.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb)
 
+## L.15 Singular value decomposition and rank
+
+![L.15 Singular value decomposition and rank](_static/gallery/l15_svd.gif)
+
+The unit circle under a 2 x 2 matrix, taken apart: Vᵀ turns it by -40.9°, Σ stretches it by 2.7 and 0.463, and U turns it by 22.5°, landing exactly on the ellipse A makes. Then a 96 x 96 picture rebuilt from 1, 2, 5, 10 and 23 rank-1 layers, with the spectral error equal to the first singular value left out each time. `matrix_rank` counts the values above a tolerance, drawn on the bar chart, and a noisy rank-2 matrix shows why rank needs a threshold.
+
+- Film: [`gallery/l15_svd.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l15_svd.py), scene `SVDFilm`
+- Notebook: [`notebooks/l15_svd.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l15_svd.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l15_svd.ipynb)
+
 ## D.01 The derivative and finite differences
 
 ![D.01 The derivative and finite differences](_static/gallery/d01_derivative.gif)
