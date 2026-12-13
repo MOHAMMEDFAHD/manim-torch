@@ -105,6 +105,15 @@ Measure (3, -4) three ways: 7 along the grid, 5 straight, 4 by its biggest part,
 - Film: [`gallery/l06_vector_norms.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l06_vector_norms.py), scene `VectorNormsFilm`
 - Notebook: [`notebooks/l06_vector_norms.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l06_vector_norms.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l06_vector_norms.ipynb)
 
+## L.07 Matrix norms and the condition number
+
+![L.07 Matrix norms and the condition number](_static/gallery/l07_condition.gif)
+
+The unit circle becomes an ellipse whose long semi-axis is ‖A‖₂ = σmax. The spectral, Frobenius and nuclear norms are built from the same two singular values, and `matrix_norm` with no `ord` turns out to be Frobenius: 10 for the 100 x 100 identity, whose 2-norm is 1. An error disc around b, pulled back through A⁻¹, becomes a thin ellipse, and the worst relative error grows by exactly κ = 4.98. A nearly singular family pushes κ from 6.85 to 4000.
+
+- Film: [`gallery/l07_condition.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l07_condition.py), scene `ConditionFilm`
+- Notebook: [`notebooks/l07_condition.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l07_condition.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l07_condition.ipynb)
+
 ## L.08 Determinant and log-determinant
 
 ![L.08 Determinant and log-determinant](_static/gallery/l08_determinant.gif)

@@ -16,6 +16,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.04 | [Matrix multiplication and batching](l04_matmul.ipynb) |
 | L.05 | [Einsum and tensor contraction](l05_einsum.ipynb) |
 | L.06 | [Vector norms](l06_vector_norms.ipynb) |
+| L.07 | [Matrix norms and the condition number](l07_condition.ipynb) |
 | L.08 | [Determinant and log-determinant](l08_determinant.ipynb) |
 | L.12 | [QR factorization](l12_qr.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
