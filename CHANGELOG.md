@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Film L.09, linear systems and the inverse, with its notebook.
 - Film L.07, matrix norms and the condition number, with its notebook.
 - Film L.15, singular value decomposition and rank, with its notebook.
 - Film L.12, QR factorization, with its notebook.
