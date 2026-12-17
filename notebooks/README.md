@@ -19,6 +19,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.07 | [Matrix norms and the condition number](l07_condition.ipynb) |
 | L.08 | [Determinant and log-determinant](l08_determinant.ipynb) |
 | L.09 | [Linear systems and the inverse](l09_solve.ipynb) |
+| L.10 | [LU factorization with partial pivoting](l10_lu.ipynb) |
 | L.12 | [QR factorization](l12_qr.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
 | L.15 | [Singular value decomposition and rank](l15_svd.ipynb) |
