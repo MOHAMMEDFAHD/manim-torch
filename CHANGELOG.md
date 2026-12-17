@@ -17,6 +17,7 @@ All notable changes to this project are recorded here. The format follows
 - `apt-get` retries in CI when the package server does not answer.
 
 ### Added
+- Film T.09, concatenate, stack and split, with its notebook.
 - Film T.07, gather, scatter and advanced indexing, with its notebook.
 - Film T.06, basic indexing and slicing, with its notebook.
 - Film T.02, creation sequences, with its notebook.
