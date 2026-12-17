@@ -23,6 +23,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.11 | [Cholesky factorization](l11_cholesky.ipynb) |
 | L.12 | [QR factorization](l12_qr.ipynb) |
 | L.13 | [Eigenvalues and eigenvectors](l13_eigen.ipynb) |
+| L.14 | [Power iteration](l14_power_iteration.ipynb) |
 | L.15 | [Singular value decomposition and rank](l15_svd.ipynb) |
 | D.01 | [The derivative and finite differences](d01_derivative.ipynb) |
 | D.02 | [Partial and directional derivatives](d02_directional.ipynb) |

@@ -46,6 +46,7 @@ FILMS = (
     FilmEntry("l11_cholesky", "l11_cholesky", "CholeskyFilm", "l11_numbers"),
     FilmEntry("l12_qr", "l12_qr", "QRFilm", "l12_numbers"),
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
+    FilmEntry("l14_power_iteration", "l14_power_iteration", "PowerIterationFilm", "l14_numbers"),
     FilmEntry("l15_svd", "l15_svd", "SVDFilm", "l15_numbers"),
     FilmEntry("d01_derivative", "d01_derivative", "DerivativeFilm", "d01_numbers"),
     FilmEntry("d02_directional", "d02_directional", "DirectionalFilm", "d02_numbers"),
