@@ -78,6 +78,15 @@ Line shapes up from the right and watch size-1 dims stretch with stride 0 and no
 - Film: [`gallery/t08_broadcasting.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t08_broadcasting.py), scene `BroadcastingFilm`
 - Notebook: [`notebooks/t08_broadcasting.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t08_broadcasting.ipynb)
 
+## T.09 Concatenate, stack and split
+
+![T.09 Concatenate, stack and split](_static/gallery/t09_cat_stack.gif)
+
+Two 2 x 3 slabs, holding 0 to 5 and 10 to 15: `torch.cat` along dim 0 slides one under the other into a 4 x 3, and along dim 1 puts them side by side. `torch.stack` puts one behind the other on a new axis, (2, 2, 3), and equals unsqueeze plus cat. `split` cuts them apart again into views, with a short last piece, while cat always copies. `chunk(arange(6), 4)` gives only 3 pieces, where `tensor_split` gives exactly 4. Then mismatched shapes, and batching with `default_collate` and a U-Net skip connection.
+
+- Film: [`gallery/t09_cat_stack.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t09_cat_stack.py), scene `CatStackFilm`
+- Notebook: [`notebooks/t09_cat_stack.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t09_cat_stack.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t09_cat_stack.ipynb)
+
 ## T.11 Reductions along an axis
 
 ![T.11 Reductions along an axis](_static/gallery/t11_reductions.gif)
