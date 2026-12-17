@@ -87,6 +87,15 @@ Two 2 x 3 slabs, holding 0 to 5 and 10 to 15: `torch.cat` along dim 0 slides one
 - Film: [`gallery/t09_cat_stack.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t09_cat_stack.py), scene `CatStackFilm`
 - Notebook: [`notebooks/t09_cat_stack.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t09_cat_stack.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t09_cat_stack.ipynb)
 
+## T.10 Element-wise and special functions
+
+![T.10 Element-wise and special functions](_static/gallery/t10_elementwise.gif)
+
+Five inputs travel one by one through the graph of `torch.special.erf`, down to the axis, up to the curve and across to the output, which keeps the input's shape. Then the curve changes to exp, to gammaln, which is infinite at 0, -1 and -2, and to ndtr, the normal CDF. The Jacobian of erf is zero everywhere off the diagonal, so backward only multiplies by f'(x). `p * torch.log(p)` gives nan when p has a zero, while `torch.special.xlogy` gives log 2. Then overflow in float32, and GELU as x times ndtr(x).
+
+- Film: [`gallery/t10_elementwise.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t10_elementwise.py), scene `ElementwiseFilm`
+- Notebook: [`notebooks/t10_elementwise.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t10_elementwise.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t10_elementwise.ipynb)
+
 ## T.11 Reductions along an axis
 
 ![T.11 Reductions along an axis](_static/gallery/t11_reductions.gif)
