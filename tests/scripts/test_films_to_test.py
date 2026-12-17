@@ -50,16 +50,38 @@ def test_docs_only_still_runs_the_quick_checks():
     assert pick("pull_request", ["README.md"], TESTS) == ALWAYS
 
 
-def test_pushes_and_manual_runs_test_every_film():
-    assert pick("push", ["gallery/l09_solve.py"], TESTS) == [ALL]
+def test_a_push_to_main_tests_only_what_it_changed():
+    assert pick("push", ["gallery/l09_solve.py"], TESTS) == [
+        *ALWAYS,
+        "tests/gallery/test_l09_solve.py",
+    ]
+    assert pick("push", ["src/manim_torch/theme.py"], TESTS) == [ALL]
+
+
+def test_weekly_and_manual_runs_test_every_film():
+    assert pick("schedule", [], TESTS) == [ALL]
     assert pick("workflow_dispatch", [], TESTS) == [ALL]
 
 
-def test_the_script_runs_from_the_command_line():
+def test_unknown_changes_test_every_film():
+    assert pick("push", None, TESTS) == [ALL]
+
+
+def run_script(*args):
     out = subprocess.run(
-        [sys.executable, str(ROOT / "scripts/films_to_test.py"), "push", "HEAD"],
+        [sys.executable, str(ROOT / "scripts/films_to_test.py"), *args],
         check=True,
         capture_output=True,
         text=True,
     )
-    assert out.stdout.strip() == ALL
+    return out.stdout.strip()
+
+
+def test_the_script_runs_from_the_command_line():
+    assert run_script("schedule", "") == ALL
+    # A brand-new branch has no "before": git pushes forty zeros.
+    assert run_script("push", "0" * 40) == ALL
+    # A base git doesn't know.
+    assert run_script("push", "f" * 40) == ALL
+    # HEAD against itself: nothing changed, only the quick checks.
+    assert run_script("push", "HEAD") == " ".join(ALWAYS)
