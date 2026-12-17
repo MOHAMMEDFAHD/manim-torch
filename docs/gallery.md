@@ -195,6 +195,15 @@ Six points and a line, with each squared miss drawn as a square: two poor lines,
 - Film: [`gallery/l16_pinv.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l16_pinv.py), scene `PinvFilm`
 - Notebook: [`notebooks/l16_pinv.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l16_pinv.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l16_pinv.ipynb)
 
+## L.17 Matrix exponential and powers
+
+![L.17 Matrix exponential and powers](_static/gallery/l17_matrix_exp.gif)
+
+The field A x for a quarter-turn generator, and a point carried round a circle by e^(tA); at t = π/4, `torch.linalg.matrix_exp` gives the 45 degree rotation. Then the whole grid flowing: a rotation, a spiral sink with eigenvalues -0.25 ± i, and a shear where A² = 0. `torch.exp` works entry by entry and is not e^A. e^(A+B) differs from e^A e^B when A and B don't commute, while det e^X = e^(trace X) always holds. The raw series is fine for a small A and nearly three times wrong for a big one. Powers of the Fibonacci matrix, and an orthogonal layer built with `matrix_exp`, end it.
+
+- Film: [`gallery/l17_matrix_exp.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l17_matrix_exp.py), scene `MatrixExpFilm`
+- Notebook: [`notebooks/l17_matrix_exp.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l17_matrix_exp.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l17_matrix_exp.ipynb)
+
 ## D.01 The derivative and finite differences
 
 ![D.01 The derivative and finite differences](_static/gallery/d01_derivative.gif)
