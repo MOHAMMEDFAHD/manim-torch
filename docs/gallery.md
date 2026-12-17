@@ -105,6 +105,15 @@ Watch cells slide together and fold into one number along dim 0, dim 1 and every
 - Film: [`gallery/t11_reductions.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t11_reductions.py), scene `ReductionsFilm`
 - Notebook: [`notebooks/t11_reductions.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t11_reductions.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t11_reductions.ipynb)
 
+## T.12 Scans (prefix operations)
+
+![T.12 Scans (prefix operations)](_static/gallery/t12_scans.gif)
+
+Eight input bars, and under them the running total built bar by bar: each new bar is the last total plus one more input, up to 31. `torch.diff` takes the totals apart again, but drops the first input unless you pass `prepend`. A parallel scan reaches the same totals in three rounds, each adding the value 1, 2 and then 4 places back. Then cummax, cumprod, and `logcumsumexp` where log(cumsum(exp)) overflows, and nucleus sampling, which keeps tokens until their running probability passes 0.9.
+
+- Film: [`gallery/t12_scans.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t12_scans.py), scene `ScanFilm`
+- Notebook: [`notebooks/t12_scans.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t12_scans.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t12_scans.ipynb)
+
 ## L.01 Dot product, cosine similarity, cross product
 
 ![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
