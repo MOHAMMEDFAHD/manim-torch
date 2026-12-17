@@ -26,6 +26,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | L.14 | [Power iteration](l14_power_iteration.ipynb) |
 | L.15 | [Singular value decomposition and rank](l15_svd.ipynb) |
 | L.16 | [Pseudoinverse and least squares](l16_pinv.ipynb) |
+| L.17 | [Matrix exponential and powers](l17_matrix_exp.ipynb) |
 | D.01 | [The derivative and finite differences](d01_derivative.ipynb) |
 | D.02 | [Partial and directional derivatives](d02_directional.ipynb) |
 | D.03 | [Gradient and gradient fields](d03_gradient.ipynb) |

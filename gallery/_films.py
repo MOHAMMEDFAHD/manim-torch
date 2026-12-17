@@ -49,6 +49,7 @@ FILMS = (
     FilmEntry("l14_power_iteration", "l14_power_iteration", "PowerIterationFilm", "l14_numbers"),
     FilmEntry("l15_svd", "l15_svd", "SVDFilm", "l15_numbers"),
     FilmEntry("l16_pinv", "l16_pinv", "PinvFilm", "l16_numbers"),
+    FilmEntry("l17_matrix_exp", "l17_matrix_exp", "MatrixExpFilm", "l17_numbers"),
     FilmEntry("d01_derivative", "d01_derivative", "DerivativeFilm", "d01_numbers"),
     FilmEntry("d02_directional", "d02_directional", "DirectionalFilm", "d02_numbers"),
     FilmEntry("d03_gradient", "d03_gradient", "GradientFilm", "d03_numbers"),
