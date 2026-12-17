@@ -6,6 +6,12 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- CI renders the films in their own Films job, in parallel. On a pull request
+  only the films it adds or changes are rendered, so checks stay short as the
+  gallery grows. Every film is still rendered on each push to `main`.
+- `apt-get` retries in CI when the package server does not answer.
+
 ### Added
 - Film L.09, linear systems and the inverse, with its notebook.
 - Film L.07, matrix norms and the condition number, with its notebook.
