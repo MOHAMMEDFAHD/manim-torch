@@ -17,6 +17,7 @@ All notable changes to this project are recorded here. The format follows
 - `apt-get` retries in CI when the package server does not answer.
 
 ### Added
+- Film T.02, creation sequences, with its notebook.
 - Film L.17, matrix exponential and powers, with its notebook.
 - Film L.16, pseudoinverse and least squares, with its notebook.
 - Film L.14, power iteration, with its notebook.

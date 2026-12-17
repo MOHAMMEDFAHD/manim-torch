@@ -29,6 +29,7 @@ class FilmEntry:
 
 FILMS = (
     FilmEntry("t01_tensor", "t01_tensor", "TensorFilm", "t01_numbers"),
+    FilmEntry("t02_creation", "t02_creation", "CreationFilm", "t02_numbers"),
     FilmEntry("t03_shape", "t03_shape", "ShapeFilm", "t03_numbers"),
     FilmEntry("t04_strides", "t04_strides", "StridesFilm", "t04_numbers"),
     FilmEntry("t05_views", "t05_views", "ViewsFilm", "t05_numbers"),

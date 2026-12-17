@@ -6,6 +6,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | ID | Notebook |
 | --- | --- |
 | T.01 | [Tensor as an n-dimensional array](t01_tensor.ipynb) |
+| T.02 | [Creation sequences](t02_creation.ipynb) |
 | T.03 | [Shape, rank and number of elements](t03_shape.ipynb) |
 | T.04 | [Strides and memory layout](t04_strides.ipynb) |
 | T.05 | [Views: reshape, transpose, permute](t05_views.ipynb) |
