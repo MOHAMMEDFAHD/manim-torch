@@ -40,6 +40,7 @@ dev = [
   "jsonschema>=4.23",
   "pre-commit>=4",
   "pytest-cov>=6",
+  "pytest-xdist>=3.6",
   "nbmake>=1.5",
 ]
 docs = [

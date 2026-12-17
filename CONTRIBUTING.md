@@ -70,8 +70,12 @@ Run the same checks as CI before you push:
 ruff check .
 ruff format --check .
 mypy
-pytest
+pytest -n auto
 ```
+
+`-n auto` runs the tests on every CPU core. Rendering every film takes a
+while; to check one film, run its test file, such as
+`pytest tests/gallery/test_l09_solve.py`.
 
 If you add a function to `manim_torch.core`, test it against what PyTorch
 computes.
