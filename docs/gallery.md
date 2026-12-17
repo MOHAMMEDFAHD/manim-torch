@@ -123,6 +123,15 @@ Watch the unit square become a parallelogram of area 5, with ad - bc, PyTorch's 
 - Film: [`gallery/l08_determinant.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l08_determinant.py), scene `DeterminantFilm`
 - Notebook: [`notebooks/l08_determinant.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l08_determinant.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l08_determinant.ipynb)
 
+## L.09 Linear systems and the inverse
+
+![L.09 Linear systems and the inverse](_static/gallery/l09_solve.gif)
+
+Two lines cross at (0.8, 1.4), and the same numbers turn out to be the weights that mix the columns of A into b. A moves the grid and carries x to b; A⁻¹ moves it back. On the 10 x 10 Hilbert matrix, `inv(A) @ b` leaves a residual about 1e11 times larger than `torch.linalg.solve`. Two nearly parallel lines show a change of 0.01 in b moving x from (1, 1) to (0, 2), and a singular matrix shows `solve` raising while `solve_ex` reports.
+
+- Film: [`gallery/l09_solve.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l09_solve.py), scene `SolveFilm`
+- Notebook: [`notebooks/l09_solve.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l09_solve.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l09_solve.ipynb)
+
 ## L.12 QR factorization
 
 ![L.12 QR factorization](_static/gallery/l12_qr.gif)
