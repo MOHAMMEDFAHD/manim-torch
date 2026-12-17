@@ -132,6 +132,15 @@ Two lines cross at (0.8, 1.4), and the same numbers turn out to be the weights t
 - Film: [`gallery/l09_solve.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l09_solve.py), scene `SolveFilm`
 - Notebook: [`notebooks/l09_solve.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l09_solve.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l09_solve.ipynb)
 
+## L.10 LU factorization with partial pivoting
+
+![L.10 LU factorization with partial pivoting](_static/gallery/l10_lu.gif)
+
+Gaussian elimination on a 3 x 3 matrix, one step at a time: the largest pivot is swapped up and recorded in P, each multiplier clears a number below the pivot and moves into L, and what is left is U. `torch.linalg.lu` returns the same three matrices, and P L U gives back A. A pivot of 1e-20 shows why PyTorch swaps rows even when no pivot is zero: without the swap, x comes out (0, 1) instead of (1, 1). Then the determinant read off U, a singular matrix, `lu_factor` and `lu_solve` for many right-hand sides, and the LU weights of Glow.
+
+- Film: [`gallery/l10_lu.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l10_lu.py), scene `LUFilm`
+- Notebook: [`notebooks/l10_lu.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l10_lu.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l10_lu.ipynb)
+
 ## L.12 QR factorization
 
 ![L.12 QR factorization](_static/gallery/l12_qr.gif)
