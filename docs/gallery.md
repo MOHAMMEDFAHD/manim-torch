@@ -114,6 +114,15 @@ Eight input bars, and under them the running total built bar by bar: each new ba
 - Film: [`gallery/t12_scans.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t12_scans.py), scene `ScanFilm`
 - Notebook: [`notebooks/t12_scans.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t12_scans.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t12_scans.ipynb)
 
+## T.13 Sorting, top-k and quantiles
+
+![T.13 Sorting, top-k and quantiles](_static/gallery/t13_sort.gif)
+
+Six bars sort into order, each carrying its original index, and the two 1s keep their order because the sort is stable. `topk(2)` lights up 9 and 5 at indices 5 and 4. A slider for q shows h = q(n - 1) moving along the sorted bars, and when h lands between two bars, the quantile is on the straight line between their tops: 2 at q = 0.3. `median()` gives 3, the lower middle, while `quantile(0.5)` averages to 3.5. Then nan, which sorts last and spoils median, and top-k sampling with the gradient of topk.
+
+- Film: [`gallery/t13_sort.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t13_sort.py), scene `SortFilm`
+- Notebook: [`notebooks/t13_sort.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t13_sort.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t13_sort.ipynb)
+
 ## L.01 Dot product, cosine similarity, cross product
 
 ![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
