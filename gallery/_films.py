@@ -41,6 +41,7 @@ FILMS = (
     FilmEntry("t11_reductions", "t11_reductions", "ReductionsFilm", "t11_numbers"),
     FilmEntry("t12_scans", "t12_scans", "ScanFilm", "t12_numbers"),
     FilmEntry("t13_sort", "t13_sort", "SortFilm", "t13_numbers"),
+    FilmEntry("t14_where", "t14_where", "WhereFilm", "t14_numbers"),
     FilmEntry("l01_dot_product", "l01_dot_product", "DotProductFilm", "l01_numbers"),
     FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
     FilmEntry("l04_matmul", "l04_matmul", "MatmulFilm", "l04_numbers"),

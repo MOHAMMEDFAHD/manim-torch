@@ -123,6 +123,15 @@ Six bars sort into order, each carrying its original index, and the two 1s keep 
 - Film: [`gallery/t13_sort.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t13_sort.py), scene `SortFilm`
 - Notebook: [`notebooks/t13_sort.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t13_sort.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t13_sort.ipynb)
 
+## T.14 Comparison, where and clamp
+
+![T.14 Comparison, where and clamp](_static/gallery/t14_where.gif)
+
+Two faint curves, x and 0.1x, and the mask x > 0 lighting a strip under the axis: `torch.where` takes one curve where the mask is True and the other where it is False, tracing a leaky ReLU. `clamp(x, -1, 1)` flattens the line onto two rails, and its gradient is 1 between them and 0 outside. `where(x > 0, sqrt(x), 0)` still gives a nan gradient at x = -1, because both branches are computed. Then floats compared with == and with `isclose`, which is not symmetric, and ReLU, leaky ReLU and PPO's clipped ratio.
+
+- Film: [`gallery/t14_where.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t14_where.py), scene `WhereFilm`
+- Notebook: [`notebooks/t14_where.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t14_where.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t14_where.ipynb)
+
 ## L.01 Dot product, cosine similarity, cross product
 
 ![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
