@@ -168,6 +168,15 @@ Find the arrows a matrix keeps on their lines and see it become a plain stretch 
 - Film: [`gallery/l13_eigen.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l13_eigen.py), scene `EigenFilm`
 - Notebook: [`notebooks/l13_eigen.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l13_eigen.ipynb)
 
+## L.14 Power iteration
+
+![L.14 Power iteration](_static/gallery/l14_power_iteration.gif)
+
+A unit vector is multiplied by A = [[2, 1], [1, 2]] and scaled back to length 1, again and again; a trail shows it swinging onto the eigenvector (1, 1)/√2 while vᵀAv climbs to 3. On a log scale the error is a straight line, falling by λ2 / λ1 = 1/3 a step: 15 steps to one in a million, against 316 when the eigenvalues are 2.05 and 1.95. For eigenvalues 3 and -4 it finds -4, flipping sign at every step, and with eigenvalues 1 and -1 it never settles. It ends with `spectral_norm`, which does one step per forward pass.
+
+- Film: [`gallery/l14_power_iteration.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l14_power_iteration.py), scene `PowerIterationFilm`
+- Notebook: [`notebooks/l14_power_iteration.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l14_power_iteration.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l14_power_iteration.ipynb)
+
 ## L.15 Singular value decomposition and rank
 
 ![L.15 Singular value decomposition and rank](_static/gallery/l15_svd.gif)

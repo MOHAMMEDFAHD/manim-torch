@@ -17,6 +17,7 @@ All notable changes to this project are recorded here. The format follows
 - `apt-get` retries in CI when the package server does not answer.
 
 ### Added
+- Film L.14, power iteration, with its notebook.
 - Film L.11, Cholesky factorization, with its notebook.
 - Film L.10, LU factorization with partial pivoting, with its notebook.
 - Film L.09, linear systems and the inverse, with its notebook.
