@@ -15,6 +15,15 @@ Build a tensor one rank at a time, from a single number to a stack of tables, an
 - Film: [`gallery/t01_tensor.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t01_tensor.py), scene `TensorFilm`
 - Notebook: [`notebooks/t01_tensor.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t01_tensor.ipynb)
 
+## T.02 Creation sequences
+
+![T.02 Creation sequences](_static/gallery/t02_creation.gif)
+
+Values dropping onto a number line: `torch.arange(0, 1, 0.25)` stops before 1, while `torch.linspace(0, 1, 5)` includes it, and asking linspace for 4 values changes the step to 1/3. `torch.logspace(0, 3, 4)` bunches up on a linear axis and spreads evenly on a log one. With a float step, arange can include its end: `arange(1, 1.3, 0.1)` has four values ending at 1.3, because (1.3 - 1) / 0.1 is 3.0000000000000004. Then the edge cases, the other creation functions, and position encodings, whose frequencies are a logspace.
+
+- Film: [`gallery/t02_creation.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t02_creation.py), scene `CreationFilm`
+- Notebook: [`notebooks/t02_creation.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t02_creation.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t02_creation.ipynb)
+
 ## T.03 Shape, rank and number of elements
 
 ![T.03 Shape, rank and number of elements](_static/gallery/t03_shape.gif)
