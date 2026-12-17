@@ -141,6 +141,15 @@ Gaussian elimination on a 3 x 3 matrix, one step at a time: the largest pivot is
 - Film: [`gallery/l10_lu.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l10_lu.py), scene `LUFilm`
 - Notebook: [`notebooks/l10_lu.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l10_lu.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l10_lu.ipynb)
 
+## L.11 Cholesky factorization
+
+![L.11 Cholesky factorization](_static/gallery/l11_cholesky.gif)
+
+A = [[4, 2], [2, 3]] and its ellipse, then L built entry by entry: 2, 1 and √2. As a map, L scales and then shears, and the unit circle lands on A's ellipse; 400 standard normal samples become a cloud with covariance close to A. [[1, 2], [2, 1]] has only positive entries but is not positive-definite: Cholesky reaches the square root of -3, and `cholesky_ex` reports info = 2. Then a semi-definite matrix and the jitter fix, `cholesky_solve`, the log-determinant, and `MultivariateNormal`.
+
+- Film: [`gallery/l11_cholesky.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l11_cholesky.py), scene `CholeskyFilm`
+- Notebook: [`notebooks/l11_cholesky.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l11_cholesky.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l11_cholesky.ipynb)
+
 ## L.12 QR factorization
 
 ![L.12 QR factorization](_static/gallery/l12_qr.gif)

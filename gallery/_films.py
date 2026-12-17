@@ -43,6 +43,7 @@ FILMS = (
     FilmEntry("l08_determinant", "l08_determinant", "DeterminantFilm", "l08_numbers"),
     FilmEntry("l09_solve", "l09_solve", "SolveFilm", "l09_numbers"),
     FilmEntry("l10_lu", "l10_lu", "LUFilm", "l10_numbers"),
+    FilmEntry("l11_cholesky", "l11_cholesky", "CholeskyFilm", "l11_numbers"),
     FilmEntry("l12_qr", "l12_qr", "QRFilm", "l12_numbers"),
     FilmEntry("l13_eigen", "l13_eigen", "EigenFilm", "l13_numbers"),
     FilmEntry("l15_svd", "l15_svd", "SVDFilm", "l15_numbers"),
