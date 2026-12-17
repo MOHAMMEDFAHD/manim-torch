@@ -9,7 +9,11 @@ All notable changes to this project are recorded here. The format follows
 ### Changed
 - CI renders the films in their own Films job, in parallel. On a pull request
   only the films it adds or changes are rendered, so checks stay short as the
-  gallery grows. Every film is still rendered on each push to `main`.
+  gallery grows. Pushes to `main` do the same; every film is rendered once a
+  week and on manual runs.
+- CI no longer cancels a run on `main` when the next merge arrives, so every
+  merge gets a complete result. Failed films are listed by name at the end of
+  the log.
 - `apt-get` retries in CI when the package server does not answer.
 
 ### Added
