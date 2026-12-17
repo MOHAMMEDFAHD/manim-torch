@@ -60,6 +60,15 @@ Wire two grids, `A` and `A.T`, to one row of memory and see that a transpose red
 - Film: [`gallery/t06_slicing.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t06_slicing.py), scene `SlicingFilm`
 - Notebook: [`notebooks/t06_slicing.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t06_slicing.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t06_slicing.ipynb)
 
+## T.07 Gather, scatter and advanced indexing
+
+![T.07 Gather, scatter and advanced indexing](_static/gallery/t07_gather.gif)
+
+x, idx and the output side by side: each output cell reads the column its index names, so `torch.gather(x, 1, idx)` fetches 12 for cell (0, 0) and both cells of row 1 read 21. Reversing the arrows gives `scatter_add`, where two arrows landing on one cell add up to 2, and that is exactly gather's gradient. Indexing with a list of columns copies, unlike a slice, so writing into it leaves x alone. Plain `scatter` with a repeated index loses a value, and a boolean mask returns a flat copy. It ends with cross-entropy picking each target's log-probability with gather.
+
+- Film: [`gallery/t07_gather.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t07_gather.py), scene `GatherFilm`
+- Notebook: [`notebooks/t07_gather.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t07_gather.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t07_gather.ipynb)
+
 ## T.08 Broadcasting
 
 ![T.08 Broadcasting](_static/gallery/t08_broadcasting.gif)

@@ -11,6 +11,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | T.04 | [Strides and memory layout](t04_strides.ipynb) |
 | T.05 | [Views: reshape, transpose, permute](t05_views.ipynb) |
 | T.06 | [Basic indexing and slicing](t06_slicing.ipynb) |
+| T.07 | [Gather, scatter and advanced indexing](t07_gather.ipynb) |
 | T.08 | [Broadcasting](t08_broadcasting.ipynb) |
 | T.11 | [Reductions along an axis](t11_reductions.ipynb) |
 | L.01 | [Dot product, cosine similarity, cross product](l01_dot_product.ipynb) |
