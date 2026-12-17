@@ -37,6 +37,7 @@ FILMS = (
     FilmEntry("t07_gather", "t07_gather", "GatherFilm", "t07_numbers"),
     FilmEntry("t08_broadcasting", "t08_broadcasting", "BroadcastingFilm", "t08_numbers"),
     FilmEntry("t09_cat_stack", "t09_cat_stack", "CatStackFilm", "t09_numbers"),
+    FilmEntry("t10_elementwise", "t10_elementwise", "ElementwiseFilm", "t10_numbers"),
     FilmEntry("t11_reductions", "t11_reductions", "ReductionsFilm", "t11_numbers"),
     FilmEntry("l01_dot_product", "l01_dot_product", "DotProductFilm", "l01_numbers"),
     FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
