@@ -17,6 +17,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | T.10 | [Element-wise and special functions](t10_elementwise.ipynb) |
 | T.11 | [Reductions along an axis](t11_reductions.ipynb) |
 | T.12 | [Scans (prefix operations)](t12_scans.ipynb) |
+| T.13 | [Sorting, top-k and quantiles](t13_sort.ipynb) |
 | L.01 | [Dot product, cosine similarity, cross product](l01_dot_product.ipynb) |
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
 | L.04 | [Matrix multiplication and batching](l04_matmul.ipynb) |
