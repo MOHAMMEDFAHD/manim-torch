@@ -186,6 +186,15 @@ The unit circle under a 2 x 2 matrix, taken apart: Vᵀ turns it by -40.9°, Σ 
 - Film: [`gallery/l15_svd.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l15_svd.py), scene `SVDFilm`
 - Notebook: [`notebooks/l15_svd.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l15_svd.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l15_svd.ipynb)
 
+## L.16 Pseudoinverse and least squares
+
+![L.16 Pseudoinverse and least squares](_static/gallery/l16_pinv.gif)
+
+Six points and a line, with each squared miss drawn as a square: two poor lines, then the best one from `torch.linalg.lstsq`, which shrinks the total area to 1.07. The same problem in 3-D: b = (1, 3, 2) projected onto the plane of A's columns, landing at (1.5, 2, 2.5), with the residual perpendicular, so Aᵀr = 0 and the normal equations follow. Solving those equations directly squares the condition number and loses five digits on a polynomial fit. Then `pinv` picking the shortest of many answers, and `rtol` dropping a tiny singular value instead of inverting it. A linear readout fitted in one call ends it.
+
+- Film: [`gallery/l16_pinv.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l16_pinv.py), scene `PinvFilm`
+- Notebook: [`notebooks/l16_pinv.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l16_pinv.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l16_pinv.ipynb)
+
 ## D.01 The derivative and finite differences
 
 ![D.01 The derivative and finite differences](_static/gallery/d01_derivative.gif)
