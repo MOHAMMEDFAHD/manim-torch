@@ -51,6 +51,15 @@ Wire two grids, `A` and `A.T`, to one row of memory and see that a transpose red
 - Film: [`gallery/t05_views.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t05_views.py), scene `ViewsFilm`
 - Notebook: [`notebooks/t05_views.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t05_views.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t05_views.ipynb)
 
+## T.06 Basic indexing and slicing
+
+![T.06 Basic indexing and slicing](_static/gallery/t06_slicing.gif)
+
+`y = x[2:9:3]` on a ribbon of ten memory cells: the pointer starts at address 2 and hops 3 at a time to 5 and 8, and y is wired to those cells with stride (3,) and offset 2, sharing x's memory. Writing -1 into y[0] changes x[2], because a slice is a view, not a copy. PyTorch refuses negative steps, and `flip` reverses by copying. On a 3 x 4 grid, an integer removes an axis, a column hops a whole row, and None adds an axis. It ends with inputs and targets for next-token prediction, two views of one tensor.
+
+- Film: [`gallery/t06_slicing.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t06_slicing.py), scene `SlicingFilm`
+- Notebook: [`notebooks/t06_slicing.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t06_slicing.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t06_slicing.ipynb)
+
 ## T.08 Broadcasting
 
 ![T.08 Broadcasting](_static/gallery/t08_broadcasting.gif)
