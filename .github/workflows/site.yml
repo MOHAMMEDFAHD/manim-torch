@@ -2,17 +2,18 @@ name: Website
 
 # Builds deepmanim.org from this repository and uploads it to the web host.
 # It runs on every push to main that changes a film, the docs, the library code
-# (for the API reference), the changelog or the site itself, so a merged film appears on the website a few minutes later.
-# The built site is also kept as a downloadable artifact for 7 days.
+# (for the API reference), the changelog or the site itself, so a merged film
+# appears on the website a few minutes later. Run it by hand from the Actions tab.
 #
-# Deploying needs these repository secrets (Settings > Secrets and variables > Actions):
-#   DEPLOY_SSH_KEY   private SSH key whose public half is on the web host
-#   DEPLOY_HOST      server address
-#   DEPLOY_PORT      SSH port
-#   DEPLOY_USER      SSH user name
-#   DEPLOY_PATH      absolute path of the site's public_html folder
-# Without them the workflow still builds and checks the site but does not deploy.
-# See site/README.md.
+# Security, see site/README.md:
+# - "build" installs packages and builds the site. It has no secrets.
+# - "deploy" installs nothing. It only gets the built site and uploads it.
+#   Its secrets live in the "deepmanim-production" environment, which only
+#   the main branch can use.
+# - On the server the deploy key is locked to site/server/deepmanim-deploy.sh,
+#   so it can only replace deepmanim.org's files.
+# - The server's SSH fingerprint is pinned (DEPLOY_KNOWN_HOSTS), and every
+#   action is pinned to a full commit SHA.
 
 on:
   push:
@@ -37,16 +38,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    name: Build and deploy deepmanim.org
+  build:
+    name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      CAN_DEPLOY: ${{ secrets.DEPLOY_SSH_KEY != '' && secrets.DEPLOY_HOST != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
 
@@ -59,37 +60,64 @@ jobs:
       - name: Build the site
         run: python site/build.py
 
-      - name: Keep the built site as an artifact
-        uses: actions/upload-artifact@v4
+      - name: Keep the built site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: deepmanim-site
-          path: site/_build/public_html
+          path: |
+            site/_build/public_html
+            site/_build/indexnow.json
+          include-hidden-files: true
           retention-days: 7
 
+  deploy:
+    name: Deploy
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: deepmanim-production
+      url: https://deepmanim.org/
+    permissions:
+      actions: read
+    env:
+      CAN_DEPLOY: ${{ secrets.DEPLOY_SSH_KEY != '' && secrets.DEPLOY_KNOWN_HOSTS != '' }}
+    steps:
+      - name: Check the deploy secrets
+        if: env.CAN_DEPLOY != 'true'
+        run: |
+          echo "::error::DEPLOY_SSH_KEY and DEPLOY_KNOWN_HOSTS must be set in the deepmanim-production environment (see site/README.md)."
+          exit 1
+
+      - name: Get the built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: deepmanim-site
+          path: build
+
       - name: Upload to the web host
-        if: env.CAN_DEPLOY == 'true' && github.ref == 'refs/heads/main'
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           HOST: ${{ secrets.DEPLOY_HOST }}
           PORT: ${{ secrets.DEPLOY_PORT }}
           SSH_USER: ${{ secrets.DEPLOY_USER }}
-          TARGET: ${{ secrets.DEPLOY_PATH }}
         run: |
           set -euo pipefail
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${PORT:-22}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          SSH="ssh -i $HOME/.ssh/deploy_key -p ${PORT:-22} -o BatchMode=yes"
-          # Copy everything over the live folder. Files that only exist on the server
-          # (the Google verification file, old uploads) are left alone.
-          tar -C site/_build/public_html -czf - . \
-            | $SSH "$SSH_USER@$HOST" "mkdir -p '$TARGET' && tar -xzf - -C '$TARGET' \
-                && find '$TARGET' -type d -exec chmod 755 {} + \
-                && find '$TARGET' -type f -exec chmod 644 {} +"
-          echo "Deployed $(find site/_build/public_html -name '*.html' | wc -l) pages."
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+          # The key is locked to deepmanim-deploy.sh on the server: it reads this
+          # archive from stdin. No remote command is sent; the server ignores one anyway.
+          tar -C build/public_html -czf - . \
+            | ssh -T -i ~/.ssh/deploy_key -p "${PORT:-22}" \
+                -o BatchMode=yes -o IdentitiesOnly=yes \
+                -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+                "$SSH_USER@$HOST"
+          rm -f ~/.ssh/deploy_key
 
       - name: Check the live site
-        if: env.CAN_DEPLOY == 'true' && github.ref == 'refs/heads/main'
         run: |
           for p in / /manim-torch/ /sitemap.xml /llms.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://deepmanim.org$p")
@@ -98,8 +126,7 @@ jobs:
           done
 
       - name: Tell search engines (IndexNow)
-        if: env.CAN_DEPLOY == 'true' && github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           curl -s -w ' %{http_code}\n' -X POST -H 'Content-Type: application/json; charset=utf-8' \
-            --data @site/_build/indexnow.json https://api.indexnow.org/indexnow
+            --data @build/indexnow.json https://api.indexnow.org/indexnow
