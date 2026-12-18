@@ -20,6 +20,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | T.13 | [Sorting, top-k and quantiles](t13_sort.ipynb) |
 | T.14 | [Comparison, where and clamp](t14_where.ipynb) |
 | T.15 | [Sliding windows](t15_unfold.ipynb) |
+| T.16 | [Histograms, bincount and unique](t16_histogram.ipynb) |
 | L.01 | [Dot product, cosine similarity, cross product](l01_dot_product.ipynb) |
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
 | L.04 | [Matrix multiplication and batching](l04_matmul.ipynb) |
