@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Film T.02 rebuilt to meet the film standard. It adds arange's index and
+  count worked out, integer and float arange, linspace's step and a count of
+  2, logspace as powers of a linspace and with base 2, safe ways around the
+  float-step trap, eye, full and the *_like functions drawn as grids, and the
+  waves of a position encoding.
+
 ## [0.3.0] - 2026-12-19
 
 Volume 1 is complete: all 48 films for tensors, linear algebra and
