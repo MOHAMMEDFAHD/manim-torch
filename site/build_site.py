@@ -102,8 +102,9 @@ def icon(name, cls="icon"):
 # ---------------------------------------------------------------- layout
 NAV = [
     ("films", "manim-torch/index.html", "manim-torch"),
-    ("ml", "machine-learning.html", "Machine Learning"),
-    ("dl", "deep-learning.html", "Deep Learning"),
+    ("ml", "machine-learning.html", "ML-manim"),
+    ("dl", "deep-learning.html", "DL-manim"),
+    ("gallery", "gallery/index.html", "Gallery"),
     ("foundations", "foundations.html", "Foundations"),
     ("concepts", "concepts/index.html", "Concepts"),
     ("labs", "labs.html", "Labs"),
@@ -162,7 +163,7 @@ def page(rel, title, desc, body, current="", head="", scripts="", absolute=False
            + ld_json(*ld))
     head = seo + head
     nav = "".join(
-        f'<a href="{r}{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
+        f'<a href="{r}{href}"{" class=\"pkg\"" if key in ("films", "ml", "dl") else ""}{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
         for key, href, label in NAV)
     full_title = title if title.startswith("DeepManim") else f"{title} | DeepManim"
     return f"""<!DOCTYPE html>
@@ -220,9 +221,10 @@ def page(rel, title, desc, body, current="", head="", scripts="", absolute=False
       </div>
       <div><h4>Galleries</h4><ul>
         <li><a href="{r}manim-torch/index.html">manim-torch films</a></li>
+        <li><a href="{r}machine-learning.html">ML-manim</a></li>
+        <li><a href="{r}deep-learning.html">DL-manim</a></li>
         <li><a href="{r}foundations.html">Foundations</a></li>
-        <li><a href="{r}machine-learning.html">Machine Learning</a></li>
-        <li><a href="{r}deep-learning.html">Deep Learning</a></li></ul></div>
+        <li><a href="{r}gallery/index.html">Video gallery</a></li></ul></div>
       <div><h4>Learn</h4><ul>
         <li><a href="{r}concepts/index.html">All 196 concepts</a></li>
         <li><a href="{r}curriculum.html">Curriculum</a></li>
@@ -769,6 +771,9 @@ def build_film_pages():
         nav += (f'<a href="{prev_c["film"]["page"]}.html"><span>Previous film</span>{prev_c["id"]} {esc(prev_c["film"]["title"])}</a>' if prev_c else "<span></span>")
         nav += (f'<a class="next" href="{next_c["film"]["page"]}.html"><span>Next film</span>{next_c["id"]} {esc(next_c["film"]["title"])}</a>' if next_c else "<span></span>")
         nav += "</nav>"
+        full = VIDEO_BY_FILM.get(c["id"])
+        full_btn = (f'<a class="btn btn-accent" href="../{full["page"]}">{icon("play")} Watch the full film · {full["mmss"]}</a>' if full else "")
+        full_note = (f' The complete film, {full["mmss"]} long, is in the <a href="../{full["page"]}">video gallery</a>.' if full else "")
         body = f"""
 <div class="wrap film-hero">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">manim-torch</a><span aria-hidden="true">/</span><a href="../{TRACK_PAGES[c['track']]}">{esc(TRACKS[c['track']]['short'])}</a><span aria-hidden="true">/</span><span>{esc(c['domain_name'])}</span></nav>
@@ -786,7 +791,7 @@ def build_film_pages():
       <p style="margin-top:1rem"><a href="../concepts/{c['slug']}.html">Read the full encyclopedia entry for {c['id']}: the mathematics, its symbols, the PyTorch API and the storyboard {icon("arrow")}</a></p>
     </section>
     <section class="film-section"><h2>Render it yourself</h2>
-      <p>The preview above is a short GIF. Render the full film from the repository, at 1080p with <code>-qh</code> or quickly with <code>-ql</code>:</p>
+      <p>The preview above is a short GIF.{full_note} Render the full film from the repository, at 1080p with <code>-qh</code> or quickly with <code>-ql</code>:</p>
       {codeblock(render, "terminal", "bash")}
       <p class="note">Manim needs Cairo, Pango and FFmpeg. Or open the notebook in Colab and run the same ideas with real PyTorch, no setup needed.</p>
     </section>
@@ -794,7 +799,7 @@ def build_film_pages():
   </article>
   <aside class="film-aside">
     <div class="panel"><h3>Watch and learn</h3>
-      <a class="btn btn-accent" href="{f['colab']}">{icon("colab")} Open in Colab</a>
+      {full_btn}<a class="btn{"" if full else " btn-accent"}" href="{f['colab']}">{icon("colab")} Open in Colab</a>
       <a class="btn" href="{f['notebook']}">{icon("notebook")} Notebook on GitHub</a>
       <a class="btn" href="{f['source']}">{icon("code")} Film source</a>
       <a class="btn" href="../concepts/{c['slug']}.html">{icon("book")} Encyclopedia entry</a>
@@ -812,6 +817,248 @@ def build_film_pages():
                           ld=(WEBPAGE(fpath, f"{c['id']} {f['title']}", f["summary"]),
                               crumbs_ld(fpath, [("manim-torch", "manim-torch/index.html"), (TRACKS[c['track']]['short'], TRACK_PAGES[c['track']]), (f"{c['id']} {f['title']}", fpath)]),
                               learning_ld(fpath, c, f"{c['id']} {f['title']}", f["summary"], SITE + f"assets/og/film-{f['file']}.jpg"))))
+
+
+# ---------------------------------------------------------------- long-form video gallery
+# The complete films (often 6 minutes or more) are hosted outside this site, for
+# example on AWS (S3 + CloudFront), and listed in site/videos.json. The site only
+# links to them, so the repository and the deploy stay small. site/videos/ may hold
+# small local files for them: captions (.vtt) and posters (.png, .jpg, .webp).
+SITE_DIR = Path(__file__).resolve().parent
+VIDEO_MANIFEST = SITE_DIR / "videos.json"
+VIDEO_FILES = SITE_DIR / "videos"
+VIDEO_PACKAGES = {
+    "manim-torch": {"name": "manim-torch", "page": "manim-torch/index.html", "pypi": PKG["pypi"],
+                    "text": "PyTorch from the inside: tensors, memory, linear algebra and autograd, every number computed by PyTorch."},
+    "ml-manim": {"name": "ML-manim", "page": "machine-learning.html", "pypi": None,
+                 "text": "Machine learning made visible: probability, information theory, numerics and optimization."},
+    "dl-manim": {"name": "DL-manim", "page": "deep-learning.html", "pypi": None,
+                 "text": "Deep learning made visible: layers, convolution, sequences, attention and training at scale."},
+}
+_VIDEO_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_LOCAL_EXT = {"captions": (".vtt",), "poster": (".png", ".jpg", ".jpeg", ".webp")}
+
+
+def load_videos():
+    """Read and check site/videos.json. A bad entry stops the build, so a mistake never goes live."""
+    if not VIDEO_MANIFEST.exists():
+        return []
+    data = json.loads(VIDEO_MANIFEST.read_text())
+    films = {c["id"]: c for c in FILMS}
+    out, errors, seen = [], [], set()
+    for n, v in enumerate(data.get("videos", []), 1):
+        where = f"site/videos.json, video {n} ({v.get('id', '?')})"
+        missing = [k for k in ("id", "package", "title", "summary", "src", "duration", "published") if not v.get(k)]
+        if missing:
+            errors.append(f"{where}: missing {', '.join(missing)}")
+            continue
+        if not _VIDEO_ID.match(v["id"]):
+            errors.append(f"{where}: id must be lowercase words joined by '-', like t04-strides")
+        if v["id"] in seen:
+            errors.append(f"{where}: id is used twice")
+        seen.add(v["id"])
+        if v["package"] not in VIDEO_PACKAGES:
+            errors.append(f"{where}: package must be one of {', '.join(VIDEO_PACKAGES)}")
+        if not re.match(r"^https://[^\s\"'<>]+\.(mp4|webm)(\?[^\s\"'<>]*)?$", v["src"]):
+            errors.append(f"{where}: src must be an https address of an .mp4 or .webm file")
+        if not isinstance(v["duration"], int) or v["duration"] <= 0:
+            errors.append(f"{where}: duration must be the length in whole seconds, for example 372")
+        if not _DATE.match(str(v["published"])):
+            errors.append(f"{where}: published must be a date like 2026-12-20")
+        if v.get("film") and v["film"] not in films:
+            errors.append(f"{where}: film {v['film']} is not a released film")
+        for key, exts in _LOCAL_EXT.items():
+            val = v.get(key)
+            if not val or val.startswith("https://"):
+                continue
+            if "/" in val or "\\" in val or not val.lower().endswith(exts) or not (VIDEO_FILES / val).is_file():
+                errors.append(f"{where}: {key} must be an https address or a file name in site/videos/ ending in {' '.join(exts)}")
+        if not v.get("poster") and not v.get("film"):
+            errors.append(f"{where}: give a poster, or a film whose poster can be used")
+        out.append(dict(v))
+    if errors:
+        raise SystemExit("videos.json has problems:\n  " + "\n  ".join(errors))
+    for v in out:
+        c = films.get(v.get("film"))
+        v["concept"] = c
+        v["mmss"] = f"{v['duration'] // 60}:{v['duration'] % 60:02d}"
+        v["iso"] = f"PT{v['duration'] // 60}M{v['duration'] % 60}S"
+        v["page"] = f"gallery/{v['id']}.html"
+        v["og"] = f"og/film-{c['film']['file']}.jpg" if c else "og/gallery.jpg"
+
+        def local(val):
+            return val if not val or val.startswith("https://") else f"assets/videos/{val}"
+        v["poster_url"] = local(v.get("poster")) or c["film"]["poster"]
+        v["captions_url"] = local(v.get("captions"))
+        v["preview_url"] = c["film"]["preview"] if c else ""
+        v["width"], v["height"] = int(v.get("width") or 1920), int(v.get("height") or 1080)
+    out.sort(key=lambda v: (v["published"], v["id"]), reverse=True)
+    return out
+
+
+VIDEOS = load_videos()
+VIDEO_BY_FILM = {v["film"]: v for v in reversed(VIDEOS) if v.get("film")}
+
+
+def _abs(url):
+    return url if url.startswith("https://") else SITE + url
+
+
+def video_card(v, rel):
+    pkg = VIDEO_PACKAGES[v["package"]]
+    poster = v["poster_url"] if v["poster_url"].startswith("https://") else rel + v["poster_url"]
+    gif = f' data-gif="{rel}{v["preview_url"]}"' if v["preview_url"] else ""
+    tag = f'<span class="cid-tag">{v["film"]}</span>' if v.get("film") else ""
+    film_badge = f'<span class="dm-badge dm-badge--accent">{v["film"]}</span>' if v.get("film") else ""
+    search = " ".join([v["title"], v["summary"], pkg["name"], v.get("film") or ""]).lower()
+    return (f'<li class="film-card" data-package="{v["package"]}" data-text="{esc(search)}">'
+            f'<div class="film-thumb"><img src="{poster}"{gif} alt="{esc(v["title"])}: video poster" width="960" height="540" loading="lazy" decoding="async">'
+            f'{tag}<span class="dur">{v["mmss"]}</span><span class="play">{icon("play")}</span></div>'
+            f'<div class="film-body"><h3>{esc(v["title"])}</h3><p>{rich(v["summary"])}</p>'
+            f'<div class="film-tags"><span class="dm-badge dm-badge--primary pkg-badge">{esc(pkg["name"])}</span>{film_badge}'
+            f'<span class="dm-badge">{v["mmss"]}</span></div></div>'
+            f'<a class="cover-link" href="{rel}{v["page"]}" aria-label="{esc(v["title"])}, {v["mmss"]}"></a></li>')
+
+
+def build_video_gallery():
+    rel = "../"
+    total = sum(v["duration"] for v in VIDEOS)
+    hours = f"{total / 3600:.1f}" if total >= 3600 else f"{round(total / 60)}"
+    unit = "hours" if total >= 3600 else "minutes"
+    counts = {k: sum(1 for v in VIDEOS if v["package"] == k) for k in VIDEO_PACKAGES}
+    pkg_cards = []
+    for k, p in VIDEO_PACKAGES.items():
+        state = (f'<a href="{p["pypi"]}" target="_blank" rel="noopener">On PyPI</a>' if p["pypi"] else "In development")
+        pkg_cards.append(
+            f'<li class="pkg-card"><span class="pkg-card__name">{esc(p["name"])}</span>'
+            f'<p>{esc(p["text"])}</p>'
+            f'<div class="pkg-card__meta"><span><b>{counts[k]}</b> long {"film" if counts[k] == 1 else "films"}</span><span>{state}</span></div>'
+            f'<a class="pkg-card__go" href="{rel}{p["page"]}">Open {esc(p["name"])} {icon("arrow")}</a></li>')
+    seg = ('<div class="seg" role="group" aria-label="Package" data-vfilter="package">'
+           f'<button type="button" data-value="" aria-pressed="true">All<span class="n">{len(VIDEOS)}</span></button>'
+           + "".join(f'<button type="button" data-value="{k}" aria-pressed="false">{esc(p["name"])}<span class="n">{counts[k]}</span></button>'
+                     for k, p in VIDEO_PACKAGES.items()) + "</div>")
+    if VIDEOS:
+        listing = f"""
+<section class="gallery-tools" aria-label="Filter the videos">
+  <div class="wrap tools-row">
+    <label class="search"><span class="dm-sr-only">Search videos</span>{icon("search")}<input class="dm-input" type="search" data-vfilter="q" placeholder="Search the long-form films" autocomplete="off"></label>
+    {seg}
+  </div>
+</section>
+<section class="wrap" data-videos>
+  <div class="result-line"><span data-result aria-live="polite">{len(VIDEOS)} videos</span></div>
+  <ul class="film-grid">{"".join(video_card(v, rel) for v in VIDEOS)}</ul>
+  <p class="empty-state" data-empty hidden>No video matches this search.</p>
+</section>"""
+    else:
+        listing = f"""
+<section class="wrap"><div class="dm-callout video-empty"><div class="dm-callout__title">The first long-form films are on their way</div>
+  Each complete film is published here as soon as it is ready, with captions, next to its short preview in the
+  <a href="{rel}manim-torch/index.html">manim-torch gallery</a>.</div></section>"""
+    body = f"""
+<section class="page-head page-head--hero"><div class="wrap">
+  <span class="dm-eyebrow">The DeepManim video gallery</span>
+  <h1>Long-form films</h1>
+  <p class="lead">The complete films of manim-torch, ML-manim and DL-manim. Each one takes an idea from the first picture to the last equation, at its own pace, and every number on screen comes from a real run.</p>
+  <div class="head-stats"><span><b>{len(VIDEOS)}</b>{"video" if len(VIDEOS) == 1 else "videos"}</span><span><b>{hours}</b>{unit} of film</span><span><b>{len(VIDEO_PACKAGES)}</b>packages</span></div>
+  <ul class="pkg-grid">{"".join(pkg_cards)}</ul>
+</div></section>
+{listing}"""
+    write("gallery/index.html", page(rel, "Gallery: the long-form films of DeepManim",
+                                     "The complete films of manim-torch, ML-manim and DL-manim: the mathematics inside PyTorch, machine learning and deep learning, animated from start to finish.",
+                                     body, "gallery", scripts=f'<script src="{rel}assets/js/videos.js{V}" defer></script>\n',
+                                     path="gallery/index.html", og="og/gallery.jpg", priority="0.9",
+                                     ld=(WEBPAGE("gallery/index.html", "DeepManim video gallery", "The long-form films of DeepManim.", "CollectionPage"),
+                                         crumbs_ld("gallery/index.html", [("Gallery", "gallery/index.html")]),
+                                         {"@type": "ItemList", "@id": SITE + "gallery/index.html#list",
+                                          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + v["page"], "name": v["title"]}
+                                                              for i, v in enumerate(VIDEOS)]} if VIDEOS else None)))
+    for i, v in enumerate(VIDEOS):
+        build_video_page(v, VIDEOS[i - 1] if i > 0 else None, VIDEOS[i + 1] if i + 1 < len(VIDEOS) else None)
+
+
+def video_ld(v):
+    return {"@type": "VideoObject", "@id": SITE + v["page"] + "#video", "name": v["title"], "description": clip(v["summary"], 300),
+            "thumbnailUrl": [_abs(v["poster_url"])], "uploadDate": v["published"], "duration": v["iso"],
+            "contentUrl": v["src"], "width": v["width"], "height": v["height"], "inLanguage": "en",
+            "publisher": {"@id": SITE + "#org"}, "author": {"@id": SITE + "#author"},
+            "isPartOf": {"@id": SITE + "#website"}}
+
+
+def build_video_page(v, prev_v, next_v):
+    rel = "../"
+    pkg = VIDEO_PACKAGES[v["package"]]
+    c = v["concept"]
+    poster = v["poster_url"] if v["poster_url"].startswith("https://") else rel + v["poster_url"]
+    cap = v["captions_url"]
+    remote_caps = bool(cap) and cap.startswith("https://")
+    track = (f'<track kind="captions" src="{cap if remote_caps else rel + cap}" srclang="en" label="English" default>' if cap else "")
+    kind = "video/webm" if ".webm" in v["src"] else "video/mp4"
+    player = (f'<figure class="scene player video-player"><div class="scene-bar"><span class="scene-dots"><i></i><i></i><i></i></span>'
+              f'<span class="grow">{esc(pkg["name"])} · {v["mmss"]}</span></div>'
+              f'<div class="scene-media"><video controls preload="metadata" playsinline poster="{poster}"{" crossorigin=\"anonymous\"" if remote_caps else ""}>'
+              f'<source src="{esc(v["src"])}" type="{kind}">{track}'
+              f'Your browser cannot play this video. <a href="{esc(v["src"])}">Open the video file</a>.</video></div></figure>')
+    film_links = ""
+    if c:
+        f = c["film"]
+        film_links = (f'<section class="film-section"><h2>The film in the library</h2>'
+                      f'<p>This is the complete version of {c["id"]}. Its short preview, the code that draws it and the notebook are on '
+                      f'<a href="{rel}manim-torch/{f["page"]}.html">the {c["id"]} film page</a>, and the mathematics is in '
+                      f'<a href="{rel}concepts/{c["slug"]}.html">the encyclopedia entry</a>.</p></section>')
+    same = [x for x in VIDEOS if x["package"] == v["package"] and x is not v][:6]
+    more = "".join(f'<li><a class="clink" href="{x["id"]}.html"><span class="cid">{x["mmss"]}</span>{esc(x["title"])}</a></li>' for x in same)
+    nav = '<nav class="film-nav" aria-label="More videos">'
+    nav += (f'<a href="{prev_v["id"]}.html"><span>Newer video</span>{esc(prev_v["title"])}</a>' if prev_v else "<span></span>")
+    nav += (f'<a class="next" href="{next_v["id"]}.html"><span>Older video</span>{esc(next_v["title"])}</a>' if next_v else "<span></span>")
+    nav += "</nav>"
+    watch = (f'<a class="btn btn-accent" href="{rel}manim-torch/{c["film"]["page"]}.html">{icon("play")} Short preview and source</a>'
+             f'<a class="btn" href="{c["film"]["colab"]}">{icon("colab")} Open in Colab</a>'
+             f'<a class="btn" href="{rel}concepts/{c["slug"]}.html">{icon("book")} Encyclopedia entry</a>' if c else
+             f'<a class="btn btn-accent" href="{rel}{pkg["page"]}">{icon("arrow")} Open {esc(pkg["name"])}</a>')
+    body = f"""
+<div class="wrap film-hero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Gallery</a><span aria-hidden="true">/</span><a href="index.html?package={v['package']}">{esc(pkg['name'])}</a><span aria-hidden="true">/</span><span>{esc(v['title'])}</span></nav>
+</div>
+<div class="wrap film-layout">
+  <article>
+    {player}
+    <div class="film-kicker" style="margin-top:1.4rem"><span class="dm-badge dm-badge--primary">{esc(pkg['name'])}</span>{f'<span class="dm-badge dm-badge--accent">{c["id"]}</span>' if c else ""}<span class="dm-badge">{v['mmss']}</span><span class="dm-badge">{v['published']}</span></div>
+    <h1 class="film-title">{esc(v['title'])}</h1>
+    <p class="film-summary">{rich(v['summary'])}</p>
+    {share_bar(SITE + v["page"], f"{v['title']}: the full film on DeepManim")}
+    {film_links}
+    {nav}
+  </article>
+  <aside class="film-aside">
+    <div class="panel"><h3>Watch and learn</h3>{watch}</div>
+    <div class="panel"><h3>Video facts</h3><dl class="kv">
+      <dt>Package</dt><dd>{esc(pkg['name'])}</dd><dt>Length</dt><dd>{v['mmss']}</dd>
+      <dt>Published</dt><dd>{v['published']}</dd><dt>Captions</dt><dd>{"English" if cap else "Not yet"}</dd></dl></div>
+    {f'<div class="panel"><h3>More from {esc(pkg["name"])}</h3><ul class="side-links">{more}</ul></div>' if more else ""}
+  </aside>
+</div>"""
+    head = (f'<meta property="og:video" content="{esc(v["src"])}">\n<meta property="og:video:secure_url" content="{esc(v["src"])}">\n'
+            f'<meta property="og:video:type" content="{kind}">\n<meta property="og:video:width" content="{v["width"]}">\n'
+            f'<meta property="og:video:height" content="{v["height"]}">\n')
+    write(v["page"], page(rel, f"{v['title']} (full film)", v["summary"], body, "gallery", head=head, path=v["page"], og=v["og"],
+                          og_type="video.other", priority="0.8", lastmod=v["published"],
+                          ld=(WEBPAGE(v["page"], v["title"], v["summary"]),
+                              crumbs_ld(v["page"], [("Gallery", "gallery/index.html"), (v["title"], v["page"])]),
+                              video_ld(v))))
+
+
+def copy_video_files():
+    """Copy the local captions and posters named in videos.json into assets/videos/."""
+    dest = OUT / "assets/videos"
+    for v in VIDEOS:
+        for key in ("captions", "poster"):
+            val = v.get(key)
+            if val and not val.startswith("https://"):
+                dest.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(VIDEO_FILES / val, dest / val)
 
 
 # ---------------------------------------------------------------- docs
@@ -1237,15 +1484,22 @@ def build_data():
     # sitemap.xml with images (social card + film poster)
     poster = {f"manim-torch/{c['film']['page']}.html": c for c in FILMS}
     poster.update({f"concepts/{c['slug']}.html": c for c in FILMS})
+    video_pages = {v["page"]: v for v in VIDEOS}
     rows = []
     for path, title, desc, og, lastmod, prio in sorted(PAGES, key=lambda r: (-float(r[5]), r[0])):
         imgs = [og]
         if path in poster:
             imgs.append(SITE + poster[path]["film"]["poster"])
         img_xml = "".join(f"<image:image><image:loc>{xesc(u)}</image:loc></image:image>" for u in imgs)
+        v = video_pages.get(path)
+        if v:
+            img_xml += (f"<video:video><video:thumbnail_loc>{xesc(_abs(v['poster_url']))}</video:thumbnail_loc>"
+                        f"<video:title>{xesc(v['title'])}</video:title><video:description>{xesc(clip(v['summary'], 1000))}</video:description>"
+                        f"<video:content_loc>{xesc(v['src'])}</video:content_loc><video:duration>{v['duration']}</video:duration>"
+                        f"<video:publication_date>{v['published']}</video:publication_date></video:video>")
         rows.append(f"  <url><loc>{xesc(SITE + path)}</loc><lastmod>{lastmod}</lastmod><priority>{prio}</priority>{img_xml}</url>")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
           + "\n".join(rows) + "\n</urlset>\n")
 
     # robots.txt: search engines and AI crawlers are welcome
@@ -1280,9 +1534,12 @@ def build_data():
             "## Galleries", "",
             f"- [All films]({SITE}manim-torch/index.html)",
             f"- [Foundations]({SITE}foundations.html): tensors, linear algebra, differentiation, spectral methods",
-            f"- [Machine learning]({SITE}machine-learning.html): probability, information theory, numerics, optimization",
-            f"- [Deep learning]({SITE}deep-learning.html): network layers, convolution, sequences, attention, systems", "",
-            "## Films", ""] + [mdline(c) for c in FILMS] + ["",
+            f"- [ML-manim]({SITE}machine-learning.html): machine learning: probability, information theory, numerics, optimization",
+            f"- [DL-manim]({SITE}deep-learning.html): deep learning: network layers, convolution, sequences, attention, systems",
+            f"- [Video gallery]({SITE}gallery/index.html): the complete long-form films of manim-torch, ML-manim and DL-manim", "",
+            "## Films", ""] + [mdline(c) for c in FILMS] + [""] + (
+            ["## Long-form videos", ""] + [f"- [{v['title']}]({SITE}{v['page']}): {v['mmss']}, {VIDEO_PACKAGES[v['package']]['name']}. {clip(v['summary'], 200)}"
+                                           for v in VIDEOS] + [""] if VIDEOS else []) + [
             "## Optional", "",
             f"- [All {len(ITEMS)} concepts]({SITE}concepts/index.html)",
             f"- [Full text for language models]({SITE}llms-full.txt)",
@@ -1447,7 +1704,8 @@ def clean_site():
 def write_indexnow():
     """URLs to announce after a deploy: the galleries and every film page (written next to public_html)."""
     urls = [SITE, SITE + "manim-torch/", SITE + "foundations", SITE + "machine-learning", SITE + "deep-learning",
-            SITE + "llms.txt", SITE + "feed.xml"] + [f"{SITE}manim-torch/{c['film']['page']}" for c in FILMS]
+            SITE + "gallery/", SITE + "llms.txt", SITE + "feed.xml"] + [f"{SITE}manim-torch/{c['film']['page']}" for c in FILMS] + [
+            f"{SITE}gallery/{v['id']}" for v in VIDEOS]
     (OUT.parent / "indexnow.json").write_text(json.dumps(
         {"host": "deepmanim.org", "key": INDEXNOW_KEY, "keyLocation": f"{SITE}{INDEXNOW_KEY}.txt", "urlList": urls}, indent=1))
 
@@ -1472,6 +1730,8 @@ if __name__ == "__main__":
     for k in TRACKS:
         build_track(k)
     build_film_pages()
+    copy_video_files()
+    build_video_gallery()
     build_docs()
     build_legacy()
     build_data()

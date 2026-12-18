@@ -151,6 +151,9 @@ for k, (t, s) in tracks.items():
     card(f"track-{k}", t + " gallery", [(label, ORANGE), (f"{len(ti)} concepts", BLUE)], s,
          poster=OUT / tf[0]["film"]["poster"] if tf else None,
          relation=None if tf else "  ·  ".join(c["relation"] for c in ti[:2]))
+card("gallery", "Long-form films", [("Gallery", ORANGE), ("manim-torch · ML-manim · DL-manim", BLUE)],
+     "The complete films, from the first picture to the last equation.",
+     poster=OUT / films[[c["id"] for c in films].index("L.03")]["film"]["poster"])
 card("docs", "manim-torch documentation", [("Docs", BLUE), ("pip install manim-torch", ORANGE)],
      "Install, render your first scene, the film standard, adding a film and the full API reference.")
 card("concepts", "196 concepts of the mathematics inside PyTorch", [("Encyclopedia", BLUE), ("13 domains", ORANGE)],

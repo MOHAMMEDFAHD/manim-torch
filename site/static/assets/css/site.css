@@ -739,3 +739,23 @@ path.vec-i { fill: var(--forward); } path.vec-j { fill: var(--grad); } path.vec-
 /* PyPI logo in the header */
 .icon-btn .pypi-logo { width: 22px; height: auto; display: block; }
 @media (max-width: 440px) { .icon-btn .pypi-logo { width: 19px; } }
+
+/* Package names in the main navigation (manim-torch, ML-manim, DL-manim) */
+.site-nav a.pkg { font-family: var(--dm-font-mono); font-size: 0.84rem; letter-spacing: -0.01em; }
+
+/* Video gallery: the long-form films */
+.pkg-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dm-space-4); }
+@media (max-width: 900px) { .pkg-grid { grid-template-columns: minmax(0, 1fr); } }
+.pkg-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.35rem; background: var(--dm-surface); border: 1px solid var(--dm-border); border-radius: var(--dm-radius-lg); }
+.pkg-card__name { font: 600 var(--dm-text-lg) var(--dm-font-mono); color: var(--dm-primary); letter-spacing: -0.01em; }
+.pkg-card p { margin: 0; color: var(--dm-text-muted); font-size: var(--dm-text-sm); }
+.pkg-card__meta { margin-top: auto; padding-top: 0.5rem; display: flex; justify-content: space-between; gap: 1rem; font-size: var(--dm-text-sm); color: var(--dm-text-muted); }
+.pkg-card__meta b { color: var(--dm-text-strong); }
+.pkg-card__go { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: var(--dm-text-sm); }
+.pkg-card__go svg { width: 14px; height: 14px; }
+.pkg-badge { font-family: var(--dm-font-mono); }
+.film-thumb .dur { position: absolute; left: 0.7rem; bottom: 0.7rem; font: 600 0.72rem/1 var(--dm-font-mono); color: #fff; background: rgba(15, 17, 23, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); padding: 0.32rem 0.45rem; border-radius: 4px; }
+.film-card.playing .film-thumb .dur { opacity: 0; }
+.video-player .scene-media { background: #000; }
+.video-player video { object-fit: contain; }
+.video-empty { margin: 2.5rem auto 3rem; max-width: 72ch; }
