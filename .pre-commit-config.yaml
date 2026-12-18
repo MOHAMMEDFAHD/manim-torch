@@ -1,4 +1,6 @@
 # Run `pre-commit install` once after cloning; the hooks then run on every commit.
+# site/encyclopedia and site/static hold generated website files: leave them as they are.
+exclude: ^site/(encyclopedia|static)/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

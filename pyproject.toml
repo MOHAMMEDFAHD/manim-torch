@@ -84,6 +84,8 @@ include = [
 line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
+# The website generator (deepmanim.org) is not part of the library.
+extend-exclude = ["site"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D"]

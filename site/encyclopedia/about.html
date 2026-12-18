@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the project | manim-torch</title>
+<meta name="description" content="A visual encyclopedia of the mathematics inside PyTorch">
+<meta property="og:title" content="About the project | manim-torch">
+<meta property="og:description" content="A visual encyclopedia of the mathematics inside PyTorch">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html">Library</a><a href="about.html" aria-current="page">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <h1>About the project</h1>
+  <p class="lead">manim-torch is a visual encyclopedia of the mathematics inside PyTorch, and the library that animates it.</p>
+</section>
+<section class="wrap section prose">
+  <h2>What it covers</h2>
+  <p>196 concepts in 13 domains, from tensor storage and broadcasting through linear algebra, automatic differentiation, probability, numerics, optimization, network layers, convolution, sequences, attention, spectral methods and distributed systems. Each concept has an ID, a core relation, the PyTorch API that implements it and a plan for how to animate it.</p>
+  <h2>How the encyclopedia is organised</h2>
+  <p>The encyclopedia is planned in six volumes. Volume 1 is written and holds full entries for tensors, linear algebra and differentiation: the mathematics, the PyTorch implementation, the animation strategy, a storyboard and a classification for each concept. The remaining concepts get their full entries in Volumes 2 to 6.</p>
+  <h2>How numbers are kept correct</h2>
+  <ul>
+    <li>Every value in a lab comes from PyTorch. The fixtures behind the labs were recorded with PyTorch 2.15.0 on 2026-12-06 by a script published with the site's source.</li>
+    <li>Labs that compute in your browser run formulas that are tested against those PyTorch values before the site is built.</li>
+    <li>All equations on concept pages are rendered with KaTeX when the site is built, and the build stops if any equation fails.</li>
+    <li>The films will be drawn by manim-torch, which reads every value from PyTorch while rendering.</li>
+  </ul>
+  <h2>Reference versions</h2>
+  <p>PyTorch documentation 2.15 and Manim Community Edition 0.21–0.22. Versions move every couple of months, so version-dependent statements are re-checked with each volume.</p>
+  <h2>Author</h2>
+  <p>Mohammed Fahd.</p>
+  
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html">Library</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+
+</body>
+</html>

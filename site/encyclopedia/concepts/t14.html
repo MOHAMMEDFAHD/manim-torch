@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T.14 Comparison, where and clamp | manim-torch</title>
+<meta name="description" content="Comparisons build boolean masks, and where and clamp use them to assemble piecewise functions.">
+<meta property="og:title" content="T.14 Comparison, where and clamp | manim-torch">
+<meta property="og:description" content="Comparisons build boolean masks, and where and clamp use them to assemble piecewise functions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=T">Tensors</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">T.14 <span class="badge badge-written">Written</span></p>
+    <h1>Comparison, where and clamp</h1>
+    <p class="lead">Comparisons build boolean masks, and where and clamp use them to assemble piecewise functions.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>The mathematics</h2>
+        
+        <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">where</span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">¬</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">clamp</span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mop">max</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mclose">)</span></span></span></span></span></div>
+        <p><code>isclose</code> tests |a − b| ≤ atol + rtol·|b| (asymmetric in a, b). Gradients of comparisons are zero; <code>where</code> passes gradient only to the branch chosen; <code>clamp</code> has zero gradient outside [l, u]. ReLU is <code>clamp(x, min=0)</code>.</p>
+        <h3 id="symbols">Symbols</h3>
+        <div class="table-scroll"><table class="symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></th><td>boolean condition</td><td>broadcastable</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span></span></span></span></th><td>values taken where c is true, where it is false</td><td>broadcastable</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></th><td>input to clamp</td><td>any shape</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span></span></span></span></th><td>lower and upper bound</td><td>scalars or broadcastable</td></tr></tbody></table></div>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line">Domain: piecewise functions. Module: <code>torch</code>. API: <code>eq</code>, <code>lt</code>, <code>gt</code>, <code>isclose</code>, <code>allclose</code>, <code>where</code>, <code>clamp</code>, <code>maximum</code>, <code>minimum</code>, <code>sign</code>, <code>logical_and</code>.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>x = torch.linspace(-2, 2, 5)
+torch.where(x &gt; 0, x, 0.1 * x)   # leaky ReLU by hand
+x.clamp(-1, 1)                   # tensor([-1., -1., 0., 1., 1.])</code></pre></div>
+        
+      </section>
+      <section class="block" id="film">
+        <h2>The film</h2>
+        <div class="film-slot" role="img" aria-label="Film placeholder"><span>This film is planned. Its storyboard is below.</span></div>
+        <h3>Storyboard</h3><ol class="storyboard"><li>Curves a and b.</li><li>Mask strip x &gt; 0 lights.</li><li>Composite curve traced.</li><li>clamp rails appear; gradient plot below shows zero outside.</li></ol>
+        <details><summary>How the film is designed</summary><p>2D graph. Two candidate curves a(x), b(x) drawn faintly; a boolean mask strip under the x-axis; the visible curve is assembled from the pieces the mask selects. For clamp, horizontal rails at l and u flatten the line.</p></details>
+        
+      </section>
+      <section class="block" id="classification">
+        <h2>Classification</h2>
+        <p>Beginner · Low · Importance: supporting · Prerequisites: T.10 · Order 14 · 2 min · 2D.</p>
+      </section>
+      
+      <section class="block" id="sources">
+        <h2>Sources</h2>
+        <ol class="sources"><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.where.html" rel="noopener"><code>torch.where</code></a>, PyTorch 2.15 documentation.</li><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.clamp.html" rel="noopener"><code>torch.clamp</code></a>, PyTorch 2.15 documentation.</li><li>Harris, C. R. et al. (2020). Array programming with NumPy. <em>Nature</em> 585, 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2" rel="noopener">doi:10.1038/s41586-020-2649-2</a></li></ol>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>T.14</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=T">Tensors</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-1">Stage 1</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Beginner</dd></div>
+      <div><dt>Animation</dt><dd>Low complexity</dd></div>
+      <div><dt>Priority</dt><dd>P3</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-written">Written</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/t10.html"><span class="cid">T.10</span> Element-wise and special functions</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/nn04.html"><span class="cid">NN.04</span> ReLU family</a></li></ul>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="t13.html"><span>Previous</span>T.13 Sorting, top-k, quantiles</a>
+    <a class="pager-next" href="t15.html"><span>Next</span>T.15 Sliding windows</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

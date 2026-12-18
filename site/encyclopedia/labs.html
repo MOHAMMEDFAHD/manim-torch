@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs | manim-torch</title>
+<meta name="description" content="Six interactive labs with values from real PyTorch.">
+<meta property="og:title" content="Labs | manim-torch">
+<meta property="og:description" content="Six interactive labs with values from real PyTorch.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html" aria-current="page">Labs</a><a href="library.html">Library</a><a href="about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <h1>Labs</h1>
+  <p class="lead">Six interactive labs, one for each pilot concept. Each runs in your browser and shows numbers that come from real PyTorch.</p>
+</section>
+<section class="wrap section">
+  <ul class="lab-list"><li><a href="concepts/t04.html#playground"><span class="cid">T.04</span><span class="lab-title">Stride explorer</span><span class="lab-concept">Strides and memory layout</span><span class="lab-blurb">Pick a shape and an axis order, click a cell, and watch its memory address build term by term.</span></a></li><li><a href="concepts/t08.html#playground"><span class="cid">T.08</span><span class="lab-title">Broadcast calculator</span><span class="lab-concept">Broadcasting</span><span class="lab-blurb">Enter two shapes and see how PyTorch aligns them, which axes stretch, and when it refuses.</span></a></li><li><a href="concepts/l03.html#playground"><span class="cid">L.03</span><span class="lab-title">Linear map</span><span class="lab-concept">Matrix as a linear map</span><span class="lab-blurb">Edit a 2×2 matrix and watch the plane, the basis vectors and the unit square transform.</span></a></li><li><a href="concepts/l13.html#playground"><span class="cid">L.13</span><span class="lab-title">Eigen directions</span><span class="lab-concept">Eigenvalues and eigenvectors</span><span class="lab-blurb">Edit a 2×2 matrix and find the directions it only stretches.</span></a></li><li><a href="concepts/d08.html#playground"><span class="cid">D.08</span><span class="lab-title">Reverse-mode replay</span><span class="lab-concept">Reverse mode and vector–Jacobian products</span><span class="lab-blurb">Step a recorded PyTorch graph forward, then send the gradient back node by node.</span></a></li><li><a href="concepts/d10.html#playground"><span class="cid">D.10</span><span class="lab-title">Backpropagation replay</span><span class="lab-concept">Backpropagation through a multilayer perceptron</span><span class="lab-blurb">Step a recorded 3–5–3 network through its forward pass, loss and backward pass.</span></a></li></ul>
+  <h2>How the labs stay honest</h2>
+  <p>Two labs replay a computation that PyTorch actually ran: every value and gradient you step through was recorded from PyTorch 2.15.0. The other four compute in JavaScript so you can try any input; their formulas are tested against PyTorch's own answers on a set of preset examples before the site is published. When a lab computes something new in your browser, it says so.</p>
+  <p>For real PyTorch with any input you like, each pilot concept will have a Colab notebook.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html">Library</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+
+</body>
+</html>

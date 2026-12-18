@@ -1,0 +1,103 @@
+name: Website
+
+# Builds deepmanim.org from this repository and uploads it to the web host.
+# It runs on every push to main that changes a film, the docs, the changelog or
+# the site itself, so a merged film appears on the website a few minutes later.
+# The built site is also kept as a downloadable artifact for 7 days.
+#
+# Deploying needs these repository secrets (Settings > Secrets and variables > Actions):
+#   DEPLOY_SSH_KEY   private SSH key whose public half is on the web host
+#   DEPLOY_HOST      server address
+#   DEPLOY_PORT      SSH port
+#   DEPLOY_USER      SSH user name
+#   DEPLOY_PATH      absolute path of the site's public_html folder
+# Without them the workflow still builds and checks the site but does not deploy.
+# See site/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "gallery/**"
+      - "docs/**"
+      - "notebooks/**"
+      - "site/**"
+      - "CHANGELOG.md"
+      - "pyproject.toml"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build and deploy deepmanim.org
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CAN_DEPLOY: ${{ secrets.DEPLOY_SSH_KEY != '' && secrets.DEPLOY_HOST != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: |
+          for i in 1 2 3; do sudo apt-get update && break || sleep 15; done
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          pip install markdown pygments pillow
+
+      - name: Build the site
+        run: python site/build.py
+
+      - name: Keep the built site as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepmanim-site
+          path: site/_build/public_html
+          retention-days: 7
+
+      - name: Upload to the web host
+        if: env.CAN_DEPLOY == 'true' && github.ref == 'refs/heads/main'
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          SSH_USER: ${{ secrets.DEPLOY_USER }}
+          TARGET: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${PORT:-22}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i $HOME/.ssh/deploy_key -p ${PORT:-22} -o BatchMode=yes"
+          # Copy everything over the live folder. Files that only exist on the server
+          # (the Google verification file, old uploads) are left alone.
+          tar -C site/_build/public_html -czf - . \
+            | $SSH "$SSH_USER@$HOST" "mkdir -p '$TARGET' && tar -xzf - -C '$TARGET' \
+                && find '$TARGET' -type d -exec chmod 755 {} + \
+                && find '$TARGET' -type f -exec chmod 644 {} +"
+          echo "Deployed $(find site/_build/public_html -name '*.html' | wc -l) pages."
+
+      - name: Check the live site
+        if: env.CAN_DEPLOY == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          for p in / /manim-torch/ /sitemap.xml /llms.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://deepmanim.org$p")
+            echo "$p $code"
+            [ "$code" = 200 ] || exit 1
+          done
+
+      - name: Tell search engines (IndexNow)
+        if: env.CAN_DEPLOY == 'true' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          curl -s -w ' %{http_code}\n' -X POST -H 'Content-Type: application/json; charset=utf-8' \
+            --data @site/_build/indexnow.json https://api.indexnow.org/indexnow
