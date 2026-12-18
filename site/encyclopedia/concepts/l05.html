@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L.05 Einsum and tensor contraction | manim-torch</title>
+<meta name="description" content="einsum names every axis; indices kept after the arrow survive and every other index is summed.">
+<meta property="og:title" content="L.05 Einsum and tensor contraction | manim-torch">
+<meta property="og:description" content="einsum names every axis; indices kept after the arrow survive and every other index is summed.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=L">Linear algebra</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">L.05 <span class="badge badge-written">Written</span></p>
+    <h1>Einsum and tensor contraction</h1>
+    <p class="lead">einsum names every axis; indices kept after the arrow survive and every other index is summed.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>The mathematics</h2>
+        <p>Indices on the right of <code>-&gt;</code> survive; every other index is summed.</p>
+        <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">&quot;bhqd,bhkd</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">bhqk&quot;</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">bh</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3521em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">bh</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">bhk</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+        <p>Special cases: <code>&quot;ii-&gt;&quot;</code> trace; <code>&quot;ij-&gt;ji&quot;</code> transpose; <code>&quot;i,i-&gt;&quot;</code> dot; <code>&quot;ij,jk-&gt;ik&quot;</code> matmul; <code>&quot;bi,bj-&gt;bij&quot;</code> batched outer. Cost is the product of all distinct index sizes for a single pairwise contraction; for three or more operands the pairing order changes cost by orders of magnitude.</p>
+        <h3 id="symbols">Symbols</h3>
+        <div class="table-scroll"><table class="symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></th><td>queries</td><td>(B, H, Q, D)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></th><td>keys</td><td>(B, H, K, D)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></th><td>scores</td><td>(B, H, Q, K)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></th><td>batch, head, query and key positions (kept)</td><td>indices</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></th><td>feature index (summed)</td><td>index</td></tr></tbody></table></div>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line">Domain: index notation and tensor contraction. Module: <code>torch</code>. API: <code>einsum</code>, <code>tensordot</code>, <code>torch.backends.opt_einsum</code> (contraction-order optimisation when the <code>opt_einsum</code> package is installed).</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>Q = torch.randn(2, 4, 16, 64); K = torch.randn(2, 4, 16, 64)
+S = torch.einsum(&quot;bhqd,bhkd-&gt;bhqk&quot;, Q, K)
+torch.allclose(S, Q @ K.transpose(-1, -2), atol=1e-5)   # True</code></pre></div>
+        
+      </section>
+      <section class="block" id="film">
+        <h2>The film</h2>
+        <div class="film-slot" role="img" aria-label="Film placeholder"><span>This film is planned. Its storyboard is below.</span></div>
+        <h3>Storyboard</h3><ol class="storyboard"><li>Matmul as two nodes with one shared leg.</li><li>Trace as a loop.</li><li>Attention scores: b and h legs pass through, d contracts.</li><li>Three-operand chain: two contraction orders with flop counters.</li><li>Code equivalence.</li></ol>
+        <details><summary>How the film is designed</summary><p>Symbolic tensor-network diagram. Each operand is a node with one leg per index; legs sharing a letter join and vanish (contracted); free legs remain as the output. Side panel morphs the einsum string with <code>TransformMatchingTex</code>.</p></details>
+        
+      </section>
+      <section class="block" id="classification">
+        <h2>Classification</h2>
+        <p>Intermediate · High · Importance: essential (reads every modern architecture) · Prerequisites: L.04 · Order 22 · 5 min · symbolic.</p>
+      </section>
+      
+      <section class="block" id="sources">
+        <h2>Sources</h2>
+        <ol class="sources"><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.einsum.html" rel="noopener"><code>torch.einsum</code></a>, PyTorch 2.15 documentation.</li><li>Smith, D. G. A. and Gray, J. (2018). opt_einsum: a Python package for optimizing contraction order for einsum-like expressions. <em>Journal of Open Source Software</em> 3(26), 753. <a href="https://doi.org/10.21105/joss.00753" rel="noopener">doi:10.21105/joss.00753</a></li></ol>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>L.05</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=L">Linear algebra</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-2">Stage 2</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Intermediate</dd></div>
+      <div><dt>Animation</dt><dd>High complexity</dd></div>
+      <div><dt>Priority</dt><dd>P1</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-written">Written</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/l04.html"><span class="cid">L.04</span> Matrix multiplication and batching</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <p class="side-none">Nothing in the encyclopedia depends on this yet.</p>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="l04.html"><span>Previous</span>L.04 Matrix multiplication and batching</a>
+    <a class="pager-next" href="l06.html"><span>Next</span>L.06 Vector norms</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

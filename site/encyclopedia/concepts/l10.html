@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L.10 LU factorization with partial pivoting | manim-torch</title>
+<meta name="description" content="LU factorization records Gaussian elimination as A = PLU, so later solves cost only triangular substitutions.">
+<meta property="og:title" content="L.10 LU factorization with partial pivoting | manim-torch">
+<meta property="og:description" content="LU factorization records Gaussian elimination as A = PLU, so later solves cost only triangular substitutions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=L">Linear algebra</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">L.10 <span class="badge badge-written">Written</span></p>
+    <h1>LU factorization with partial pivoting</h1>
+    <p class="lead">LU factorization records Gaussian elimination as A = PLU, so later solves cost only triangular substitutions.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>The mathematics</h2>
+        <p>PyTorch's convention puts the permutation on the left of the factors:</p>
+        <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mord text"><span class="mord"> unit lower-triangular</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord text"><span class="mord"> upper-triangular</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord text"><span class="mord"> permutation</span></span></span></span></span></span></div>
+        <p>Elimination subtracts multiples ℓᵢⱼ = aᵢⱼ/aⱼⱼ of pivot row j from row i; the multipliers fill L. Partial pivoting swaps in the row with the largest |pivot| to keep multipliers ≤ 1 in magnitude, which bounds error growth in practice. Cost ≈ (2/3)n³ flops; each further right-hand side costs 2n². det A = det P · ∏ uᵢᵢ.</p>
+        <h3 id="symbols">Symbols</h3>
+        <div class="table-scroll"><table class="symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></th><td>matrix being factored</td><td>(n, n)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></th><td>row permutation</td><td>(n, n)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></th><td>unit lower-triangular factor</td><td>(n, n)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></th><td>upper-triangular factor</td><td>(n, n)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></th><td>multiplier of pivot row j removed from row i</td><td>scalar</td></tr></tbody></table></div>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line">Domain: Gaussian elimination. Module: <code>torch.linalg</code>. API: <code>linalg.lu</code> (returns P, L, U), <code>linalg.lu_factor</code> (compact LU plus pivots), <code>linalg.lu_solve</code>, <code>lu_unpack</code>.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>A = torch.tensor([[1., 2.], [3., 4.]])
+P, L, U = torch.linalg.lu(A)
+torch.allclose(P @ L @ U, A)            # True; P swaps the rows because |3| &gt; |1|
+LU, piv = torch.linalg.lu_factor(A)
+torch.linalg.lu_solve(LU, piv, torch.tensor([[1.], [1.]]))</code></pre></div>
+        
+      </section>
+      <section class="block" id="film">
+        <h2>The film</h2>
+        <div class="film-slot" role="img" aria-label="Film placeholder"><span>This film is planned. Its storyboard is below.</span></div>
+        <h3>Storyboard</h3><ol class="storyboard"><li>Matrix A; column 1 scanned for the largest entry.</li><li>Row swap, recorded in P.</li><li>Multiplier 1/3 computed; row 2 updated; zero appears.</li><li>Multiplier lands in L.</li><li>U complete; P·L·U = A check.</li><li>Reuse: lu_solve for two right-hand sides.</li></ol>
+        <details><summary>How the film is designed</summary><p>2D <code>Matrix</code> mobject animation. Pivot search highlights a column; rows swap with <code>Swap</code>; each elimination step shows the multiplier flying into the L matrix on the left while the entry below the pivot turns to 0. Final frame: P, L, U side by side multiplying back to A.</p></details>
+        
+      </section>
+      <section class="block" id="classification">
+        <h2>Classification</h2>
+        <p>Intermediate · High · Importance: core (behind solve, det, inv) · Prerequisites: L.09 · Order 26 · 5 min · 2D.</p>
+      </section>
+      
+      <section class="block" id="sources">
+        <h2>Sources</h2>
+        <ol class="sources"><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.linalg.lu.html" rel="noopener"><code>torch.linalg.lu</code></a>, PyTorch 2.15 documentation.</li><li>Trefethen, L. N. and Bau, D. (1997). <em>Numerical Linear Algebra</em>, SIAM, Lecture 20: Gaussian Elimination; Lecture 21: Pivoting. <a href="https://doi.org/10.1137/1.9780898719574" rel="noopener">doi:10.1137/1.9780898719574</a></li></ol>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>L.10</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=L">Linear algebra</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-7">Stage 7</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Intermediate</dd></div>
+      <div><dt>Animation</dt><dd>High complexity</dd></div>
+      <div><dt>Priority</dt><dd>P2</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-written">Written</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/l09.html"><span class="cid">L.09</span> Linear systems and inverse</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/l11.html"><span class="cid">L.11</span> Cholesky factorization</a></li></ul>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="l09.html"><span>Previous</span>L.09 Linear systems and inverse</a>
+    <a class="pager-next" href="l11.html"><span>Next</span>L.11 Cholesky factorization</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

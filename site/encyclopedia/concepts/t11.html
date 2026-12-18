@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T.11 Reductions along an axis | manim-torch</title>
+<meta name="description" content="A reduction collapses one axis with an operation such as sum, mean, max or variance.">
+<meta property="og:title" content="T.11 Reductions along an axis | manim-torch">
+<meta property="og:description" content="A reduction collapses one axis with an operation such as sum, mean, max or variance.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=T">Tensors</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">T.11 <span class="badge badge-written">Written</span></p>
+    <h1>Reductions along an axis</h1>
+    <p class="lead">A reduction collapses one axis with an operation such as sum, mean, max or variance.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>The mathematics</h2>
+        <p>Reducing axis k removes it (or keeps size 1 with <code>keepdim=True</code>).</p>
+        <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7563em;vertical-align:-0.3257em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3743em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="minner mtight">…</span><span class="mord katex-accent mtight"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span><span style="top:-2.9634em;"><span class="pstrut" style="height:2.7em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord mtight">^</span></span></span></span></span></span></span><span class="minner mtight">…</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3257em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4335em;vertical-align:-1.3835em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3835em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="minner mtight">…</span><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="minner mtight">…</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2559em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.106em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">c</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+        <p>c is the <code>correction</code> argument: 1 by default (Bessel, unbiased), 0 for the population (maximum-likelihood) variance. Gradient of sum is a broadcast of ones; gradient of max flows only to the arg-max (ties are split evenly for <code>amax</code>).</p>
+        <h3 id="symbols">Symbols</h3>
+        <div class="table-scroll"><table class="symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></th><td>input</td><td>any shape</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></th><td>axis being reduced</td><td>scalar integer</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></th><td>sum along axis k</td><td>shape of x without axis k</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></th><td>number of values reduced</td><td>scalar integer</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5678em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></th><td>mean of those values</td><td>scalar per slice</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></th><td>variance</td><td>scalar per slice</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></th><td>correction: 1 unbiased, 0 population</td><td>scalar integer</td></tr></tbody></table></div>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line">Domain: aggregation. Module: <code>torch</code>. API: <code>sum</code>, <code>mean</code>, <code>prod</code>, <code>amax</code>, <code>amin</code>, <code>max</code> (values and indices), <code>argmax</code>, <code>var</code>, <code>std</code>, <code>var_mean</code>, <code>all</code>, <code>any</code>, <code>nansum</code>, <code>count_nonzero</code>; arguments <code>dim</code>, <code>keepdim</code>.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>x = torch.tensor([[1., 2., 3.], [4., 5., 6.]])
+x.sum(dim=0)                  # tensor([5., 7., 9.])
+x.mean(dim=1, keepdim=True)   # shape (2, 1)
+x.var(dim=1, correction=0)    # tensor([0.6667, 0.6667])</code></pre></div>
+        
+      </section>
+      <section class="block" id="film">
+        <h2>The film</h2>
+        <div class="film-slot" role="img" aria-label="Film placeholder"><span>This film is planned. Its storyboard is below.</span></div>
+        <h3>Storyboard</h3><ol class="storyboard"><li>2×3 grid with dim arrows.</li><li>Sum over dim 0: columns collapse to 5, 7, 9.</li><li>Mean over dim 1 with keepdim.</li><li>Variance formula with the correction slider c = 0 or 1.</li><li>Backward: ones broadcast back.</li></ol>
+        <details><summary>How the film is designed</summary><p>2D/3D. The chosen axis gets an arrow; cells along it slide together and merge into one cell showing the running total. For keepdim, a thin size-1 slab remains. Gradient pass: the merged cell splits back into equal ones.</p></details>
+        
+      </section>
+      <section class="block" id="classification">
+        <h2>Classification</h2>
+        <p>Beginner · Low · Importance: essential · Prerequisites: T.03 · Order 11 · 3 min · 2D.</p>
+      </section>
+      
+      <section class="block" id="sources">
+        <h2>Sources</h2>
+        <ol class="sources"><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.var.html" rel="noopener"><code>torch.var</code></a>, PyTorch 2.15 documentation.</li><li>Chan, T. F., Golub, G. H. and LeVeque, R. J. (1983). Algorithms for computing the sample variance: analysis and recommendations. <em>The American Statistician</em> 37(3), 242–247. <a href="https://doi.org/10.1080/00031305.1983.10483115" rel="noopener">doi:10.1080/00031305.1983.10483115</a></li><li>Higham, N. J. (2002). <em>Accuracy and Stability of Numerical Algorithms</em>, 2nd ed., SIAM, Chapter 4: Summation. <a href="https://doi.org/10.1137/1.9780898718027" rel="noopener">doi:10.1137/1.9780898718027</a></li></ol>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>T.11</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=T">Tensors</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-1">Stage 1</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Beginner</dd></div>
+      <div><dt>Animation</dt><dd>Low complexity</dd></div>
+      <div><dt>Priority</dt><dd>P1</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-written">Written</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/t03.html"><span class="cid">T.03</span> Shape, rank, numel</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/t12.html"><span class="cid">T.12</span> Scans</a></li><li><a class="clink" href="../concepts/t13.html"><span class="cid">T.13</span> Sorting, top-k, quantiles</a></li><li><a class="clink" href="../concepts/t16.html"><span class="cid">T.16</span> Histograms, bincount, unique</a></li><li><a class="clink" href="../concepts/p10.html"><span class="cid">P.10</span> Moments, covariance, correlation</a></li><li><a class="clink" href="../concepts/p15.html"><span class="cid">P.15</span> Law of large numbers and CLT</a></li><li><a class="clink" href="../concepts/nn10.html"><span class="cid">NN.10</span> Regression losses</a></li><li><a class="clink" href="../concepts/x09.html"><span class="cid">X.09</span> All-reduce and the ring algorithm</a></li></ul>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="t10.html"><span>Previous</span>T.10 Element-wise and special functions</a>
+    <a class="pager-next" href="t12.html"><span>Next</span>T.12 Scans</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

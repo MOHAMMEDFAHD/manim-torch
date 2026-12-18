@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T.10 Element-wise and special functions | manim-torch</title>
+<meta name="description" content="An element-wise op applies one function to every entry, so its Jacobian is diagonal.">
+<meta property="og:title" content="T.10 Element-wise and special functions | manim-torch">
+<meta property="og:description" content="An element-wise op applies one function to every entry, so its Jacobian is diagonal.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=T">Tensors</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">T.10 <span class="badge badge-written">Written</span></p>
+    <h1>Element-wise and special functions</h1>
+    <p class="lead">An element-wise op applies one function to every entry, so its Jacobian is diagonal.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>The mathematics</h2>
+        
+        <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6809em;vertical-align:-0.2503em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="minner mtight">…</span><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3567em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1433em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2503em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="minner mtight">…</span><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3567em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1433em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2503em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">or</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mord text"><span class="mord"> after broadcasting</span></span></span></span></span></span></div>
+        <p>The Jacobian of a unary element-wise op is diagonal, diag(f′(x)); backward is a product with f′(x), never a full matrix. Selected special functions: erf(x) = (2/√π)∫₀ˣ e^(−t²)dt; ndtr(x) = Φ(x) = ½(1 + erf(x/√2)); digamma ψ(x) = d/dx log Γ(x); xlogy(x, y) = x·log y with the convention 0·log 0 = 0.</p>
+        <h3 id="symbols">Symbols</h3>
+        <div class="table-scroll"><table class="symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></th><td>input</td><td>any shape</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></th><td>output</td><td>same shape as x</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></th><td>unary function applied to each element</td><td>scalar → scalar</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></th><td>binary function applied element by element</td><td>scalar × scalar → scalar</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span></span></span></span></th><td>inputs of g, broadcast to a common shape</td><td>broadcastable</td></tr></tbody></table></div>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line">Domain: pointwise maps. Module: <code>torch</code>, <code>torch.special</code>. API: arithmetic (<code>add</code>, <code>mul</code>, <code>div</code>, <code>pow</code>), <code>exp</code>, <code>log</code>, <code>sin</code>, <code>sqrt</code>, <code>torch.special.erf</code>, <code>erfinv</code>, <code>gammaln</code>, <code>digamma</code>, <code>polygamma</code>, <code>i0</code>, <code>xlogy</code>, <code>xlog1py</code>, <code>logit</code>, <code>expit</code>, <code>ndtr</code>, <code>ndtri</code>, <code>sinc</code>, <code>zeta</code>.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>x = torch.linspace(-3, 3, 7)
+torch.special.ndtr(x)          # standard normal CDF
+torch.special.xlogy(torch.tensor(0.), torch.tensor(0.))   # tensor(0.)</code></pre></div>
+        
+      </section>
+      <section class="block" id="film">
+        <h2>The film</h2>
+        <div class="film-slot" role="img" aria-label="Film placeholder"><span>This film is planned. Its storyboard is below.</span></div>
+        <h3>Storyboard</h3><ol class="storyboard"><li>Input grid, graph of erf.</li><li>Dots flow through the curve into the output grid.</li><li>Swap the function (exp → gammaln → ndtr) by transforming the curve.</li><li>Show diag(f′(x)) Jacobian.</li><li>Code panel.</li></ol>
+        <details><summary>How the film is designed</summary><p>2D. A grid of input values on the left, the function graph in the centre (<code>Axes.plot</code>), output grid on the right. Dots travel from each input cell to the x-axis, up to the curve and across to the output cell. Diagonal-Jacobian point: show a matrix of zeros with only the diagonal lit.</p></details>
+        
+      </section>
+      <section class="block" id="classification">
+        <h2>Classification</h2>
+        <p>Beginner · Low · Importance: core · Prerequisites: T.01 · Order 10 · 3 min · 2D.</p>
+      </section>
+      
+      <section class="block" id="sources">
+        <h2>Sources</h2>
+        <ol class="sources"><li><a href="https://docs.pytorch.org/docs/2.15/special.html" rel="noopener"><code>torch.special</code></a>, PyTorch 2.15 documentation.</li><li>NIST <em>Digital Library of Mathematical Functions</em>, Chapter 7: Error Functions. <a href="https://dlmf.nist.gov/7" rel="noopener">dlmf.nist.gov/7</a></li><li>NIST <em>Digital Library of Mathematical Functions</em>, Chapter 5: Gamma Function (§5.2 for ψ). <a href="https://dlmf.nist.gov/5" rel="noopener">dlmf.nist.gov/5</a></li></ol>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>T.10</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=T">Tensors</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-1">Stage 1</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Beginner</dd></div>
+      <div><dt>Animation</dt><dd>Low complexity</dd></div>
+      <div><dt>Priority</dt><dd>P2</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-written">Written</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/t01.html"><span class="cid">T.01</span> Tensor as an n-dimensional array with dtype and device</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/t14.html"><span class="cid">T.14</span> Comparison, where, clamp</a></li><li><a class="clink" href="../concepts/l01.html"><span class="cid">L.01</span> Dot product, cosine similarity, cross product</a></li><li><a class="clink" href="../concepts/d01.html"><span class="cid">D.01</span> Derivative and finite differences</a></li><li><a class="clink" href="../concepts/d06.html"><span class="cid">D.06</span> Computational graph</a></li><li><a class="clink" href="../concepts/nn07.html"><span class="cid">NN.07</span> Sigmoid, tanh and hard variants</a></li><li><a class="clink" href="../concepts/q10.html"><span class="cid">Q.10</span> Orthogonal polynomials</a></li></ul>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="t09.html"><span>Previous</span>T.09 Concatenate, stack, split</a>
+    <a class="pager-next" href="t11.html"><span>Next</span>T.11 Reductions along an axis</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

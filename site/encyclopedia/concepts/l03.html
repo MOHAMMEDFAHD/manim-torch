@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L.03 Matrix as a linear map | manim-torch</title>
+<meta name="description" content="A matrix is a linear map: its columns are where the basis vectors land, and Ax is a weighted sum of those columns.">
+<meta property="og:title" content="L.03 Matrix as a linear map | manim-torch">
+<meta property="og:description" content="A matrix is a linear map: its columns are where the basis vectors land, and Ax is a weighted sum of those columns.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=L">Linear algebra</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">L.03 <span class="badge badge-pilot">Pilot film</span></p>
+    <h1>Matrix as a linear map</h1>
+    <p class="lead">A matrix is a linear map: its columns are where the basis vectors land, and Ax is a weighted sum of those columns.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>The mathematics</h2>
+        
+        <div class="eq"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">:</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">:</span><span class="mpunct mtight">,</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">:</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8213em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span></span></div>
+        <p>The columns of A are the images of the basis vectors; y is a weighted sum of columns. Linearity: A(αx + βz) = αAx + βAz. The map sends lines to lines and keeps the origin fixed; grid lines stay parallel and evenly spaced.</p>
+        <h3 id="symbols">Symbols</h3>
+        <div class="table-scroll"><table class="symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></th><td>the matrix</td><td>(m, n)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></th><td>input vector</td><td>(n,)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></th><td>output vector</td><td>(m,)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">:</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></th><td>column j of A, the image of basis vector j</td><td>(m,)</td></tr><tr><th scope="row"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></th><td>component j of x, the weight on that column</td><td>scalar</td></tr></tbody></table></div>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line">Domain: linear transformations. Module: <code>torch</code>. API: <code>mv</code>, <code>@</code>, <code>matmul</code>.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>A = torch.tensor([[2., 1.], [0., 1.]])
+x = torch.tensor([1., 1.])
+A @ x                                      # tensor([3., 1.])
+x[0] * A[:, 0] + x[1] * A[:, 1]            # same</code></pre></div>
+        
+      </section>
+      <section class="block lab" id="playground">
+        <h2>Lab: Linear map</h2>
+        <p>Edit a 2×2 matrix and watch the plane, the basis vectors and the unit square transform.</p>
+        <div class="pg" data-pg="linear-map-2x2"><noscript>This lab needs JavaScript.</noscript></div>
+        <script type="application/json" id="pg-data">{"schema":"manim-torch-site-fixture/1","meta":{"generator":"tools/gen_traces.py","torch_version":"2.15.0+cu132","python_version":"3.13.18","generated_on":"2026-12-06"},"concept":"L.03","cases":[{"name":"Shear","A":[[1,1],[0,1]],"x":[1,1],"Ax":[2,1],"det":1,"trace":2,"eigvals_re":[1,1],"eigvals_im":[0,0],"eigvecs_re":[[1,0],[-1,2.220446049250313e-16]],"eigvecs_im":[[0,0],[0,0]]},{"name":"Stretch","A":[[2,0],[0,0.5]],"x":[1,1],"Ax":[2,0.5],"det":1,"trace":2.5,"eigvals_re":[2,0.5],"eigvals_im":[0,0],"eigvecs_re":[[1,0],[0,1]],"eigvecs_im":[[0,0],[0,0]]},{"name":"Rotation 90°","A":[[0,-1],[1,0]],"x":[1,1],"Ax":[-1,1],"det":1,"trace":0,"eigvals_re":[0,0],"eigvals_im":[1,-1],"eigvecs_re":[[0.7071067811865475,0],[0.7071067811865475,0]],"eigvecs_im":[[0,-0.7071067811865475],[0,0.7071067811865475]]},{"name":"Symmetric","A":[[2,1],[1,2]],"x":[1,1],"Ax":[3,3],"det":3,"trace":4,"eigvals_re":[3,1],"eigvals_im":[0,0],"eigvecs_re":[[0.7071067811865475,0.7071067811865475],[-0.7071067811865475,0.7071067811865475]],"eigvecs_im":[[0,0],[0,0]]},{"name":"Upper triangular","A":[[3,1],[0,2]],"x":[1,1],"Ax":[4,2],"det":6,"trace":5,"eigvals_re":[3,2],"eigvals_im":[0,0],"eigvecs_re":[[1,0],[-0.7071067811865475,0.7071067811865475]],"eigvecs_im":[[0,0],[0,0]]},{"name":"General","A":[[1,2],[3,4]],"x":[1,1],"Ax":[3,7],"det":-2,"trace":5,"eigvals_re":[-0.3722813232690143,5.372281323269014],"eigvals_im":[0,0],"eigvecs_re":[[-0.8245648401323938,0.5657674649689923],[-0.41597355791928425,-0.9093767091321241]],"eigvecs_im":[[0,0],[0,0]]},{"name":"Spiral","A":[[0.5,-1],[1,0.5]],"x":[1,1],"Ax":[-0.5,1.5],"det":1.25,"trace":1,"eigvals_re":[0.5,0.5],"eigvals_im":[1,-1],"eigvecs_re":[[0.7071067811865475,0],[0.7071067811865475,0]],"eigvecs_im":[[0,-0.7071067811865475],[0,0.7071067811865475]]},{"name":"Reflection","A":[[1,0],[0,-1]],"x":[1,1],"Ax":[1,-1],"det":-1,"trace":0,"eigvals_re":[1,-1],"eigvals_im":[0,0],"eigvecs_re":[[1,0],[0,1]],"eigvecs_im":[[0,0],[0,0]]},{"name":"Projection","A":[[1,0],[0,0]],"x":[1,1],"Ax":[1,0],"det":0,"trace":1,"eigvals_re":[1,0],"eigvals_im":[0,0],"eigvecs_re":[[1,0],[0,1]],"eigvecs_im":[[0,0],[0,0]]},{"name":"Column picture","A":[[2,1],[0,1]],"x":[1,1],"Ax":[3,1],"det":2,"trace":3,"eigvals_re":[2,1],"eigvals_im":[0,0],"eigvecs_re":[[1,0],[-0.7071067811865475,0.7071067811865475]],"eigvecs_im":[[0,0],[0,0]]}]}</script>
+        <p class="provenance">Values come from PyTorch 2.15.0, recorded by <code>tools/gen_traces.py</code> on 2026-12-06.</p>
+      </section>
+      <section class="block" id="film">
+        <h2>The film</h2>
+        <div class="film-slot" role="img" aria-label="Film placeholder"><span>This film is in production. Its storyboard is below.</span></div>
+        <h3>Storyboard</h3><ol class="storyboard"><li>Plain grid, î and ĵ.</li><li>Matrix written with coloured columns.</li><li>Grid moves; î → column 1, ĵ → column 2.</li><li>x = î + ĵ follows to column 1 + column 2.</li><li>Gallery: rotation, scaling, singular projection.</li><li>Code <code>A @ x</code> with the same numbers.</li></ol>
+        <details><summary>How the film is designed</summary><p><code>LinearTransformationScene</code> with <code>apply_matrix</code>. Basis vectors î, ĵ in two colours land on the columns; a test vector x is tracked through the move. Shown matrices: shear, rotation, scaling, projection (rank 1, plane collapses to a line).</p></details>
+        
+      </section>
+      <section class="block" id="classification">
+        <h2>Classification</h2>
+        <p>Beginner · Moderate · Importance: essential · Prerequisites: L.01 · Order 19 · 4 min · 2D.</p>
+      </section>
+      
+      <section class="block" id="sources">
+        <h2>Sources</h2>
+        <ol class="sources"><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.mv.html" rel="noopener"><code>torch.mv</code></a>, PyTorch 2.15 documentation.</li><li>Goodfellow, I., Bengio, Y. and Courville, A. (2016). <em>Deep Learning</em>, MIT Press, §2.2 Multiplying Matrices and Vectors. <a href="https://www.deeplearningbook.org/contents/linear_algebra.html" rel="noopener">deeplearningbook.org</a></li><li>Trefethen, L. N. and Bau, D. (1997). <em>Numerical Linear Algebra</em>, SIAM, Lecture 1: Matrix–Vector Multiplication. <a href="https://doi.org/10.1137/1.9780898719574" rel="noopener">doi:10.1137/1.9780898719574</a></li></ol>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>L.03</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=L">Linear algebra</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-2">Stage 2</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Beginner</dd></div>
+      <div><dt>Animation</dt><dd>Moderate complexity</dd></div>
+      <div><dt>Priority</dt><dd>P1</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-pilot">Pilot film</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/l01.html"><span class="cid">L.01</span> Dot product, cosine similarity, cross product</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/l04.html"><span class="cid">L.04</span> Matrix multiplication and batching</a></li><li><a class="clink" href="../concepts/l08.html"><span class="cid">L.08</span> Determinant and log-determinant</a></li><li><a class="clink" href="../concepts/l12.html"><span class="cid">L.12</span> QR factorization</a></li><li><a class="clink" href="../concepts/l13.html"><span class="cid">L.13</span> Eigenvalues and eigenvectors</a></li><li><a class="clink" href="../concepts/d04.html"><span class="cid">D.04</span> Jacobian matrix</a></li><li><a class="clink" href="../concepts/c13.html"><span class="cid">C.13</span> Affine grids and grid sampling</a></li></ul>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="l02.html"><span>Previous</span>L.02 Outer and Kronecker products</a>
+    <a class="pager-next" href="l04.html"><span>Next</span>L.04 Matrix multiplication and batching</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+<script type="module" src="../assets/js/pg/linear-map-2x2.js"></script>
+</body>
+</html>

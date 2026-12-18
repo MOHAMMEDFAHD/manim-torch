@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All 196 concepts | manim-torch</title>
+<meta name="description" content="Every mathematical concept in PyTorch, from tensor strides to distributed training, grouped into 13 domains.">
+<meta property="og:title" content="All 196 concepts | manim-torch">
+<meta property="og:description" content="Every mathematical concept in PyTorch, from tensor strides to distributed training, grouped into 13 domains.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <h1>All 196 concepts</h1>
+  <p class="lead">Every mathematical idea in the encyclopedia, grouped by domain. Written and pilot concepts have full pages; planned concepts show their equation, API and animation plan.</p>
+</section>
+<section class="wrap filters" aria-label="Filter concepts">
+  <label>Search<input type="search" id="f-text" placeholder="Name, ID or API, for example einsum" autocomplete="off"></label>
+  <label>Domain<select id="f-domain"><option value="">All domains</option><option value="T">T: Tensors</option><option value="L">L: Linear algebra</option><option value="D">D: Differentiation</option><option value="P">P: Probability</option><option value="I">I: Information theory</option><option value="N">N: Numerics</option><option value="O">O: Optimization</option><option value="NN">NN: Network layers</option><option value="C">C: Convolution</option><option value="S">S: Sequences</option><option value="A">A: Attention</option><option value="Q">Q: Spectral</option><option value="X">X: Systems</option></select></label>
+  <label>Status<select id="f-status"><option value="">Any status</option><option value="pilot">Pilot film</option><option value="written">Written</option><option value="planned">Planned</option></select></label>
+  <label>Difficulty<select id="f-difficulty"><option value="">Any difficulty</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option><option value="Expert">Expert</option></select></label>
+  <label>Priority<select id="f-priority"><option value="">Any priority</option><option value="P1">P1: main line</option><option value="P2">P2: core</option><option value="P3">P3: enrichment</option></select></label>
+  <p class="filter-result" id="f-result" aria-live="polite"></p>
+</section>
+<div class="wrap catalogue">
+  <section class="dom-group" id="domain-T" data-domain-group="T">
+    <h2><span class="dom-code">T</span> Tensors <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="t.01 tensor as an n-dimensional array with dtype and device torch.tensor, tensor.dtype, tensor.device a ∈ f^(n₁×…×n_k)">
+          <td class="col-id"><a href="t01.html">T.01</a></td>
+          <td class="col-title"><a href="t01.html">Tensor as an n-dimensional array with dtype and device</a></td>
+          <td class="col-eq">A ∈ F^(n₁×…×n_k)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P2" data-text="t.02 creation sequences arange, linspace, logspace, eye, full xᵢ = a + i(b−a)/(n−1)">
+          <td class="col-id"><a href="t02.html">T.02</a></td>
+          <td class="col-title"><a href="t02.html">Creation sequences</a></td>
+          <td class="col-eq">xᵢ = a + i(b−a)/(n−1)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="t.03 shape, rank, numel tensor.shape, ndim, numel numel = ∏ nₖ">
+          <td class="col-id"><a href="t03.html">T.03</a></td>
+          <td class="col-title"><a href="t03.html">Shape, rank, numel</a></td>
+          <td class="col-eq">numel = ∏ nₖ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="pilot" data-difficulty="Intermediate" data-priority="P1" data-text="t.04 strides and memory layout stride, is_contiguous, as_strided, channels_last addr = off + σ iₖ sₖ">
+          <td class="col-id"><a href="t04.html">T.04</a></td>
+          <td class="col-title"><a href="t04.html">Strides and memory layout</a></td>
+          <td class="col-eq">addr = off + Σ iₖ sₖ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-pilot">Pilot film</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Intermediate" data-priority="P1" data-text="t.05 views: reshape, transpose, permute view, reshape, transpose, permute, contiguous permute = stride permutation">
+          <td class="col-id"><a href="t05.html">T.05</a></td>
+          <td class="col-title"><a href="t05.html">Views: reshape, transpose, permute</a></td>
+          <td class="col-eq">permute = stride permutation</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P2" data-text="t.06 basic indexing and slicing tensor.**getitem**, narrow, select x[a:b:c] → off + a·s, stride c·s">
+          <td class="col-id"><a href="t06.html">T.06</a></td>
+          <td class="col-title"><a href="t06.html">Basic indexing and slicing</a></td>
+          <td class="col-eq">x[a:b:c] → off + a·s, stride c·s</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="t.07 gather, scatter, advanced indexing gather, scatter_, scatter_reduce, index_select, masked_select out[i,j] = x[i, idx[i,j]]">
+          <td class="col-id"><a href="t07.html">T.07</a></td>
+          <td class="col-title"><a href="t07.html">Gather, scatter, advanced indexing</a></td>
+          <td class="col-eq">out[i,j] = x[i, idx[i,j]]</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="pilot" data-difficulty="Beginner" data-priority="P1" data-text="t.08 broadcasting broadcast_shapes, expand, broadcast_to align right; size 1 stretches; stride 0">
+          <td class="col-id"><a href="t08.html">T.08</a></td>
+          <td class="col-title"><a href="t08.html">Broadcasting</a></td>
+          <td class="col-eq">align right; size 1 stretches; stride 0</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-pilot">Pilot film</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P3" data-text="t.09 concatenate, stack, split cat, stack, split, chunk, unbind cat keeps rank; stack adds an axis">
+          <td class="col-id"><a href="t09.html">T.09</a></td>
+          <td class="col-title"><a href="t09.html">Concatenate, stack, split</a></td>
+          <td class="col-eq">cat keeps rank; stack adds an axis</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P2" data-text="t.10 element-wise and special functions add, mul, exp, torch.special.erf, gammaln, digamma, xlogy yᵢ = f(xᵢ)">
+          <td class="col-id"><a href="t10.html">T.10</a></td>
+          <td class="col-title"><a href="t10.html">Element-wise and special functions</a></td>
+          <td class="col-eq">yᵢ = f(xᵢ)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="t.11 reductions along an axis sum, mean, prod, amax, argmax, var, std s = σᵢ xᵢ; var with correction">
+          <td class="col-id"><a href="t11.html">T.11</a></td>
+          <td class="col-title"><a href="t11.html">Reductions along an axis</a></td>
+          <td class="col-eq">s = Σᵢ xᵢ; var with correction</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P3" data-text="t.12 scans cumsum, cumprod, cummax, logcumsumexp yₖ = σ_{i≤k} xᵢ">
+          <td class="col-id"><a href="t12.html">T.12</a></td>
+          <td class="col-title"><a href="t12.html">Scans</a></td>
+          <td class="col-eq">yₖ = Σ_{i≤k} xᵢ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Intermediate" data-priority="P3" data-text="t.13 sorting, top-k, quantiles sort, topk, kthvalue, median, quantile q(q) by linear interpolation">
+          <td class="col-id"><a href="t13.html">T.13</a></td>
+          <td class="col-title"><a href="t13.html">Sorting, top-k, quantiles</a></td>
+          <td class="col-eq">Q(q) by linear interpolation</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P3" data-text="t.14 comparison, where, clamp where, clamp, maximum, eq, isclose y = c ? a : b; clamp to [lo, hi]">
+          <td class="col-id"><a href="t14.html">T.14</a></td>
+          <td class="col-title"><a href="t14.html">Comparison, where, clamp</a></td>
+          <td class="col-eq">y = c ? a : b; clamp to [lo, hi]</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="t.15 sliding windows tensor.unfold, as_strided windows via stride trick">
+          <td class="col-id"><a href="t15.html">T.15</a></td>
+          <td class="col-title"><a href="t15.html">Sliding windows</a></td>
+          <td class="col-eq">windows via stride trick</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Beginner" data-priority="P3" data-text="t.16 histograms, bincount, unique histc, histogram, bincount, unique hₖ = #{i : xᵢ ∈ binₖ}">
+          <td class="col-id"><a href="t16.html">T.16</a></td>
+          <td class="col-title"><a href="t16.html">Histograms, bincount, unique</a></td>
+          <td class="col-eq">hₖ = #{i : xᵢ ∈ binₖ}</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="T" data-status="written" data-difficulty="Intermediate" data-priority="P3" data-text="t.17 type promotion and casting result_type, promote_types, tensor.to result dtype = promote(a, b)">
+          <td class="col-id"><a href="t17.html">T.17</a></td>
+          <td class="col-title"><a href="t17.html">Type promotion and casting</a></td>
+          <td class="col-eq">result dtype = promote(a, b)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-L" data-domain-group="L">
+    <h2><span class="dom-code">L</span> Linear algebra <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="L" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="l.01 dot product, cosine similarity, cross product dot, inner, f.cosine_similarity, linalg.cross a·b = ‖a‖‖b‖cosθ">
+          <td class="col-id"><a href="l01.html">L.01</a></td>
+          <td class="col-title"><a href="l01.html">Dot product, cosine similarity, cross product</a></td>
+          <td class="col-eq">a·b = ‖a‖‖b‖cosθ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Beginner" data-priority="P3" data-text="l.02 outer and kronecker products outer, kron (a⊗b)ᵢⱼ = aᵢbⱼ">
+          <td class="col-id"><a href="l02.html">L.02</a></td>
+          <td class="col-title"><a href="l02.html">Outer and Kronecker products</a></td>
+          <td class="col-eq">(a⊗b)ᵢⱼ = aᵢbⱼ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="pilot" data-difficulty="Beginner" data-priority="P1" data-text="l.03 matrix as a linear map mv, @ y = ax">
+          <td class="col-id"><a href="l03.html">L.03</a></td>
+          <td class="col-title"><a href="l03.html">Matrix as a linear map</a></td>
+          <td class="col-eq">y = Ax</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-pilot">Pilot film</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="l.04 matrix multiplication and batching matmul, mm, bmm, baddbmm, addmm cᵢⱼ = σₖ aᵢₖbₖⱼ">
+          <td class="col-id"><a href="l04.html">L.04</a></td>
+          <td class="col-title"><a href="l04.html">Matrix multiplication and batching</a></td>
+          <td class="col-eq">Cᵢⱼ = Σₖ AᵢₖBₖⱼ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P1" data-text="l.05 einsum and tensor contraction einsum, tensordot sum over repeated indices">
+          <td class="col-id"><a href="l05.html">L.05</a></td>
+          <td class="col-title"><a href="l05.html">Einsum and tensor contraction</a></td>
+          <td class="col-eq">sum over repeated indices</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="l.06 vector norms linalg.vector_norm ‖x‖ₚ = (σ∣xᵢ∣ᵖ)^(1/p)">
+          <td class="col-id"><a href="l06.html">L.06</a></td>
+          <td class="col-title"><a href="l06.html">Vector norms</a></td>
+          <td class="col-eq">‖x‖ₚ = (Σ∣xᵢ∣ᵖ)^(1/p)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.07 matrix norms and condition number linalg.matrix_norm, linalg.cond κ(a) = σ_max/σ_min">
+          <td class="col-id"><a href="l07.html">L.07</a></td>
+          <td class="col-title"><a href="l07.html">Matrix norms and condition number</a></td>
+          <td class="col-eq">κ(A) = σ_max/σ_min</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="l.08 determinant and log-determinant linalg.det, linalg.slogdet det a = signed volume scale">
+          <td class="col-id"><a href="l08.html">L.08</a></td>
+          <td class="col-title"><a href="l08.html">Determinant and log-determinant</a></td>
+          <td class="col-eq">det A = signed volume scale</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.09 linear systems and inverse linalg.solve, inv, solve_triangular x = a⁻¹b">
+          <td class="col-id"><a href="l09.html">L.09</a></td>
+          <td class="col-title"><a href="l09.html">Linear systems and inverse</a></td>
+          <td class="col-eq">x = A⁻¹b</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.10 lu factorization with pivoting linalg.lu, lu_factor, lu_solve a = plu">
+          <td class="col-id"><a href="l10.html">L.10</a></td>
+          <td class="col-title"><a href="l10.html">LU factorization with pivoting</a></td>
+          <td class="col-eq">A = PLU</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.11 cholesky factorization linalg.cholesky, cholesky_solve a = llᵀ">
+          <td class="col-id"><a href="l11.html">L.11</a></td>
+          <td class="col-title"><a href="l11.html">Cholesky factorization</a></td>
+          <td class="col-eq">A = LLᵀ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.12 qr factorization linalg.qr, linalg.householder_product a = qr">
+          <td class="col-id"><a href="l12.html">L.12</a></td>
+          <td class="col-title"><a href="l12.html">QR factorization</a></td>
+          <td class="col-eq">A = QR</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="pilot" data-difficulty="Intermediate" data-priority="P1" data-text="l.13 eigenvalues and eigenvectors linalg.eig, eigh, eigvals, eigvalsh av = λv">
+          <td class="col-id"><a href="l13.html">L.13</a></td>
+          <td class="col-title"><a href="l13.html">Eigenvalues and eigenvectors</a></td>
+          <td class="col-eq">Av = λv</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-pilot">Pilot film</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.14 power iteration ⊕ matmul + vector_norm; used by spectral_norm v ← av/‖av‖">
+          <td class="col-id"><a href="l14.html">L.14</a></td>
+          <td class="col-title"><a href="l14.html">Power iteration</a></td>
+          <td class="col-eq">v ← Av/‖Av‖</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Advanced" data-priority="P1" data-text="l.15 singular value decomposition and rank linalg.svd, svdvals, svd_lowrank, matrix_rank a = uσvᵀ">
+          <td class="col-id"><a href="l15.html">L.15</a></td>
+          <td class="col-title"><a href="l15.html">Singular value decomposition and rank</a></td>
+          <td class="col-eq">A = UΣVᵀ</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="l.16 pseudoinverse and least squares linalg.pinv, linalg.lstsq x* = argmin ‖ax−b‖₂">
+          <td class="col-id"><a href="l16.html">L.16</a></td>
+          <td class="col-title"><a href="l16.html">Pseudoinverse and least squares</a></td>
+          <td class="col-eq">x* = argmin ‖Ax−b‖₂</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="L" data-status="written" data-difficulty="Advanced" data-priority="P3" data-text="l.17 matrix exponential and powers linalg.matrix_exp, linalg.matrix_power e^a = σ aᵏ/k!">
+          <td class="col-id"><a href="l17.html">L.17</a></td>
+          <td class="col-title"><a href="l17.html">Matrix exponential and powers</a></td>
+          <td class="col-eq">e^A = Σ Aᵏ/k!</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-D" data-domain-group="D">
+    <h2><span class="dom-code">D</span> Differentiation <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="D" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="d.01 derivative and finite differences torch.gradient f′(x) ≈ (f(x+h)−f(x−h))/2h">
+          <td class="col-id"><a href="d01.html">D.01</a></td>
+          <td class="col-title"><a href="d01.html">Derivative and finite differences</a></td>
+          <td class="col-eq">f′(x) ≈ (f(x+h)−f(x−h))/2h</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="d.02 partial and directional derivatives autograd.grad, func.jvp dᵤf = ∇f·u">
+          <td class="col-id"><a href="d02.html">D.02</a></td>
+          <td class="col-title"><a href="d02.html">Partial and directional derivatives</a></td>
+          <td class="col-eq">Dᵤf = ∇f·u</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="d.03 gradient and gradient fields tensor.backward, autograd.grad, func.grad ∇f = (∂f/∂x₁, …, ∂f/∂xₙ)">
+          <td class="col-id"><a href="d03.html">D.03</a></td>
+          <td class="col-title"><a href="d03.html">Gradient and gradient fields</a></td>
+          <td class="col-eq">∇f = (∂f/∂x₁, …, ∂f/∂xₙ)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Intermediate" data-priority="P1" data-text="d.04 jacobian matrix func.jacrev, func.jacfwd, autograd.functional.jacobian jᵢⱼ = ∂fᵢ/∂xⱼ">
+          <td class="col-id"><a href="d04.html">D.04</a></td>
+          <td class="col-title"><a href="d04.html">Jacobian matrix</a></td>
+          <td class="col-eq">Jᵢⱼ = ∂fᵢ/∂xⱼ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="d.05 hessian and curvature func.hessian, autograd.functional.hessian hᵢⱼ = ∂²f/∂xᵢ∂xⱼ">
+          <td class="col-id"><a href="d05.html">D.05</a></td>
+          <td class="col-title"><a href="d05.html">Hessian and curvature</a></td>
+          <td class="col-eq">Hᵢⱼ = ∂²f/∂xᵢ∂xⱼ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Beginner" data-priority="P1" data-text="d.06 computational graph grad_fn, next_functions, torchviz (third party) dag of primitive ops">
+          <td class="col-id"><a href="d06.html">D.06</a></td>
+          <td class="col-title"><a href="d06.html">Computational graph</a></td>
+          <td class="col-eq">DAG of primitive ops</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Intermediate" data-priority="P1" data-text="d.07 multivariate chain rule autograd engine j_{g∘f} = j_g j_f">
+          <td class="col-id"><a href="d07.html">D.07</a></td>
+          <td class="col-title"><a href="d07.html">Multivariate chain rule</a></td>
+          <td class="col-eq">J_{g∘f} = J_g J_f</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="pilot" data-difficulty="Intermediate" data-priority="P1" data-text="d.08 reverse mode and vector–jacobian products func.vjp, backward(gradient=v) vᵀj">
+          <td class="col-id"><a href="d08.html">D.08</a></td>
+          <td class="col-title"><a href="d08.html">Reverse mode and vector–Jacobian products</a></td>
+          <td class="col-eq">vᵀJ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-pilot">Pilot film</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Advanced" data-priority="P2" data-text="d.09 forward mode and dual numbers autograd.forward_ad, func.jvp f(x+εv) = f(x) + εjv">
+          <td class="col-id"><a href="d09.html">D.09</a></td>
+          <td class="col-title"><a href="d09.html">Forward mode and dual numbers</a></td>
+          <td class="col-eq">f(x+εv) = f(x) + εJv</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="pilot" data-difficulty="Intermediate" data-priority="P1" data-text="d.10 backpropagation through an mlp loss.backward δˡ = (wˡ⁺¹)ᵀδˡ⁺¹ ⊙ σ′(zˡ)">
+          <td class="col-id"><a href="d10.html">D.10</a></td>
+          <td class="col-title"><a href="d10.html">Backpropagation through an MLP</a></td>
+          <td class="col-eq">δˡ = (Wˡ⁺¹)ᵀδˡ⁺¹ ⊙ σ′(zˡ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-pilot">Pilot film</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Intermediate" data-priority="P2" data-text="d.11 graph control: leaves, accumulation, detach requires_grad, no_grad, detach, retain_graph, zero_grad .grad += ∂l/∂x">
+          <td class="col-id"><a href="d11.html">D.11</a></td>
+          <td class="col-title"><a href="d11.html">Graph control: leaves, accumulation, detach</a></td>
+          <td class="col-eq">.grad += ∂L/∂x</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Advanced" data-priority="P3" data-text="d.12 custom functions and gradient checking autograd.function, gradcheck, gradgradcheck check ‖j_auto − j_fd‖ ≤ tol">
+          <td class="col-id"><a href="d12.html">D.12</a></td>
+          <td class="col-title"><a href="d12.html">Custom functions and gradient checking</a></td>
+          <td class="col-eq">check ‖J_auto − J_fd‖ ≤ tol</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Advanced" data-priority="P2" data-text="d.13 higher-order derivatives and hessian–vector products create_graph=true, autograd.functional.hvp, func.jvp over func.grad hv = ∇(∇f·v)">
+          <td class="col-id"><a href="d13.html">D.13</a></td>
+          <td class="col-title"><a href="d13.html">Higher-order derivatives and Hessian–vector products</a></td>
+          <td class="col-eq">Hv = ∇(∇f·v)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+        <tr data-domain="D" data-status="written" data-difficulty="Beginner" data-priority="P3" data-text="d.14 numerical integration trapezoid, cumulative_trapezoid ∫f ≈ σ (yᵢ+yᵢ₊₁)δx/2">
+          <td class="col-id"><a href="d14.html">D.14</a></td>
+          <td class="col-title"><a href="d14.html">Numerical integration</a></td>
+          <td class="col-eq">∫f ≈ Σ (yᵢ+yᵢ₊₁)Δx/2</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-written">Written</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-P" data-domain-group="P">
+    <h2><span class="dom-code">P</span> Probability <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="P" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="p.01 pseudo-random engines and seeding torch.generator, manual_seed, get_rng_state; mt19937 on cpu, philox on cuda state → next state → output bits">
+          <td class="col-id"><a href="p01.html">P.01</a></td>
+          <td class="col-title"><a href="p01.html">Pseudo-random engines and seeding</a></td>
+          <td class="col-eq">state → next state → output bits</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="p.02 uniform sampling and the inverse cdf rand, uniform, distribution.icdf x = f⁻¹(u), u ~ u(0,1)">
+          <td class="col-id"><a href="p02.html">P.02</a></td>
+          <td class="col-title"><a href="p02.html">Uniform sampling and the inverse CDF</a></td>
+          <td class="col-eq">X = F⁻¹(U), U ~ U(0,1)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="p.03 normal sampling randn, normal, normal p(x) = e^(−(x−μ)²/2σ²)/(σ√2π)">
+          <td class="col-id"><a href="p03.html">P.03</a></td>
+          <td class="col-title"><a href="p03.html">Normal sampling</a></td>
+          <td class="col-eq">p(x) = e^(−(x−μ)²/2σ²)/(σ√2π)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="p.04 categorical and multinomial sampling multinomial, categorical, onehotcategorical p(x=k) = πₖ">
+          <td class="col-id"><a href="p04.html">P.04</a></td>
+          <td class="col-title"><a href="p04.html">Categorical and multinomial sampling</a></td>
+          <td class="col-eq">P(X=k) = πₖ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="p.05 bernoulli, binomial, poisson bernoulli, poisson, bernoulli, binomial, poisson p(k) = λᵏe^(−λ)/k!">
+          <td class="col-id"><a href="p05.html">P.05</a></td>
+          <td class="col-title"><a href="p05.html">Bernoulli, binomial, Poisson</a></td>
+          <td class="col-eq">P(k) = λᵏe^(−λ)/k!</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="p.06 gamma, beta, dirichlet gamma, beta, dirichlet dir(x; α) ∝ ∏ xᵢ^(αᵢ−1)">
+          <td class="col-id"><a href="p06.html">P.06</a></td>
+          <td class="col-title"><a href="p06.html">Gamma, Beta, Dirichlet</a></td>
+          <td class="col-eq">Dir(x; α) ∝ ∏ xᵢ^(αᵢ−1)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="p.07 multivariate normal multivariatenormal(scale_tril=…), lowrankmultivariatenormal x = μ + lz, σ = llᵀ">
+          <td class="col-id"><a href="p07.html">P.07</a></td>
+          <td class="col-title"><a href="p07.html">Multivariate normal</a></td>
+          <td class="col-eq">x = μ + Lz, Σ = LLᵀ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="p.08 reparameterization trick distribution.rsample, has_rsample z = μ + σ⊙ε, ε ~ n(0, i)">
+          <td class="col-id"><a href="p08.html">P.08</a></td>
+          <td class="col-title"><a href="p08.html">Reparameterization trick</a></td>
+          <td class="col-eq">z = μ + σ⊙ε, ε ~ N(0, I)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="p.09 log-likelihood and maximum likelihood distribution.log_prob θ* = argmax σ log p(xᵢ; θ)">
+          <td class="col-id"><a href="p09.html">P.09</a></td>
+          <td class="col-title"><a href="p09.html">Log-likelihood and maximum likelihood</a></td>
+          <td class="col-eq">θ* = argmax Σ log p(xᵢ; θ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="p.10 moments, covariance, correlation mean, var(correction=), cov, corrcoef cov = e[(x−μ)(x−μ)ᵀ]; bessel n−1">
+          <td class="col-id"><a href="p10.html">P.10</a></td>
+          <td class="col-title"><a href="p10.html">Moments, covariance, correlation</a></td>
+          <td class="col-eq">Cov = E[(x−μ)(x−μ)ᵀ]; Bessel n−1</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="p.11 change of variables and normalizing flows transformeddistribution, transforms.* log p_y(y) = log p_x(x) − log∣det j∣">
+          <td class="col-id"><a href="p11.html">P.11</a></td>
+          <td class="col-title"><a href="p11.html">Change of variables and normalizing flows</a></td>
+          <td class="col-eq">log p_Y(y) = log p_X(x) − log∣det J∣</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="p.12 mixture distributions mixturesamefamily p(x) = σ πₖ pₖ(x)">
+          <td class="col-id"><a href="p12.html">P.12</a></td>
+          <td class="col-title"><a href="p12.html">Mixture distributions</a></td>
+          <td class="col-eq">p(x) = Σ πₖ pₖ(x)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="p.13 gumbel-max and gumbel-softmax f.gumbel_softmax, relaxedonehotcategorical y = softmax((log π + g)/τ)">
+          <td class="col-id"><a href="p13.html">P.13</a></td>
+          <td class="col-title"><a href="p13.html">Gumbel-max and Gumbel-softmax</a></td>
+          <td class="col-eq">y = softmax((log π + g)/τ)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P3" data-text="p.14 random permutations randperm uniform over n! orderings">
+          <td class="col-id"><a href="p14.html">P.14</a></td>
+          <td class="col-title"><a href="p14.html">Random permutations</a></td>
+          <td class="col-eq">uniform over n! orderings</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="P" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="p.15 law of large numbers and clt ⊕ rand + mean √n(x̄ − μ) → n(0, σ²)">
+          <td class="col-id"><a href="p15.html">P.15</a></td>
+          <td class="col-title"><a href="p15.html">Law of large numbers and CLT</a></td>
+          <td class="col-eq">√n(x̄ − μ) → N(0, σ²)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-I" data-domain-group="I">
+    <h2><span class="dom-code">I</span> Information theory <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="I" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="i.01 entropy distribution.entropy h(p) = −σ pᵢ log pᵢ">
+          <td class="col-id"><a href="i01.html">I.01</a></td>
+          <td class="col-title"><a href="i01.html">Entropy</a></td>
+          <td class="col-eq">H(p) = −Σ pᵢ log pᵢ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="I" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="i.02 cross-entropy f.cross_entropy, nn.crossentropyloss h(p, q) = −σ pᵢ log qᵢ">
+          <td class="col-id"><a href="i02.html">I.02</a></td>
+          <td class="col-title"><a href="i02.html">Cross-entropy</a></td>
+          <td class="col-eq">H(p, q) = −Σ pᵢ log qᵢ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="I" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="i.03 kullback–leibler divergence distributions.kl_divergence, f.kl_div (input in log space) kl(p‖q) = σ pᵢ log(pᵢ/qᵢ)">
+          <td class="col-id"><a href="i03.html">I.03</a></td>
+          <td class="col-title"><a href="i03.html">Kullback–Leibler divergence</a></td>
+          <td class="col-eq">KL(p‖q) = Σ pᵢ log(pᵢ/qᵢ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="I" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="i.04 binary cross-entropy f.binary_cross_entropy, f.binary_cross_entropy_with_logits −[y log p + (1−y) log(1−p)]">
+          <td class="col-id"><a href="i04.html">I.04</a></td>
+          <td class="col-title"><a href="i04.html">Binary cross-entropy</a></td>
+          <td class="col-eq">−[y log p + (1−y) log(1−p)]</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="I" data-status="planned" data-difficulty="Beginner" data-priority="P3" data-text="i.05 perplexity ⊕ exp(cross_entropy) ppl = exp(h)">
+          <td class="col-id"><a href="i05.html">I.05</a></td>
+          <td class="col-title"><a href="i05.html">Perplexity</a></td>
+          <td class="col-eq">PPL = exp(H)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="I" data-status="planned" data-difficulty="Beginner" data-priority="P3" data-text="i.06 label smoothing crossentropyloss(label_smoothing=ε) q′ = (1−ε)y + ε/k">
+          <td class="col-id"><a href="i06.html">I.06</a></td>
+          <td class="col-title"><a href="i06.html">Label smoothing</a></td>
+          <td class="col-eq">q′ = (1−ε)y + ε/K</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="I" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="i.07 mutual information ⊕ histogramdd + entropy i(x;y) = kl(p(x,y)‖p(x)p(y))">
+          <td class="col-id"><a href="i07.html">I.07</a></td>
+          <td class="col-title"><a href="i07.html">Mutual information</a></td>
+          <td class="col-eq">I(X;Y) = KL(p(x,y)‖p(x)p(y))</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-N" data-domain-group="N">
+    <h2><span class="dom-code">N</span> Numerics <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="n.01 ieee-754 formats: float64, float32, float16, bfloat16 torch.finfo, dtypes x = (−1)ˢ · 1.m · 2^(e−bias)">
+          <td class="col-id"><a href="n01.html">N.01</a></td>
+          <td class="col-title"><a href="n01.html">IEEE-754 formats: float64, float32, float16, bfloat16</a></td>
+          <td class="col-eq">x = (−1)ˢ · 1.m · 2^(e−bias)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="n.02 machine epsilon, ulp, rounding finfo.eps, nextafter fl(x) = x(1+δ), ∣δ∣ ≤ ε/2">
+          <td class="col-id"><a href="n02.html">N.02</a></td>
+          <td class="col-title"><a href="n02.html">Machine epsilon, ULP, rounding</a></td>
+          <td class="col-eq">fl(x) = x(1+δ), ∣δ∣ ≤ ε/2</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="n.03 catastrophic cancellation log1p, expm1, xlogy log(1+x) vs log1p(x)">
+          <td class="col-id"><a href="n03.html">N.03</a></td>
+          <td class="col-title"><a href="n03.html">Catastrophic cancellation</a></td>
+          <td class="col-eq">log(1+x) vs log1p(x)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="n.04 overflow and the log-sum-exp shift logsumexp lse(x) = m + log σ e^(xᵢ−m)">
+          <td class="col-id"><a href="n04.html">N.04</a></td>
+          <td class="col-title"><a href="n04.html">Overflow and the log-sum-exp shift</a></td>
+          <td class="col-eq">LSE(x) = m + log Σ e^(xᵢ−m)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="n.05 stable softmax and log-softmax f.softmax, f.log_softmax log softmax(x)ᵢ = xᵢ − lse(x)">
+          <td class="col-id"><a href="n05.html">N.05</a></td>
+          <td class="col-title"><a href="n05.html">Stable softmax and log-softmax</a></td>
+          <td class="col-eq">log softmax(x)ᵢ = xᵢ − LSE(x)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="n.06 stable sigmoid and bce with logits f.binary_cross_entropy_with_logits, f.softplus ℓ = max(z,0) − zy + log(1+e^(−∣z∣))">
+          <td class="col-id"><a href="n06.html">N.06</a></td>
+          <td class="col-title"><a href="n06.html">Stable sigmoid and BCE with logits</a></td>
+          <td class="col-eq">ℓ = max(z,0) − zy + log(1+e^(−∣z∣))</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="n.07 summation order and determinism use_deterministic_algorithms, backends.cudnn.deterministic (a+b)+c ≠ a+(b+c) in floats">
+          <td class="col-id"><a href="n07.html">N.07</a></td>
+          <td class="col-title"><a href="n07.html">Summation order and determinism</a></td>
+          <td class="col-eq">(a+b)+c ≠ a+(b+c) in floats</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="n.08 conditioning and error propagation linalg.cond rel. error out ≤ κ · rel. error in">
+          <td class="col-id"><a href="n08.html">N.08</a></td>
+          <td class="col-title"><a href="n08.html">Conditioning and error propagation</a></td>
+          <td class="col-eq">rel. error out ≤ κ · rel. error in</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="n.09 automatic mixed precision torch.amp.autocast per-op dtype choice">
+          <td class="col-id"><a href="n09.html">N.09</a></td>
+          <td class="col-title"><a href="n09.html">Automatic mixed precision</a></td>
+          <td class="col-eq">per-op dtype choice</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="n.10 dynamic loss scaling torch.amp.gradscaler g = ∇(sl)/s; s halves on inf">
+          <td class="col-id"><a href="n10.html">N.10</a></td>
+          <td class="col-title"><a href="n10.html">Dynamic loss scaling</a></td>
+          <td class="col-eq">g = ∇(sL)/s; s halves on inf</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="n.11 tf32 and matmul precision set_float32_matmul_precision 10-bit mantissa products, fp32 accumulate">
+          <td class="col-id"><a href="n11.html">N.11</a></td>
+          <td class="col-title"><a href="n11.html">TF32 and matmul precision</a></td>
+          <td class="col-eq">10-bit mantissa products, fp32 accumulate</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="n.12 fp8 formats float8_e4m3fn, float8_e5m2 e4m3 vs e5m2 range/precision trade">
+          <td class="col-id"><a href="n12.html">N.12</a></td>
+          <td class="col-title"><a href="n12.html">FP8 formats</a></td>
+          <td class="col-eq">E4M3 vs E5M2 range/precision trade</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="n.13 affine quantization quantize_per_tensor, dequantize; ⚠ torch.ao flows → torchao q = clamp(round(x/s) + z); x̂ = s(q − z)">
+          <td class="col-id"><a href="n13.html">N.13</a></td>
+          <td class="col-title"><a href="n13.html">Affine quantization</a></td>
+          <td class="col-eq">q = clamp(round(x/s) + z); x̂ = s(q − z)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="n.14 per-channel quantization quantize_per_channel sᶜ, zᶜ per output channel">
+          <td class="col-id"><a href="n14.html">N.14</a></td>
+          <td class="col-title"><a href="n14.html">Per-channel quantization</a></td>
+          <td class="col-eq">sᶜ, zᶜ per output channel</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="N" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="n.15 fake quantization and straight-through estimator fake_quantize_per_tensor_affine ∂x̂/∂x := 1 inside range">
+          <td class="col-id"><a href="n15.html">N.15</a></td>
+          <td class="col-title"><a href="n15.html">Fake quantization and straight-through estimator</a></td>
+          <td class="col-eq">∂x̂/∂x := 1 inside range</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-O" data-domain-group="O">
+    <h2><span class="dom-code">O</span> Optimization <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="o.01 taylor models and loss landscapes ⊕ func.grad, func.hessian f(θ+δ) ≈ f + gᵀδ + ½δᵀhδ">
+          <td class="col-id"><a href="o01.html">O.01</a></td>
+          <td class="col-title"><a href="o01.html">Taylor models and loss landscapes</a></td>
+          <td class="col-eq">f(θ+Δ) ≈ f + gᵀΔ + ½ΔᵀHΔ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="o.02 gradient descent and sgd optim.sgd θ ← θ − γ∇f(θ)">
+          <td class="col-id"><a href="o02.html">O.02</a></td>
+          <td class="col-title"><a href="o02.html">Gradient descent and SGD</a></td>
+          <td class="col-eq">θ ← θ − γ∇f(θ)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="o.03 momentum and nesterov sgd(momentum, nesterov=true) b ← μb + g; θ ← θ − γb">
+          <td class="col-id"><a href="o03.html">O.03</a></td>
+          <td class="col-title"><a href="o03.html">Momentum and Nesterov</a></td>
+          <td class="col-eq">b ← μb + g; θ ← θ − γb</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="o.04 l2 penalty vs decoupled weight decay weight_decay in sgd, adam, adamw g + λθ vs θ ← θ − γλθ">
+          <td class="col-id"><a href="o04.html">O.04</a></td>
+          <td class="col-title"><a href="o04.html">L2 penalty vs decoupled weight decay</a></td>
+          <td class="col-eq">g + λθ vs θ ← θ − γλθ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="o.05 adagrad optim.adagrad s ← s + g²; θ ← θ − γg/(√s + ε)">
+          <td class="col-id"><a href="o05.html">O.05</a></td>
+          <td class="col-title"><a href="o05.html">Adagrad</a></td>
+          <td class="col-eq">s ← s + g²; θ ← θ − γg/(√s + ε)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="o.06 rmsprop optim.rmsprop v ← αv + (1−α)g²">
+          <td class="col-id"><a href="o06.html">O.06</a></td>
+          <td class="col-title"><a href="o06.html">RMSprop</a></td>
+          <td class="col-eq">v ← αv + (1−α)g²</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="o.07 adam and amsgrad optim.adam(amsgrad=) m̂/(√v̂ + ε) with bias correction">
+          <td class="col-id"><a href="o07.html">O.07</a></td>
+          <td class="col-title"><a href="o07.html">Adam and AMSGrad</a></td>
+          <td class="col-eq">m̂/(√v̂ + ε) with bias correction</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="o.08 adamw optim.adamw θ ← θ − γλθ, then adam step">
+          <td class="col-id"><a href="o08.html">O.08</a></td>
+          <td class="col-title"><a href="o08.html">AdamW</a></td>
+          <td class="col-eq">θ ← θ − γλθ, then Adam step</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="o.09 adam family: adamax, nadam, radam, adadelta optim.adamax, nadam, radam, adadelta e.g. adamax uses u = max(β₂u, ∣g∣)">
+          <td class="col-id"><a href="o09.html">O.09</a></td>
+          <td class="col-title"><a href="o09.html">Adam family: Adamax, NAdam, RAdam, Adadelta</a></td>
+          <td class="col-eq">e.g. Adamax uses u = max(β₂u, ∣g∣)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="o.10 l-bfgs optim.lbfgs(line_search_fn=&quot;strong_wolfe&quot;) two-loop recursion for h⁻¹g">
+          <td class="col-id"><a href="o10.html">O.10</a></td>
+          <td class="col-title"><a href="o10.html">L-BFGS</a></td>
+          <td class="col-eq">two-loop recursion for H⁻¹g</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="o.11 rprop optim.rprop step size × 1.2 or × 0.5 by sign agreement">
+          <td class="col-id"><a href="o11.html">O.11</a></td>
+          <td class="col-title"><a href="o11.html">Rprop</a></td>
+          <td class="col-eq">step size × 1.2 or × 0.5 by sign agreement</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Expert" data-priority="P2" data-text="o.12 muon (orthogonalized momentum) optim.muon (2.9+) o = ns_k(b), newton–schulz polar factor">
+          <td class="col-id"><a href="o12.html">O.12</a></td>
+          <td class="col-title"><a href="o12.html">Muon (orthogonalized momentum)</a></td>
+          <td class="col-eq">O = NS_k(B), Newton–Schulz polar factor</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="o.13 weight averaging: swa, ema, asgd optim.swa_utils.averagedmodel, optim.asgd θ̄ ← βθ̄ + (1−β)θ">
+          <td class="col-id"><a href="o13.html">O.13</a></td>
+          <td class="col-title"><a href="o13.html">Weight averaging: SWA, EMA, ASGD</a></td>
+          <td class="col-eq">θ̄ ← βθ̄ + (1−β)θ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="o.14 gradient clipping nn.utils.clip_grad_norm_, clip_grad_value_ g ← g · min(1, c/‖g‖)">
+          <td class="col-id"><a href="o14.html">O.14</a></td>
+          <td class="col-title"><a href="o14.html">Gradient clipping</a></td>
+          <td class="col-eq">g ← g · min(1, c/‖g‖)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="o.15 step and exponential schedules lr_scheduler.steplr, multisteplr, exponentiallr γ_t = γ₀ · γ^⌊t/s⌋">
+          <td class="col-id"><a href="o15.html">O.15</a></td>
+          <td class="col-title"><a href="o15.html">Step and exponential schedules</a></td>
+          <td class="col-eq">γ_t = γ₀ · γ^⌊t/s⌋</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="o.16 cosine annealing and warm restarts cosineannealinglr, cosineannealingwarmrestarts γ_t = γ_min + ½(γ_max − γ_min)(1 + cos(πt_cur/t_max))">
+          <td class="col-id"><a href="o16.html">O.16</a></td>
+          <td class="col-title"><a href="o16.html">Cosine annealing and warm restarts</a></td>
+          <td class="col-eq">γ_t = γ_min + ½(γ_max − γ_min)(1 + cos(πT_cur/T_max))</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="o.17 cyclical and one-cycle policies cycliclr, onecyclelr triangular or cosine up then down">
+          <td class="col-id"><a href="o17.html">O.17</a></td>
+          <td class="col-title"><a href="o17.html">Cyclical and one-cycle policies</a></td>
+          <td class="col-eq">triangular or cosine up then down</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="O" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="o.18 warmup, plateau and composed schedules linearlr, lambdalr, polynomiallr, sequentiallr, chainedscheduler, reducelronplateau γ_t = γ₀ · f(t)">
+          <td class="col-id"><a href="o18.html">O.18</a></td>
+          <td class="col-title"><a href="o18.html">Warmup, plateau and composed schedules</a></td>
+          <td class="col-eq">γ_t = γ₀ · f(t)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-NN" data-domain-group="NN">
+    <h2><span class="dom-code">NN</span> Network layers <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="nn.01 affine (fully connected) layer nn.linear, f.linear y = xwᵀ + b">
+          <td class="col-id"><a href="nn01.html">NN.01</a></td>
+          <td class="col-title"><a href="nn01.html">Affine (fully connected) layer</a></td>
+          <td class="col-eq">y = xWᵀ + b</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.02 bilinear layer nn.bilinear y = x₁ᵀax₂ + b">
+          <td class="col-id"><a href="nn02.html">NN.02</a></td>
+          <td class="col-title"><a href="nn02.html">Bilinear layer</a></td>
+          <td class="col-eq">y = x₁ᵀAx₂ + b</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="nn.03 mlp composition and residual connections nn.sequential, ⊕ residual h ← h + f(h)">
+          <td class="col-id"><a href="nn03.html">NN.03</a></td>
+          <td class="col-title"><a href="nn03.html">MLP composition and residual connections</a></td>
+          <td class="col-eq">h ← h + F(h)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="nn.04 relu family relu, leakyrelu, prelu, rrelu, relu6 max(0, x); leakyrelu slope a">
+          <td class="col-id"><a href="nn04.html">NN.04</a></td>
+          <td class="col-title"><a href="nn04.html">ReLU family</a></td>
+          <td class="col-eq">max(0, x); LeakyReLU slope a</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.05 exponential-linear family elu, selu, celu elu: α(eˣ − 1) for x &lt; 0; selu λ≈1.0507, α≈1.6733">
+          <td class="col-id"><a href="nn05.html">NN.05</a></td>
+          <td class="col-title"><a href="nn05.html">Exponential-linear family</a></td>
+          <td class="col-eq">ELU: α(eˣ − 1) for x &lt; 0; SELU λ≈1.0507, α≈1.6733</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="nn.06 smooth gates: gelu, silu, mish, softplus gelu(approximate=&quot;tanh&quot;), silu, mish, softplus gelu = xφ(x); silu = xσ(x)">
+          <td class="col-id"><a href="nn06.html">NN.06</a></td>
+          <td class="col-title"><a href="nn06.html">Smooth gates: GELU, SiLU, Mish, Softplus</a></td>
+          <td class="col-eq">GELU = xΦ(x); SiLU = xσ(x)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="nn.07 sigmoid, tanh and hard variants sigmoid, tanh, hardsigmoid, hardswish, hardtanh σ(x) = 1/(1+e⁻ˣ); tanh = 2σ(2x) − 1">
+          <td class="col-id"><a href="nn07.html">NN.07</a></td>
+          <td class="col-title"><a href="nn07.html">Sigmoid, tanh and hard variants</a></td>
+          <td class="col-eq">σ(x) = 1/(1+e⁻ˣ); tanh = 2σ(2x) − 1</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="nn.08 softmax family softmax, logsoftmax, softmin, f.softmax softmax(x)ᵢ = e^(xᵢ)/σe^(xⱼ)">
+          <td class="col-id"><a href="nn08.html">NN.08</a></td>
+          <td class="col-title"><a href="nn08.html">Softmax family</a></td>
+          <td class="col-eq">softmax(x)ᵢ = e^(xᵢ)/Σe^(xⱼ)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.09 gated linear unit nn.glu, f.glu glu(a, b) = a ⊙ σ(b)">
+          <td class="col-id"><a href="nn09.html">NN.09</a></td>
+          <td class="col-title"><a href="nn09.html">Gated linear unit</a></td>
+          <td class="col-eq">GLU(a, b) = a ⊙ σ(b)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="nn.10 regression losses mseloss, l1loss, huberloss, smoothl1loss mse, l1, huber, smoothl1(β)">
+          <td class="col-id"><a href="nn10.html">NN.10</a></td>
+          <td class="col-title"><a href="nn10.html">Regression losses</a></td>
+          <td class="col-eq">MSE, L1, Huber, SmoothL1(β)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="nn.11 classification losses: ce and nll crossentropyloss, nllloss, bcewithlogitsloss(pos_weight) ce = −log softmax(z)_y">
+          <td class="col-id"><a href="nn11.html">NN.11</a></td>
+          <td class="col-title"><a href="nn11.html">Classification losses: CE and NLL</a></td>
+          <td class="col-eq">CE = −log softmax(z)_y</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.12 margin and ranking losses marginrankingloss, tripletmarginloss, hingeembeddingloss, cosineembeddingloss, multimarginloss triplet: max(d(a,p) − d(a,n) + m, 0)">
+          <td class="col-id"><a href="nn12.html">NN.12</a></td>
+          <td class="col-title"><a href="nn12.html">Margin and ranking losses</a></td>
+          <td class="col-eq">Triplet: max(d(a,p) − d(a,n) + m, 0)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.13 probabilistic losses kldivloss, poissonnllloss, gaussiannllloss gaussiannll = ½(log v + (x−y)²/v)">
+          <td class="col-id"><a href="nn13.html">NN.13</a></td>
+          <td class="col-title"><a href="nn13.html">Probabilistic losses</a></td>
+          <td class="col-eq">GaussianNLL = ½(log v + (x−y)²/v)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="nn.14 connectionist temporal classification ctcloss, f.ctc_loss α recursion over blank-extended labels">
+          <td class="col-id"><a href="nn14.html">NN.14</a></td>
+          <td class="col-title"><a href="nn14.html">Connectionist temporal classification</a></td>
+          <td class="col-eq">α recursion over blank-extended labels</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="nn.15 xavier/glorot nn.init.xavier_uniform_, xavier_normal_, calculate_gain u(±gain·√(6/(fan_in+fan_out)))">
+          <td class="col-id"><a href="nn15.html">NN.15</a></td>
+          <td class="col-title"><a href="nn15.html">Xavier/Glorot</a></td>
+          <td class="col-eq">U(±gain·√(6/(fan_in+fan_out)))</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="nn.16 kaiming/he and the default linear init kaiming_uniform_, kaiming_normal_ std = gain/√fan_mode; linear uses u(±1/√fan_in)">
+          <td class="col-id"><a href="nn16.html">NN.16</a></td>
+          <td class="col-title"><a href="nn16.html">Kaiming/He and the default Linear init</a></td>
+          <td class="col-eq">std = gain/√fan_mode; Linear uses U(±1/√fan_in)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.17 orthogonal, truncated-normal, sparse orthogonal_, trunc_normal_, sparse_ wᵀw = i">
+          <td class="col-id"><a href="nn17.html">NN.17</a></td>
+          <td class="col-title"><a href="nn17.html">Orthogonal, truncated-normal, sparse</a></td>
+          <td class="col-eq">WᵀW = I</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="nn.18 dropout dropout, dropout1d/2d/3d, alphadropout y = m ⊙ x/(1−p), m ~ bern(1−p)">
+          <td class="col-id"><a href="nn18.html">NN.18</a></td>
+          <td class="col-title"><a href="nn18.html">Dropout</a></td>
+          <td class="col-eq">y = m ⊙ x/(1−p), m ~ Bern(1−p)</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="nn.19 weight and spectral normalization nn.utils.parametrizations.weight_norm, spectral_norm w = g·v/‖v‖; w/σ_max(w)">
+          <td class="col-id"><a href="nn19.html">NN.19</a></td>
+          <td class="col-title"><a href="nn19.html">Weight and spectral normalization</a></td>
+          <td class="col-eq">w = g·v/‖v‖; W/σ_max(W)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="nn.20 batch normalization batchnorm1d/2d/3d, f.batch_norm x̂ = (x − μ_b)/√(σ²_b + ε); y = γx̂ + β">
+          <td class="col-id"><a href="nn20.html">NN.20</a></td>
+          <td class="col-title"><a href="nn20.html">Batch normalization</a></td>
+          <td class="col-eq">x̂ = (x − μ_B)/√(σ²_B + ε); y = γx̂ + β</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="nn.21 layer normalization layernorm, f.layer_norm statistics over the last dims of each sample">
+          <td class="col-id"><a href="nn21.html">NN.21</a></td>
+          <td class="col-title"><a href="nn21.html">Layer normalization</a></td>
+          <td class="col-eq">statistics over the last dims of each sample</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="nn.22 rms normalization nn.rmsnorm, f.rms_norm y = x/√(mean(x²) + ε) · γ">
+          <td class="col-id"><a href="nn22.html">NN.22</a></td>
+          <td class="col-title"><a href="nn22.html">RMS normalization</a></td>
+          <td class="col-eq">y = x/√(mean(x²) + ε) · γ</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="nn.23 group and instance normalization groupnorm, instancenorm1d/2d/3d statistics per sample per channel group">
+          <td class="col-id"><a href="nn23.html">NN.23</a></td>
+          <td class="col-title"><a href="nn23.html">Group and instance normalization</a></td>
+          <td class="col-eq">statistics per sample per channel group</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="NN" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="nn.24 local response normalization localresponsenorm b = a/(k + α/n · σa²)^β">
+          <td class="col-id"><a href="nn24.html">NN.24</a></td>
+          <td class="col-title"><a href="nn24.html">Local response normalization</a></td>
+          <td class="col-eq">b = a/(k + α/n · Σa²)^β</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-C" data-domain-group="C">
+    <h2><span class="dom-code">C</span> Convolution <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="C" data-status="planned" data-difficulty="Beginner" data-priority="P2" data-text="c.01 1-d cross-correlation (what pytorch calls convolution) nn.conv1d, f.conv1d y[t] = σₖ w[k]·x[t+k]">
+          <td class="col-id"><a href="c01.html">C.01</a></td>
+          <td class="col-title"><a href="c01.html">1-D cross-correlation (what PyTorch calls convolution)</a></td>
+          <td class="col-eq">y[t] = Σₖ w[k]·x[t+k]</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="c.02 2-d multi-channel convolution nn.conv2d, f.conv2d y[o,i,j] = b[o] + σ_c σ_{u,v} w[o,c,u,v]·x[c,i+u,j+v]">
+          <td class="col-id"><a href="c02.html">C.02</a></td>
+          <td class="col-title"><a href="c02.html">2-D multi-channel convolution</a></td>
+          <td class="col-eq">y[o,i,j] = b[o] + Σ_c Σ_{u,v} w[o,c,u,v]·x[c,i+u,j+v]</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Beginner" data-priority="P3" data-text="c.03 padding modes padding_mode=, f.pad zeros, reflect, replicate, circular">
+          <td class="col-id"><a href="c03.html">C.03</a></td>
+          <td class="col-title"><a href="c03.html">Padding modes</a></td>
+          <td class="col-eq">zeros, reflect, replicate, circular</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="c.04 stride, dilation and output size stride=, dilation=, padding=&quot;same&quot; h_out = ⌊(h + 2p − d(k−1) − 1)/s⌋ + 1">
+          <td class="col-id"><a href="c04.html">C.04</a></td>
+          <td class="col-title"><a href="c04.html">Stride, dilation and output size</a></td>
+          <td class="col-eq">H_out = ⌊(H + 2p − d(k−1) − 1)/s⌋ + 1</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="c.05 grouped and depthwise-separable convolution groups= groups split channels; depthwise: groups = c_in">
+          <td class="col-id"><a href="c05.html">C.05</a></td>
+          <td class="col-title"><a href="c05.html">Grouped and depthwise-separable convolution</a></td>
+          <td class="col-eq">groups split channels; depthwise: groups = C_in</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="c.06 convolution as matrix multiplication (im2col) f.unfold, matmul y = w_flat · unfold(x)">
+          <td class="col-id"><a href="c06.html">C.06</a></td>
+          <td class="col-title"><a href="c06.html">Convolution as matrix multiplication (im2col)</a></td>
+          <td class="col-eq">Y = W_flat · unfold(X)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="c.07 transposed convolution nn.convtranspose2d h_out = (h−1)s − 2p + d(k−1) + output_padding + 1">
+          <td class="col-id"><a href="c07.html">C.07</a></td>
+          <td class="col-title"><a href="c07.html">Transposed convolution</a></td>
+          <td class="col-eq">H_out = (H−1)s − 2p + d(k−1) + output_padding + 1</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="c.08 3-d convolution nn.conv3d kernel slides over depth, height, width">
+          <td class="col-id"><a href="c08.html">C.08</a></td>
+          <td class="col-title"><a href="c08.html">3-D convolution</a></td>
+          <td class="col-eq">kernel slides over depth, height, width</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="c.09 max pooling and unpooling maxpool2d(return_indices=true), maxunpool2d y = max over window">
+          <td class="col-id"><a href="c09.html">C.09</a></td>
+          <td class="col-title"><a href="c09.html">Max pooling and unpooling</a></td>
+          <td class="col-eq">y = max over window</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="c.10 average, power-average and adaptive pooling avgpool2d, lppool2d, adaptiveavgpool2d, adaptivemaxpool2d adaptive bins: ⌊ih/h_out⌋ to ⌈(i+1)h/h_out⌉">
+          <td class="col-id"><a href="c10.html">C.10</a></td>
+          <td class="col-title"><a href="c10.html">Average, power-average and adaptive pooling</a></td>
+          <td class="col-eq">adaptive bins: ⌊iH/H_out⌋ to ⌈(i+1)H/H_out⌉</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="c.11 interpolation and upsampling f.interpolate(mode=, align_corners=) bilinear: weighted 4-neighbour average">
+          <td class="col-id"><a href="c11.html">C.11</a></td>
+          <td class="col-title"><a href="c11.html">Interpolation and upsampling</a></td>
+          <td class="col-eq">bilinear: weighted 4-neighbour average</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="c.12 pixel shuffle nn.pixelshuffle, pixelunshuffle (c·r², h, w) → (c, rh, rw)">
+          <td class="col-id"><a href="c12.html">C.12</a></td>
+          <td class="col-title"><a href="c12.html">Pixel shuffle</a></td>
+          <td class="col-eq">(C·r², H, W) → (C, rH, rW)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="c.13 affine grids and grid sampling f.affine_grid, f.grid_sample coords' = θ·[x, y, 1]ᵀ in [−1, 1]">
+          <td class="col-id"><a href="c13.html">C.13</a></td>
+          <td class="col-title"><a href="c13.html">Affine grids and grid sampling</a></td>
+          <td class="col-eq">coords' = θ·[x, y, 1]ᵀ in [−1, 1]</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="c.14 fold (col2im) f.fold, nn.fold overlapping patches summed back">
+          <td class="col-id"><a href="c14.html">C.14</a></td>
+          <td class="col-title"><a href="c14.html">Fold (col2im)</a></td>
+          <td class="col-eq">overlapping patches summed back</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="C" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="c.15 receptive field growth ⊕ layer arithmetic r_l = r_{l−1} + (k_l − 1)·∏ s_i">
+          <td class="col-id"><a href="c15.html">C.15</a></td>
+          <td class="col-title"><a href="c15.html">Receptive field growth</a></td>
+          <td class="col-eq">r_l = r_{l−1} + (k_l − 1)·∏ s_i</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-S" data-domain-group="S">
+    <h2><span class="dom-code">S</span> Sequences <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="S" data-status="planned" data-difficulty="Beginner" data-priority="P1" data-text="s.01 embedding lookup nn.embedding(padding_idx=, max_norm=), f.one_hot e = e[i] = one_hot(i)·e">
+          <td class="col-id"><a href="s01.html">S.01</a></td>
+          <td class="col-title"><a href="s01.html">Embedding lookup</a></td>
+          <td class="col-eq">e = E[i] = one_hot(i)·E</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="s.02 embedding bags nn.embeddingbag, f.embedding_bag e = σ or mean or max of rows">
+          <td class="col-id"><a href="s02.html">S.02</a></td>
+          <td class="col-title"><a href="s02.html">Embedding bags</a></td>
+          <td class="col-eq">e = Σ or mean or max of rows</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="s.03 embedding geometry and distances f.cosine_similarity, cdist, f.pairwise_distance cos(eᵢ, eⱼ); ‖eᵢ − eⱼ‖">
+          <td class="col-id"><a href="s03.html">S.03</a></td>
+          <td class="col-title"><a href="s03.html">Embedding geometry and distances</a></td>
+          <td class="col-eq">cos(eᵢ, eⱼ); ‖eᵢ − eⱼ‖</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="s.04 elman rnn nn.rnn, nn.rnncell hₜ = tanh(w_ih xₜ + b_ih + w_hh hₜ₋₁ + b_hh)">
+          <td class="col-id"><a href="s04.html">S.04</a></td>
+          <td class="col-title"><a href="s04.html">Elman RNN</a></td>
+          <td class="col-eq">hₜ = tanh(W_ih xₜ + b_ih + W_hh hₜ₋₁ + b_hh)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="s.05 backpropagation through time; vanishing and exploding gradients ⊕ autograd over nn.rnn ∂hₜ/∂h₀ = ∏ diag(σ′)w_hh">
+          <td class="col-id"><a href="s05.html">S.05</a></td>
+          <td class="col-title"><a href="s05.html">Backpropagation through time; vanishing and exploding gradients</a></td>
+          <td class="col-eq">∂hₜ/∂h₀ = ∏ diag(σ′)W_hh</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="s.06 lstm nn.lstm(proj_size=), nn.lstmcell cₜ = fₜ⊙cₜ₋₁ + iₜ⊙gₜ; hₜ = oₜ⊙tanh(cₜ)">
+          <td class="col-id"><a href="s06.html">S.06</a></td>
+          <td class="col-title"><a href="s06.html">LSTM</a></td>
+          <td class="col-eq">cₜ = fₜ⊙cₜ₋₁ + iₜ⊙gₜ; hₜ = oₜ⊙tanh(cₜ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="s.07 gru nn.gru, nn.grucell n = tanh(w_in x + b_in + r⊙(w_hn h + b_hn)); h′ = (1−z)⊙n + z⊙h">
+          <td class="col-id"><a href="s07.html">S.07</a></td>
+          <td class="col-title"><a href="s07.html">GRU</a></td>
+          <td class="col-eq">n = tanh(W_in x + b_in + r⊙(W_hn h + b_hn)); h′ = (1−z)⊙n + z⊙h</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="s.08 bidirectional and stacked rnns bidirectional=true, num_layers= hₜ = [h→ₜ; h←ₜ]">
+          <td class="col-id"><a href="s08.html">S.08</a></td>
+          <td class="col-title"><a href="s08.html">Bidirectional and stacked RNNs</a></td>
+          <td class="col-eq">hₜ = [h→ₜ; h←ₜ]</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="s.09 packed variable-length sequences nn.utils.rnn.pack_padded_sequence, pad_packed_sequence process only valid time steps">
+          <td class="col-id"><a href="s09.html">S.09</a></td>
+          <td class="col-title"><a href="s09.html">Packed variable-length sequences</a></td>
+          <td class="col-eq">process only valid time steps</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="S" data-status="planned" data-difficulty="Beginner" data-priority="P3" data-text="s.10 one-hot encoding f.one_hot eᵢ ∈ {0, 1}ᴷ">
+          <td class="col-id"><a href="s10.html">S.10</a></td>
+          <td class="col-title"><a href="s10.html">One-hot encoding</a></td>
+          <td class="col-eq">eᵢ ∈ {0, 1}ᴷ</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-A" data-domain-group="A">
+    <h2><span class="dom-code">A</span> Attention <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="a.01 scaled dot-product attention f.scaled_dot_product_attention softmax(qkᵀ/√d + m)v">
+          <td class="col-id"><a href="a01.html">A.01</a></td>
+          <td class="col-title"><a href="a01.html">Scaled dot-product attention</a></td>
+          <td class="col-eq">softmax(QKᵀ/√d + M)V</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="a.02 masks: causal, padding, additive attn_mask=, is_causal=, nn.transformer.generate_square_subsequent_mask m = −∞ where blocked">
+          <td class="col-id"><a href="a02.html">A.02</a></td>
+          <td class="col-title"><a href="a02.html">Masks: causal, padding, additive</a></td>
+          <td class="col-eq">M = −∞ where blocked</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="a.03 self-attention vs cross-attention ⊕ sdpa with different sources q from x; k, v from x or from memory">
+          <td class="col-id"><a href="a03.html">A.03</a></td>
+          <td class="col-title"><a href="a03.html">Self-attention vs cross-attention</a></td>
+          <td class="col-eq">Q from X; K, V from X or from memory</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="a.04 multi-head attention nn.multiheadattention concat(head₁…head_h)w_o">
+          <td class="col-id"><a href="a04.html">A.04</a></td>
+          <td class="col-title"><a href="a04.html">Multi-head attention</a></td>
+          <td class="col-eq">concat(head₁…head_h)W_O</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="a.05 grouped-query and multi-query attention sdpa(enable_gqa=true) h_q query heads share h_kv key/value heads">
+          <td class="col-id"><a href="a05.html">A.05</a></td>
+          <td class="col-title"><a href="a05.html">Grouped-query and multi-query attention</a></td>
+          <td class="col-eq">h_q query heads share h_kv key/value heads</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Expert" data-priority="P2" data-text="a.06 online softmax and tiled (flash) attention sdpa backends (torch.nn.attention.sdpa_kernel) running max m and sum ℓ rescaled per tile">
+          <td class="col-id"><a href="a06.html">A.06</a></td>
+          <td class="col-title"><a href="a06.html">Online softmax and tiled (Flash) attention</a></td>
+          <td class="col-eq">running max m and sum ℓ rescaled per tile</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="a.07 flexattention score modification β torch.nn.attention.flex_attention, create_block_mask s′ = score_mod(s, b, h, q, k)">
+          <td class="col-id"><a href="a07.html">A.07</a></td>
+          <td class="col-title"><a href="a07.html">FlexAttention score modification</a></td>
+          <td class="col-eq">s′ = score_mod(s, b, h, q, k)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="a.08 transformer encoder layer nn.transformerencoderlayer(norm_first=) x + mha(ln(x)); x + ffn(ln(x))">
+          <td class="col-id"><a href="a08.html">A.08</a></td>
+          <td class="col-title"><a href="a08.html">Transformer encoder layer</a></td>
+          <td class="col-eq">x + MHA(LN(x)); x + FFN(LN(x))</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="a.09 transformer decoder layer nn.transformerdecoderlayer, nn.transformer masked self-attn, cross-attn, ffn">
+          <td class="col-id"><a href="a09.html">A.09</a></td>
+          <td class="col-title"><a href="a09.html">Transformer decoder layer</a></td>
+          <td class="col-eq">masked self-attn, cross-attn, FFN</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="a.10 feed-forward block and swiglu ⊕ nn.linear + f.silu ffn(x) = w₂ φ(w₁x); swiglu = (silu(xw)⊙xv)w₂">
+          <td class="col-id"><a href="a10.html">A.10</a></td>
+          <td class="col-title"><a href="a10.html">Feed-forward block and SwiGLU</a></td>
+          <td class="col-eq">FFN(x) = W₂ φ(W₁x); SwiGLU = (SiLU(xW)⊙xV)W₂</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="a.11 sinusoidal positional encoding ⊕ torch.arange, sin, cos pe(p, 2i) = sin(p/10000^(2i/d))">
+          <td class="col-id"><a href="a11.html">A.11</a></td>
+          <td class="col-title"><a href="a11.html">Sinusoidal positional encoding</a></td>
+          <td class="col-eq">PE(p, 2i) = sin(p/10000^(2i/d))</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Beginner" data-priority="P3" data-text="a.12 learned positional embeddings ⊕ nn.embedding x + p[pos]">
+          <td class="col-id"><a href="a12.html">A.12</a></td>
+          <td class="col-title"><a href="a12.html">Learned positional embeddings</a></td>
+          <td class="col-eq">x + P[pos]</td>
+          <td class="col-diff">Beginner</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="a.13 rotary positional embeddings (rope) ⊕ view_as_complex, polar rotate pair i by angle p·θᵢ, θᵢ = 10000^(−2i/d)">
+          <td class="col-id"><a href="a13.html">A.13</a></td>
+          <td class="col-title"><a href="a13.html">Rotary positional embeddings (RoPE)</a></td>
+          <td class="col-eq">rotate pair i by angle p·θᵢ, θᵢ = 10000^(−2i/d)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="a.14 alibi linear biases ⊕ attn_mask or flexattention score_mod score − m_h·(i − j)">
+          <td class="col-id"><a href="a14.html">A.14</a></td>
+          <td class="col-title"><a href="a14.html">ALiBi linear biases</a></td>
+          <td class="col-eq">score − m_h·(i − j)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="A" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="a.15 kv cache in autoregressive decoding ⊕ torch.cat + sdpa append kₜ, vₜ; attend with one query">
+          <td class="col-id"><a href="a15.html">A.15</a></td>
+          <td class="col-title"><a href="a15.html">KV cache in autoregressive decoding</a></td>
+          <td class="col-eq">append kₜ, vₜ; attend with one query</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-Q" data-domain-group="Q">
+    <h2><span class="dom-code">Q</span> Spectral <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="q.01 complex tensors complex64, complex128, view_as_real, polar, angle, abs z = re^(iφ)">
+          <td class="col-id"><a href="q01.html">Q.01</a></td>
+          <td class="col-title"><a href="q01.html">Complex tensors</a></td>
+          <td class="col-eq">z = re^(iφ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="q.02 discrete fourier transform torch.fft.fft, ifft(norm=&quot;backward&quot;, &quot;ortho&quot;, &quot;forward&quot;) x_k = σₙ xₙ e^(−2πikn/n)">
+          <td class="col-id"><a href="q02.html">Q.02</a></td>
+          <td class="col-title"><a href="q02.html">Discrete Fourier transform</a></td>
+          <td class="col-eq">X_k = Σₙ xₙ e^(−2πikn/N)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="q.03 fast fourier transform (radix-2 idea) torch.fft.* backed by pocketfft, mkl, cufft x = e + w·o split by even and odd">
+          <td class="col-id"><a href="q03.html">Q.03</a></td>
+          <td class="col-title"><a href="q03.html">Fast Fourier transform (radix-2 idea)</a></td>
+          <td class="col-eq">X = E + W·O split by even and odd</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="q.04 real fft and hermitian symmetry rfft, irfft, hfft x_{n−k} = conj(x_k); output n//2+1">
+          <td class="col-id"><a href="q04.html">Q.04</a></td>
+          <td class="col-title"><a href="q04.html">Real FFT and Hermitian symmetry</a></td>
+          <td class="col-eq">X_{N−k} = conj(X_k); output N//2+1</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="q.05 n-d fft, frequency bins and shifting fft2, fftn, fftfreq, rfftfreq, fftshift f_k = k/(n·d)">
+          <td class="col-id"><a href="q05.html">Q.05</a></td>
+          <td class="col-title"><a href="q05.html">N-D FFT, frequency bins and shifting</a></td>
+          <td class="col-eq">f_k = k/(N·d)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="q.06 convolution theorem ⊕ fft + mul + ifft x ∗ y = ifft(fft(x)·fft(y)) (circular)">
+          <td class="col-id"><a href="q06.html">Q.06</a></td>
+          <td class="col-title"><a href="q06.html">Convolution theorem</a></td>
+          <td class="col-eq">x ∗ y = IFFT(FFT(x)·FFT(y)) (circular)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="q.07 short-time fourier transform torch.stft(return_complex=true), istft x[m, k] = σ x[n]w[n−mh]e^(−2πikn/n)">
+          <td class="col-id"><a href="q07.html">Q.07</a></td>
+          <td class="col-title"><a href="q07.html">Short-time Fourier transform</a></td>
+          <td class="col-eq">X[m, k] = Σ x[n]w[n−mH]e^(−2πikn/N)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="q.08 window functions hann_window, hamming_window, β torch.signal.windows hann: w[n] = sin²(πn/n)">
+          <td class="col-id"><a href="q08.html">Q.08</a></td>
+          <td class="col-title"><a href="q08.html">Window functions</a></td>
+          <td class="col-eq">Hann: w[n] = sin²(πn/N)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="q.09 complex autograd (wirtinger calculus) autograd on complex tensors pytorch returns ∂l/∂z̄ (conjugate wirtinger)">
+          <td class="col-id"><a href="q09.html">Q.09</a></td>
+          <td class="col-title"><a href="q09.html">Complex autograd (Wirtinger calculus)</a></td>
+          <td class="col-eq">PyTorch returns ∂L/∂z̄ (conjugate Wirtinger)</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="Q" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="q.10 orthogonal polynomials torch.special.chebyshev_polynomial_t, hermite_polynomial_h, legendre_polynomial_p tₙ(cos θ) = cos(nθ)">
+          <td class="col-id"><a href="q10.html">Q.10</a></td>
+          <td class="col-title"><a href="q10.html">Orthogonal polynomials</a></td>
+          <td class="col-eq">Tₙ(cos θ) = cos(nθ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="dom-group" id="domain-X" data-domain-group="X">
+    <h2><span class="dom-code">X</span> Systems <span class="count" data-count></span></h2>
+    <div class="table-scroll">
+    <table class="cat-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Concept</th><th scope="col">Core relation</th><th scope="col">Difficulty</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-domain="X" data-status="planned" data-difficulty="Intermediate" data-priority="P2" data-text="x.01 coo sparse format sparse_coo_tensor, coalesce (indices ∈ ℤ^(ndim×nnz), values)">
+          <td class="col-id"><a href="x01.html">X.01</a></td>
+          <td class="col-title"><a href="x01.html">COO sparse format</a></td>
+          <td class="col-eq">(indices ∈ ℤ^(ndim×nnz), values)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="x.02 compressed formats and sparse matmul to_sparse_csr, to_sparse_csc, to_sparse_bsr, sparse.mm csr: crow_indices, col_indices, values">
+          <td class="col-id"><a href="x02.html">X.02</a></td>
+          <td class="col-title"><a href="x02.html">Compressed formats and sparse matmul</a></td>
+          <td class="col-eq">CSR: crow_indices, col_indices, values</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="x.03 2:4 semi-structured sparsity β to_sparse_semi_structured 2 non-zeros in every 4">
+          <td class="col-id"><a href="x03.html">X.03</a></td>
+          <td class="col-title"><a href="x03.html">2:4 semi-structured sparsity</a></td>
+          <td class="col-eq">2 non-zeros in every 4</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="x.04 magnitude pruning nn.utils.prune.l1_unstructured, global_unstructured mask = 1[|w| ≥ τ]">
+          <td class="col-id"><a href="x04.html">X.04</a></td>
+          <td class="col-title"><a href="x04.html">Magnitude pruning</a></td>
+          <td class="col-eq">mask = 1[|w| ≥ τ]</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Intermediate" data-priority="P1" data-text="x.05 vectorizing map torch.func.vmap vmap(f)(x)ᵢ = f(xᵢ)">
+          <td class="col-id"><a href="x05.html">X.05</a></td>
+          <td class="col-title"><a href="x05.html">Vectorizing map</a></td>
+          <td class="col-eq">vmap(f)(X)ᵢ = f(Xᵢ)</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="x.06 per-sample gradients vmap(grad(loss), in_dims=(none, 0, 0)) gᵢ = ∇_θ ℓ(θ; xᵢ)">
+          <td class="col-id"><a href="x06.html">X.06</a></td>
+          <td class="col-title"><a href="x06.html">Per-sample gradients</a></td>
+          <td class="col-eq">gᵢ = ∇_θ ℓ(θ; xᵢ)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="x.07 stateless modules and ensembling torch.func.functional_call, stack_module_state f(θ, x) with θ as an argument">
+          <td class="col-id"><a href="x07.html">X.07</a></td>
+          <td class="col-title"><a href="x07.html">Stateless modules and ensembling</a></td>
+          <td class="col-eq">f(θ, x) with θ as an argument</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Intermediate" data-priority="P3" data-text="x.08 nested (jagged) tensors β torch.nested.nested_tensor(layout=torch.jagged) values + offsets">
+          <td class="col-id"><a href="x08.html">X.08</a></td>
+          <td class="col-title"><a href="x08.html">Nested (jagged) tensors</a></td>
+          <td class="col-eq">values + offsets</td>
+          <td class="col-diff">Intermediate</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="x.09 all-reduce and the ring algorithm torch.distributed.all_reduce, reduce_scatter_tensor, all_gather_into_tensor each rank sends 2(p−1)/p · n">
+          <td class="col-id"><a href="x09.html">X.09</a></td>
+          <td class="col-title"><a href="x09.html">All-reduce and the ring algorithm</a></td>
+          <td class="col-eq">each rank sends 2(p−1)/p · N</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="x.10 data parallelism nn.parallel.distributeddataparallel ḡ = (1/p)σ gᵣ">
+          <td class="col-id"><a href="x10.html">X.10</a></td>
+          <td class="col-title"><a href="x10.html">Data parallelism</a></td>
+          <td class="col-eq">ḡ = (1/p)Σ gᵣ</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="x.11 fully sharded data parallelism torch.distributed.fsdp.fully_shard all-gather params, reduce-scatter grads">
+          <td class="col-id"><a href="x11.html">X.11</a></td>
+          <td class="col-title"><a href="x11.html">Fully sharded data parallelism</a></td>
+          <td class="col-eq">all-gather params, reduce-scatter grads</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="x.12 tensor parallelism torch.distributed.tensor.parallel colwiseparallel, rowwiseparallel y = x[w₁ | w₂] (columns), partial sums for rows">
+          <td class="col-id"><a href="x12.html">X.12</a></td>
+          <td class="col-title"><a href="x12.html">Tensor parallelism</a></td>
+          <td class="col-eq">Y = X[W₁ | W₂] (columns), partial sums for rows</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="x.13 pipeline parallelism and the bubble torch.distributed.pipelining (gpipe, 1f1b schedules) bubble = (p−1)/(m+p−1)">
+          <td class="col-id"><a href="x13.html">X.13</a></td>
+          <td class="col-title"><a href="x13.html">Pipeline parallelism and the bubble</a></td>
+          <td class="col-eq">bubble = (p−1)/(m+p−1)</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="x.14 activation checkpointing torch.utils.checkpoint.checkpoint(use_reentrant=false) memory ∝ √l with recompute">
+          <td class="col-id"><a href="x14.html">X.14</a></td>
+          <td class="col-title"><a href="x14.html">Activation checkpointing</a></td>
+          <td class="col-eq">memory ∝ √L with recompute</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P2" data-text="x.15 graph capture and operator fusion torch.compile (dynamo + inductor) fused kernel reads inputs once">
+          <td class="col-id"><a href="x15.html">X.15</a></td>
+          <td class="col-title"><a href="x15.html">Graph capture and operator fusion</a></td>
+          <td class="col-eq">fused kernel reads inputs once</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Advanced" data-priority="P3" data-text="x.16 exported graph ir torch.export exportedprogram over aten ops">
+          <td class="col-id"><a href="x16.html">X.16</a></td>
+          <td class="col-title"><a href="x16.html">Exported graph IR</a></td>
+          <td class="col-eq">ExportedProgram over ATen ops</td>
+          <td class="col-diff">Advanced</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="x.17 scaled fp8 matrix multiplication ◇ torch._scaled_mm c = (s_a a_fp8)(s_b b_fp8)">
+          <td class="col-id"><a href="x17.html">X.17</a></td>
+          <td class="col-title"><a href="x17.html">Scaled FP8 matrix multiplication</a></td>
+          <td class="col-eq">C = (s_a A_fp8)(s_b B_fp8)</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="x.18 dtensor placements torch.distributed.tensor.dtensor, devicemesh shard(dim), replicate, partial">
+          <td class="col-id"><a href="x18.html">X.18</a></td>
+          <td class="col-title"><a href="x18.html">DTensor placements</a></td>
+          <td class="col-eq">Shard(dim), Replicate, Partial</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+        <tr data-domain="X" data-status="planned" data-difficulty="Expert" data-priority="P3" data-text="x.19 context parallelism (ring attention) β torch.distributed.tensor.experimental.context_parallel k, v blocks passed around a ring">
+          <td class="col-id"><a href="x19.html">X.19</a></td>
+          <td class="col-title"><a href="x19.html">Context parallelism (ring attention)</a></td>
+          <td class="col-eq">K, V blocks passed around a ring</td>
+          <td class="col-diff">Expert</td>
+          <td class="col-status"><span class="badge badge-planned">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <p class="empty" id="f-empty" hidden>No concept matches these filters. Clear the search or choose "All domains".</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+<script type="module" src="../assets/js/catalogue.js"></script>
+</body>
+</html>

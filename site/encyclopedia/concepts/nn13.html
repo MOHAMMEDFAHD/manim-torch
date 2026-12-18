@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NN.13 Probabilistic losses | manim-torch</title>
+<meta name="description" content="Probabilistic losses: GaussianNLL = ½(log v + (x−y)²/v). PyTorch: KLDivLoss, PoissonNLLLoss, GaussianNLLLoss.">
+<meta property="og:title" content="NN.13 Probabilistic losses | manim-torch">
+<meta property="og:description" content="Probabilistic losses: GaussianNLL = ½(log v + (x−y)²/v). PyTorch: KLDivLoss, PoissonNLLLoss, GaussianNLLLoss.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../concepts/index.html" aria-current="page">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Concepts</a> <span aria-hidden="true">/</span> <a href="index.html?domain=NN">Network layers</a></nav>
+  <header class="concept-head">
+    <p class="concept-id">NN.13 <span class="badge badge-planned">Planned</span></p>
+    <h1>Probabilistic losses</h1>
+    <p class="lead">A planned concept in network layers. Its core relation, PyTorch API and animation plan are below; the full entry comes in Volume 3.</p>
+  </header>
+  <div class="concept-grid">
+    <article class="concept-body">
+      <section class="block" id="math">
+        <h2>Core relation</h2>
+        <p class="relation">GaussianNLL = ½(log v + (x−y)²/v)</p>
+        <p class="note">Written in plain notation. The full entry, with every symbol defined, is planned for Volume 3 of the encyclopedia.</p>
+      </section>
+      <section class="block" id="pytorch">
+        <h2>In PyTorch</h2>
+        <p class="api-line"><code>KLDivLoss</code> <code>PoissonNLLLoss</code> <code>GaussianNLLLoss</code></p>
+      </section>
+      <section class="block" id="film">
+        <h2>How it will be animated</h2>
+        <p>Predicted Gaussian width trading fit for log-variance.</p>
+      </section>
+    </article>
+    <aside class="concept-side" aria-label="About this concept">
+    <dl class="facts">
+      <div><dt>ID</dt><dd>NN.13</dd></div>
+      <div><dt>Domain</dt><dd><a href="index.html?domain=NN">Network layers</a></dd></div>
+      <div><dt>Curriculum</dt><dd><a href="../curriculum.html#stage-9">Stage 9</a></dd></div>
+      <div><dt>Difficulty</dt><dd>Intermediate</dd></div>
+      <div><dt>Animation</dt><dd>Moderate complexity</dd></div>
+      <div><dt>Priority</dt><dd>P3</dd></div>
+      <div><dt>Status</dt><dd><span class="badge badge-planned">Planned</span></dd></div>
+    </dl>
+    <h2 class="side-h">Before this</h2>
+    <ul class="side-links"><li><a class="clink" href="../concepts/p09.html"><span class="cid">P.09</span> Log-likelihood and maximum likelihood</a></li></ul>
+    <h2 class="side-h">Leads to</h2>
+    <p class="side-none">Nothing in the encyclopedia depends on this yet.</p>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="Neighbouring concepts">
+    <a class="pager-prev" href="nn12.html"><span>Previous</span>NN.12 Margin and ranking losses</a>
+    <a class="pager-next" href="nn14.html"><span>Next</span>NN.14 Connectionist temporal classification</a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../concepts/index.html">Concepts</a><a href="../curriculum.html">Curriculum</a><a href="../labs.html">Labs</a><a href="../library.html">Library</a><a href="../about.html">About</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

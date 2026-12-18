@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The manim-torch library | manim-torch</title>
+<meta name="description" content="An open-source Manim plugin that animates what happens inside PyTorch.">
+<meta property="og:title" content="The manim-torch library | manim-torch">
+<meta property="og:description" content="An open-source Manim plugin that animates what happens inside PyTorch.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html" aria-current="page">Library</a><a href="about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <h1>The manim-torch library</h1>
+  <p class="lead">An open-source Manim Community plugin that animates what happens inside PyTorch: tensor memory and views, broadcasting, linear maps and autograd. Every number on screen is computed by real PyTorch while the film renders.</p>
+  <p class="state">Status: in development. Not yet released.</p>
+  
+</section>
+<section class="wrap section prose">
+  <h2>Why it exists</h2>
+  <p>Existing Manim tools for machine learning animate architectures: layers and forward passes. They do not show the tensor and autograd mechanics underneath. Drawing those by hand for every film means re-drawing grids, memory strips and graphs each time, with numbers typed in by hand that can be wrong. A shared library removes both problems.</p>
+  <h2>The rule that keeps films honest</h2>
+  <p>Mobjects are built from tensors and autograd graphs, never from hand-typed lists. All computation lives in a pure core that never imports Manim, so it can be tested quickly against PyTorch itself. A film that would show a wrong stride or gradient fails the tests before it is ever rendered.</p>
+  <figure class="arch" aria-label="Architecture">
+    <div class="arch-row"><div class="arch-box hi">Your film scene</div></div>
+    <div class="arch-row"><div class="arch-box">Animation verbs<small>transpose_view, broadcast, forward_pass, backward_pass</small></div><div class="arch-box">Mobjects and scenes<small>TensorGrid, MemoryRibbon, ViewLink, CompGraph, CodePanel</small></div><div class="arch-box">Theme<small>colours, cell size, fonts, digits</small></div></div>
+    <div class="arch-row"><div class="arch-box hi wide">Pure core, no Manim imports, tested against PyTorch<small>layout, storage, broadcast, reduce, recorder, graph layout, trace export, format</small></div><div class="arch-box">Manim Community<small>Scene, VMobject, Animation</small></div></div>
+    <div class="arch-row"><div class="arch-box wide">PyTorch<small>tensors, storage, strides, autograd, linalg</small></div></div>
+    <figcaption>A film scene calls verbs and mobjects. Mobjects draw with Manim but take every coordinate and value from the core, and the core reads only PyTorch.</figcaption>
+  </figure>
+  <h2>Components in version 0.1</h2>
+  <div class="table-scroll"><table class="plain"><thead><tr><th scope="col">Component</th><th scope="col">What it shows</th><th scope="col">Built from</th></tr></thead><tbody><tr><td><code>Theme</code></td><td>Cell size, fonts, colour per dtype, forward and gradient colours</td><td>A frozen dataclass</td></tr><tr><td><code>TensorGrid</code></td><td>A tensor of rank 0–3 as cells; rank 4 and above as a row of slices</td><td>torch.Tensor values, shape and dtype</td></tr><tr><td><code>MemoryRibbon</code></td><td>The 1-D storage behind a tensor, with an address pointer</td><td>untyped_storage(), storage_offset()</td></tr><tr><td><code>ViewLink</code></td><td>Wires from each cell of a view to its storage cell</td><td>stride(), storage_offset(), data_ptr()</td></tr><tr><td><code>ShapeBadge</code></td><td>Live shape, stride, dtype and contiguity</td><td>Tensor metadata</td></tr><tr><td><code>OpRecorder</code></td><td>Records a forward computation as a graph with real values</td><td>TorchFunctionMode and grad_fn</td></tr><tr><td><code>CompGraph</code></td><td>The recorded graph with forward and backward tokens</td><td>Recorded graph and torch.autograd.grad</td></tr><tr><td><code>TorchLinearMapScene</code></td><td>A linear-transformation scene driven by a torch matrix</td><td>torch.linalg.eig, eigh, svd</td></tr><tr><td><code>MLPDiagram</code></td><td>A small network with weights, activations and deltas</td><td>nn.Sequential of Linear layers</td></tr><tr><td><code>CodePanel</code></td><td>Code lines highlighted in step with equations, with real printed output</td><td>Manim Code and MathTex</td></tr></tbody></table></div>
+  <h2>Planned authoring style</h2>
+  <p>The target API for a film about transposition. This is the design, not released code.</p>
+  <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>from manim import *
+from manim_torch import TensorGrid, MemoryRibbon, ViewLink, ShapeBadge
+from manim_torch.anim import transpose_view, make_contiguous
+import torch
+
+class TransposeIsAView(Scene):
+    def construct(self):
+        A = torch.arange(6).reshape(2, 3)
+        grid, ribbon = TensorGrid(A), MemoryRibbon(A)
+        link = ViewLink(grid, ribbon)
+        badge = ShapeBadge(lambda: link.tensor)
+        self.add(VGroup(grid, ribbon).arrange(DOWN, buff=1), link, badge.to_corner(UR))
+        self.play(transpose_view(grid, link, (0, 1)))     # wires move, memory does not
+        self.play(make_contiguous(link))                  # a new memory block appears</code></pre></div>
+  <h2>Milestones to version 0.1.0</h2>
+  <ol class="milestones"><li><h3><span class="ms">M0</span> Scaffold</h3><p>Packaging, CI, lint and type checks</p></li><li><h3><span class="ms">M1</span> Pure tensor core</h3><p>Layouts, address maps, broadcasting and reductions, tested against PyTorch</p></li><li><h3><span class="ms">M2</span> Tensor mobjects</h3><p>Films T.04 and T.08 with their notebooks</p></li><li><h3><span class="ms">M3</span> Autograd</h3><p>Film D.08 with its notebook</p></li><li><h3><span class="ms">M4</span> Linear maps and networks</h3><p>Films L.03, L.13 and D.10 with their notebooks</p></li><li><h3><span class="ms">M5</span> Code panels, notebooks and web export</h3><p>Notebook CI, trace export for this site, documentation gallery</p></li><li><h3><span class="ms">M6</span> Release 0.1.0</h3><p>Tagged release on PyPI</p></li></ol>
+  <h2>Each film ships three ways</h2>
+  <ul>
+    <li>A rendered video for YouTube and this site.</li>
+    <li>A Google Colab notebook where you run real PyTorch and Manim, change the inputs and render again.</li>
+    <li>A data file with every value the film shows, which this site's labs read.</li>
+  </ul>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html">Library</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+
+</body>
+</html>

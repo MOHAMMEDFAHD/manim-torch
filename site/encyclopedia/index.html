@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>manim-torch: A visual encyclopedia of the mathematics inside PyTorch</title>
+<meta name="description" content="A visual encyclopedia of the mathematics inside PyTorch">
+<meta property="og:title" content="manim-torch: A visual encyclopedia of the mathematics inside PyTorch">
+<meta property="og:description" content="A visual encyclopedia of the mathematics inside PyTorch">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem('mt-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="manim-torch home">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><rect x="0.5" y="0.5" width="7" height="15"/><rect x="8.5" y="0.5" width="7" height="15"/><rect x="16.5" y="0.5" width="7" height="15"/><rect x="24.5" y="0.5" width="7" height="15" class="on"/><rect x="32.5" y="0.5" width="7" height="15"/></svg>
+      <span>manim-torch</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html">Library</a><a href="about.html">About</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span class="sun" aria-hidden="true">Dark theme</span><span class="moon" aria-hidden="true">Light theme</span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>See what PyTorch does inside, one equation at a time.</h1>
+      <p class="lead">A visual encyclopedia of the mathematics behind PyTorch. 196 concepts, from tensor memory to distributed training, each tied to the exact PyTorch API and animated from real PyTorch runs.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="concepts/index.html">Browse all 196 concepts</a>
+        <a class="btn" href="concepts/t04.html">Start with strides</a>
+      </div>
+    </div>
+    <figure class="hero-demo" data-hero="[{&quot;perm&quot;:[0,1],&quot;shape&quot;:[2,3],&quot;stride&quot;:[3,1],&quot;addresses&quot;:[0,1,2,3,4,5]},{&quot;perm&quot;:[1,0],&quot;shape&quot;:[3,2],&quot;stride&quot;:[1,3],&quot;addresses&quot;:[0,3,1,4,2,5]}]">
+      <div class="hero-stage" aria-live="polite"></div>
+      <figcaption>
+        <button class="btn btn-small hero-toggle" type="button">Transpose</button>
+        <span class="hero-note">A tensor is a block of memory plus an index map. Transposing re-routes the map; the memory stays where it is.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How each concept is made</h2>
+    <ol class="pipeline">
+      <li><h3>Encyclopedia entry</h3><p>The mathematics, its symbols, the PyTorch API that implements it, and a scene-by-scene storyboard.</p></li>
+      <li><h3>Film from real PyTorch</h3><p>The manim-torch library draws the film, reading every value, stride and gradient from PyTorch while it renders.</p></li>
+      <li><h3>Notebook and page</h3><p>A Colab notebook lets you change the inputs and render again; this site explains the idea and links it all together.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Thirteen domains</h2>
+  <p class="section-lead">The first three are the foundation every other domain builds on.</p>
+  <ul class="domain-grid">
+      <li><a href="concepts/index.html?domain=T">
+        <span class="dom-code">T</span>
+        <span class="dom-name">Tensors</span>
+        <span class="dom-count">17 concepts</span>
+        <span class="dom-lines">Data model, strides, views<br>Indexing, broadcasting<br>Element-wise ops, reductions, scans</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=L">
+        <span class="dom-code">L</span>
+        <span class="dom-name">Linear algebra</span>
+        <span class="dom-count">17 concepts</span>
+        <span class="dom-lines">Products, einsum, norms<br>Determinant, solve, LU, Cholesky, QR<br>Eigenvalues, SVD, least squares</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=D">
+        <span class="dom-code">D</span>
+        <span class="dom-name">Differentiation</span>
+        <span class="dom-count">14 concepts</span>
+        <span class="dom-lines">Gradients, Jacobians, Hessians<br>Graphs, chain rule, VJP, JVP<br>Backpropagation, higher order</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=P">
+        <span class="dom-code">P</span>
+        <span class="dom-name">Probability</span>
+        <span class="dom-count">15 concepts</span>
+        <span class="dom-lines">Random number engines, sampling<br>Distributions, reparameterization<br>Likelihood, moments, CLT</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=I">
+        <span class="dom-code">I</span>
+        <span class="dom-name">Information theory</span>
+        <span class="dom-count">7 concepts</span>
+        <span class="dom-lines">Entropy, cross-entropy, KL<br>BCE, perplexity, label smoothing<br>Mutual information</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=N">
+        <span class="dom-code">N</span>
+        <span class="dom-name">Numerics</span>
+        <span class="dom-count">15 concepts</span>
+        <span class="dom-lines">IEEE-754, epsilon, cancellation<br>Stable softmax and BCE<br>Mixed precision, FP8, quantization</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=O">
+        <span class="dom-code">O</span>
+        <span class="dom-name">Optimization</span>
+        <span class="dom-count">18 concepts</span>
+        <span class="dom-lines">Taylor models, SGD, momentum<br>Adam family, L-BFGS, Muon<br>Clipping, averaging, schedules</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=NN">
+        <span class="dom-code">NN</span>
+        <span class="dom-name">Network layers</span>
+        <span class="dom-count">24 concepts</span>
+        <span class="dom-lines">Linear layers, activations, losses<br>Initialization, dropout<br>Batch, layer, RMS and group norm</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=C">
+        <span class="dom-code">C</span>
+        <span class="dom-name">Convolution</span>
+        <span class="dom-count">15 concepts</span>
+        <span class="dom-lines">Conv 1D/2D/3D, im2col<br>Stride, dilation, transposed<br>Pooling, resampling, grids</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=S">
+        <span class="dom-code">S</span>
+        <span class="dom-name">Sequences</span>
+        <span class="dom-count">10 concepts</span>
+        <span class="dom-lines">Embeddings and distances<br>RNN, LSTM, GRU, BPTT<br>Bidirectional, packed sequences</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=A">
+        <span class="dom-code">A</span>
+        <span class="dom-name">Attention</span>
+        <span class="dom-count">15 concepts</span>
+        <span class="dom-lines">SDPA, masks, multi-head, GQA<br>Flash tiling, FlexAttention<br>Transformer blocks, RoPE, KV cache</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=Q">
+        <span class="dom-code">Q</span>
+        <span class="dom-name">Spectral</span>
+        <span class="dom-count">10 concepts</span>
+        <span class="dom-lines">Complex tensors, Wirtinger calculus<br>DFT, FFT, rfft, STFT<br>Windows, orthogonal polynomials</span>
+      </a></li>
+      <li><a href="concepts/index.html?domain=X">
+        <span class="dom-code">X</span>
+        <span class="dom-name">Systems</span>
+        <span class="dom-count">19 concepts</span>
+        <span class="dom-lines">Sparse formats, vmap, torch.func<br>All-reduce, DDP, FSDP, TP, PP<br>Compile, export, FP8 matmul</span>
+      </a></li>
+  </ul>
+</section>
+
+<section class="wrap section">
+  <h2>Start with the six pilot films</h2>
+  <p class="section-lead">Each pilot concept has an interactive lab today, with values checked against PyTorch. The films and notebooks are in production.</p>
+  <ul class="pilot-list"><li><a href="concepts/t04.html"><span class="cid">T.04</span><span class="pilot-title">Strides and memory layout</span><span class="pilot-line">A tensor is a block of memory plus an index map: each element's address is the offset plus the sum of index times stride.</span></a></li><li><a href="concepts/t08.html"><span class="cid">T.08</span><span class="pilot-title">Broadcasting</span><span class="pilot-line">Broadcasting aligns shapes from the right and stretches size-1 axes with stride 0, without copying data.</span></a></li><li><a href="concepts/l03.html"><span class="cid">L.03</span><span class="pilot-title">Matrix as a linear map</span><span class="pilot-line">A matrix is a linear map: its columns are where the basis vectors land, and Ax is a weighted sum of those columns.</span></a></li><li><a href="concepts/l13.html"><span class="cid">L.13</span><span class="pilot-title">Eigenvalues and eigenvectors</span><span class="pilot-line">Eigenvectors are the directions a matrix only stretches, and eigenvalues are the stretch factors.</span></a></li><li><a href="concepts/d08.html"><span class="cid">D.08</span><span class="pilot-title">Reverse mode and vector–Jacobian products</span><span class="pilot-line">Reverse mode carries a gradient from the output back to every input in one pass: the vector–Jacobian product.</span></a></li><li><a href="concepts/d10.html"><span class="cid">D.10</span><span class="pilot-title">Backpropagation through a multilayer perceptron</span><span class="pilot-line">Backpropagation sends the output error back through each layer's weights and activation slopes to get every weight's gradient.</span></a></li></ul>
+</section>
+
+<section class="wrap section status">
+  <h2>Where the project stands</h2>
+  <dl class="status-list">
+    <div><dt>Encyclopedia</dt><dd>Volume 1 is written: 48 concepts in tensors, linear algebra and differentiation. The other 148 concepts have their equation, API and animation plan, with full entries coming in Volumes 2 to 6.</dd></div>
+    <div><dt>Library</dt><dd>manim-torch is in development. <a href="library.html">Read the design</a>.</dd></div>
+    <div><dt>Films and notebooks</dt><dd>In production for the six pilot concepts.</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">manim-torch</p>
+      <p>A visual encyclopedia of the mathematics inside PyTorch.</p>
+      <p>Content from the PyTorch Mathematical Visualization Encyclopedia, Volume 1. Playground values from real PyTorch runs.</p>
+    </div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="concepts/index.html">Concepts</a><a href="curriculum.html">Curriculum</a><a href="labs.html">Labs</a><a href="library.html">Library</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+<script type="module" src="assets/js/hero.js"></script>
+</body>
+</html>
