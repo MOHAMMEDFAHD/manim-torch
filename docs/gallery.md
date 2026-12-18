@@ -141,6 +141,15 @@ A yellow frame three cells wide slides over a ribbon of seven numbers, two cells
 - Film: [`gallery/t15_unfold.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t15_unfold.py), scene `UnfoldFilm`
 - Notebook: [`notebooks/t15_unfold.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t15_unfold.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t15_unfold.ipynb)
 
+## T.16 Histograms, bincount and unique
+
+![T.16 Histograms, bincount and unique](_static/gallery/t16_histogram.gif)
+
+Twelve samples rain onto a number line, then drop into four buckets that grow into bars of 2, 4, 4 and 2. A sample on an edge goes right, but 4.0 stays in the last bin, which keeps both ends. With `density=True` the shape stays and the scale changes, and with eight narrow bins the heights add up to 2 while the areas add up to 1. A thousand normal samples sit under the bell curve. Then the samples a range drops, `histc`, `bincount` with weights and `minlength`, `unique` against `unique_consecutive`, `bucketize`, whose default puts an edge value in the left bin, and class weights for an imbalanced dataset.
+
+- Film: [`gallery/t16_histogram.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t16_histogram.py), scene `HistogramFilm`
+- Notebook: [`notebooks/t16_histogram.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t16_histogram.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t16_histogram.ipynb)
+
 ## L.01 Dot product, cosine similarity, cross product
 
 ![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
