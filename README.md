@@ -68,7 +68,7 @@ from PyTorch itself when the scene renders.
 | D.13 | [Higher-order derivatives and Hessian-vector products](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d13_hessian_vector.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d13_hessian_vector.ipynb) |
 | D.14 | [Numerical integration](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/d14_integration.py) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/d14_integration.ipynb) |
 
-See the [gallery](https://mohammedfahd.github.io/manim-torch/gallery.html) for what each one shows.
+See the [gallery](https://deepmanim.org/manim-torch/) for what each one shows.
 
 ## A short example
 
@@ -145,7 +145,7 @@ pytest
 | M6 | Release 0.1.0 | done |
 | M7 | Release 0.2.0: all 14 D films, and `TextAxes`, `BracketMatrix` and `CodeLines` | done |
 
-Why things are built the way they are: [the design decisions](https://mohammedfahd.github.io/manim-torch/decisions.html).
+Why things are built the way they are: [the design decisions](https://deepmanim.org/docs/decisions).
 
 ## Contributing
 
@@ -153,7 +153,7 @@ Films for more of the encyclopedia's 196 concepts are the most useful help.
 Start with an issue labelled
 [good first issue](https://github.com/MOHAMMEDFAHD/manim-torch/labels/good%20first%20issue)
 or [film](https://github.com/MOHAMMEDFAHD/manim-torch/labels/film), read
-[Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html),
+[Adding a film](https://deepmanim.org/docs/adding-a-film),
 and ask anything in [Discussions](https://github.com/MOHAMMEDFAHD/manim-torch/discussions).
 The setup and checks are in
 [CONTRIBUTING.md](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/CONTRIBUTING.md).

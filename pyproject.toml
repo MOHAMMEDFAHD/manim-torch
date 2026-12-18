@@ -50,11 +50,12 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/MOHAMMEDFAHD/manim-torch"
-Documentation = "https://mohammedfahd.github.io/manim-torch/"
+Homepage = "https://deepmanim.org/"
+Documentation = "https://deepmanim.org/docs/"
+Gallery = "https://deepmanim.org/manim-torch/"
 Repository = "https://github.com/MOHAMMEDFAHD/manim-torch"
 Issues = "https://github.com/MOHAMMEDFAHD/manim-torch/issues"
-Changelog = "https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/CHANGELOG.md"
+Changelog = "https://deepmanim.org/docs/changelog"
 
 [project.entry-points."manim.plugins"]
 manim_torch = "manim_torch"

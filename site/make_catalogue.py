@@ -90,7 +90,7 @@ data = {
     "schema": "deepmanim-catalogue/1",
     "package": {"name": "manim-torch", "version": VERSION, "released": RELEASED,
                 "pypi": "https://pypi.org/project/manim-torch/", "repo": GH,
-                "docs": "https://mohammedfahd.github.io/manim-torch/"},
+                "docs": "https://deepmanim.org/docs/"},
     "tracks": {
         "foundations": {"name": "Mathematical foundations", "short": "Foundations",
                         "domains": ["T", "L", "D", "Q"]},

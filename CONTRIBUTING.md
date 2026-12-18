@@ -10,9 +10,9 @@ Anyone is welcome to open issues and pull requests.
 - **Make a film.** The encyclopedia has 196 concepts, and a few of them have
   films so far. Pick an open issue labelled `film`, or open a Film request for
   the concept you'd like to make.
-  [Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html)
+  [Adding a film](https://deepmanim.org/docs/adding-a-film)
   walks through the steps, and the
-  [film standard](https://mohammedfahd.github.io/manim-torch/film_standard.html)
+  [film standard](https://deepmanim.org/docs/film-standard)
   says what a finished film must be.
 - **Start small.** Issues labelled `good first issue` are short and say which
   files to change.
