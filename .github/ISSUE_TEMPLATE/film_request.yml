@@ -8,7 +8,7 @@ body:
       value: |
         Each film explains one concept, with every number computed by PyTorch.
         The six films in `gallery/` show the pattern, and
-        [Adding a film](https://mohammedfahd.github.io/manim-torch/adding_a_film.html)
+        [Adding a film](https://deepmanim.org/docs/adding-a-film)
         walks through the steps.
   - type: input
     id: concept

@@ -1,8 +1,8 @@
 name: Website
 
 # Builds deepmanim.org from this repository and uploads it to the web host.
-# It runs on every push to main that changes a film, the docs, the changelog or
-# the site itself, so a merged film appears on the website a few minutes later.
+# It runs on every push to main that changes a film, the docs, the library code
+# (for the API reference), the changelog or the site itself, so a merged film appears on the website a few minutes later.
 # The built site is also kept as a downloadable artifact for 7 days.
 #
 # Deploying needs these repository secrets (Settings > Secrets and variables > Actions):
@@ -21,8 +21,10 @@ on:
       - "gallery/**"
       - "docs/**"
       - "notebooks/**"
+      - "src/**"
       - "site/**"
       - "CHANGELOG.md"
+      - "CONTRIBUTING.md"
       - "pyproject.toml"
       - ".github/workflows/site.yml"
   workflow_dispatch:

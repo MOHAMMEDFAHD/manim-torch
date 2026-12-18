@@ -10,7 +10,7 @@ version: "0.2.0"
 date-released: "2026-12-12"
 license: MIT
 repository-code: "https://github.com/MOHAMMEDFAHD/manim-torch"
-url: "https://mohammedfahd.github.io/manim-torch/"
+url: "https://deepmanim.org/"
 keywords:
   - manim
   - pytorch

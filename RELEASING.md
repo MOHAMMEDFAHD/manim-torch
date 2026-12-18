@@ -38,9 +38,10 @@ And in Settings → General → Pull Requests, allow squash merging only.
 
 ### 3. Publish the docs
 
-Settings → Pages → Build and deployment → Source: GitHub Actions. Then run the
-Docs site workflow once from the Actions tab (or push to `main`). The site
-appears at <https://mohammedfahd.github.io/manim-torch/>.
+The documentation is part of <https://deepmanim.org/>, built and uploaded by the
+Website workflow (see `site/README.md` for its secrets). GitHub Pages only
+redirects the old addresses there: Settings → Pages → Build and deployment →
+Source: GitHub Actions, then run the Docs site workflow once.
 
 ### 4. Add the `pypi` environment
 
