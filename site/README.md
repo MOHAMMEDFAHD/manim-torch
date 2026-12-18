@@ -7,13 +7,14 @@ the documentation. It is built from this repository, so it never needs editing b
 ## How it stays up to date
 
 `.github/workflows/site.yml` runs on every push to `main` that changes `gallery/`,
-`docs/`, `notebooks/`, `site/`, `CHANGELOG.md` or `pyproject.toml`. It:
+`docs/`, `notebooks/`, `src/`, `site/`, `CHANGELOG.md`, `CONTRIBUTING.md` or
+`pyproject.toml`, in two jobs:
 
-1. builds the site with `python site/build.py`,
-2. keeps the result as the `deepmanim-site` artifact for 7 days,
-3. uploads it to the web host over SSH,
-4. checks that the home page, the gallery, the sitemap and `llms.txt` answer,
-5. tells Bing, Yandex and other IndexNow search engines about the film pages.
+1. **Build** (no secrets): installs the tools, runs `python site/build.py`, and keeps
+   the result as the `deepmanim-site` artifact for 7 days.
+2. **Deploy** (in the `deepmanim-production` environment, which only `main` can use):
+   installs nothing, uploads the built site over SSH, checks that the home page, the
+   gallery, the sitemap and `llms.txt` answer, and tells IndexNow about the film pages.
 
 You can also run it by hand: Actions > Website > Run workflow.
 
@@ -59,32 +60,56 @@ locally open the `.html` files directly (for example `/manim-torch/t04-strides.h
 | `encyclopedia/` | The encyclopedia pages the generator wraps in the site layout |
 | `static/` | Copied into the site as it is |
 
+## Security
+
+The web host also serves other sites, so the deploy is built to give away as little as
+possible even if a secret leaked.
+
+| Layer | What it does |
+| --- | --- |
+| Locked key | On the server the deploy key is tied to `site/server/deepmanim-deploy.sh` (`command="...",restrict` in `~/.ssh/authorized_keys`). It can only upload a new copy of deepmanim.org: no shell, no other command, no tunnels, no access to other sites. |
+| Upload checks | The script unpacks into a private folder first and refuses links, special files, names with `..` and uploads over 400 MB. |
+| Separate jobs | Packages from PyPI only run in the Build job, which has no secrets. |
+| Protected environment | The secrets live in the `deepmanim-production` environment, limited to `main`, so a workflow on another branch cannot read them. Forks and Dependabot never get them. |
+| Pinned server | `DEPLOY_KNOWN_HOSTS` holds the server's fingerprint, so the upload refuses an impostor server. |
+| Pinned actions | Every action is pinned to a full commit SHA. |
+
+If the key may have leaked, remove it on the server at once (your own login is unaffected):
+
+```bash
+sed -i '/github-deploy-deepmanim/d' ~/.ssh/authorized_keys
+```
+
+then make a new key and repeat the setup below.
+
 ## Setting up the deploy (once)
 
-1. Make a key pair just for deploying (Windows PowerShell; press Enter twice for no passphrase):
+1. Make a key just for deploying (no passphrase):
 
    ```powershell
    ssh-keygen -t ed25519 -C "github-deploy-deepmanim" -f "$env:USERPROFILE\.ssh\deepmanim_deploy"
    ```
 
-2. Allow that key on the web host (you type your hosting password once):
+2. Add its public half to the server, then lock it with the two scripts in `site/server/`:
 
-   ```powershell
-   type "$env:USERPROFILE\.ssh\deepmanim_deploy.pub" | ssh -p PORT USER@HOST "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+   ```bash
+   cat deepmanim_deploy.pub >> ~/.ssh/authorized_keys
+   bash install-deploy-lock.sh      # run on the server, next to deepmanim-deploy.sh
    ```
 
-3. In GitHub, Settings > Secrets and variables > Actions > New repository secret, add:
+3. Settings > Environments > New environment `deepmanim-production`, with deployment
+   branches limited to `main`, and these environment secrets:
 
    | Name | Value |
    | --- | --- |
-   | `DEPLOY_SSH_KEY` | the whole content of `deepmanim_deploy` (the private key, not `.pub`) |
+   | `DEPLOY_SSH_KEY` | the private key (`deepmanim_deploy`, not `.pub`) |
+   | `DEPLOY_KNOWN_HOSTS` | the output of `ssh-keyscan -p PORT HOST` |
    | `DEPLOY_HOST` | the server address |
    | `DEPLOY_PORT` | the SSH port |
    | `DEPLOY_USER` | the SSH user name |
-   | `DEPLOY_PATH` | the absolute path of the site's `public_html` |
 
-4. Actions > Website > Run workflow. The log ends with the deployed page count and
-   `200` for each checked address.
+4. Delete the private key from your computer; GitHub keeps the only copy.
+5. Actions > Website > Run workflow. The Deploy job ends with `Deployed N pages`.
 
 ## Changing the design
 
