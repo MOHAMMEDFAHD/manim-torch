@@ -69,6 +69,7 @@ possible even if a secret leaked.
 | --- | --- |
 | Locked key | On the server the deploy key is tied to `site/server/deepmanim-deploy.sh` (`command="...",restrict` in `~/.ssh/authorized_keys`). It can only upload a new copy of deepmanim.org: no shell, no other command, no tunnels, no access to other sites. |
 | Upload checks | The script unpacks into a private folder first and refuses links, special files, names with `..` and uploads over 400 MB. |
+| Static files only | PHP and CGI on the host run as the account that owns every site, so the script publishes only static file types (HTML, CSS, JS, images, fonts, video, ...). It refuses `.php` and other script files (also hidden in names like `x.php.png`), `.user.ini`, any `.htaccess` below the top folder, and a top `.htaccess` that adds handlers, CGI or PHP settings. After changing the script, run `install-deploy-lock.sh` again on the server. |
 | Separate jobs | Packages from PyPI only run in the Build job, which has no secrets. |
 | Protected environment | The secrets live in the `deepmanim-production` environment, limited to `main`, so a workflow on another branch cannot read them. Forks and Dependabot never get them. |
 | Pinned server | `DEPLOY_KNOWN_HOSTS` holds the server's fingerprint, so the upload refuses an impostor server. |
