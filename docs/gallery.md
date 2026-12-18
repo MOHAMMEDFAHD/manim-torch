@@ -132,6 +132,15 @@ Two faint curves, x and 0.1x, and the mask x > 0 lighting a strip under the axis
 - Film: [`gallery/t14_where.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t14_where.py), scene `WhereFilm`
 - Notebook: [`notebooks/t14_where.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t14_where.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t14_where.ipynb)
 
+## T.15 Sliding windows
+
+![T.15 Sliding windows](_static/gallery/t15_unfold.gif)
+
+A yellow frame three cells wide slides over a ribbon of seven numbers, two cells at a time, and drops a row into W at every stop. Wires from W to memory show cells 2 and 4 read twice: `unfold(0, 3, 2)` is a view with strides (2, 1), and the address of W[1, 2] is worked out by hand. The step sets how many windows fit and a step of 3 leaves the last cell out. Then `W.add_(1)` adds 2 to the shared cells without a warning, the gradient counts the overlaps, `as_strided` builds the same view by hand, a 1-D convolution is windows times a kernel, and two unfolds cut an image into patches.
+
+- Film: [`gallery/t15_unfold.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t15_unfold.py), scene `UnfoldFilm`
+- Notebook: [`notebooks/t15_unfold.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t15_unfold.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t15_unfold.ipynb)
+
 ## L.01 Dot product, cosine similarity, cross product
 
 ![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
