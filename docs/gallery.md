@@ -150,6 +150,15 @@ Twelve samples rain onto a number line, then drop into four buckets that grow in
 - Film: [`gallery/t16_histogram.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t16_histogram.py), scene `HistogramFilm`
 - Notebook: [`notebooks/t16_histogram.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t16_histogram.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t16_histogram.ipynb)
 
+## T.17 Type promotion and dtypes
+
+![T.17 Type promotion and dtypes](_static/gallery/t17_dtypes.gif)
+
+The dtypes are laid out as a map in four families, bool, integer, floating and complex, and the higher family wins: int64 plus a Python 1.5 climbs to the default float32. float16 and bfloat16 can't hold each other, so their arrows meet at float32, and two number lines near 1000 show why: float16 has a number every 0.5, bfloat16 only every 4. A zero-dim 1000 added to an int8 tensor stays int8 and wraps to -23, and float16 plus 1e5 becomes inf. Then true and floor division, in-place ops, casts that cut toward zero, and loss scaling for float16 gradients.
+
+- Film: [`gallery/t17_dtypes.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t17_dtypes.py), scene `DtypeFilm`
+- Notebook: [`notebooks/t17_dtypes.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t17_dtypes.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t17_dtypes.ipynb)
+
 ## L.01 Dot product, cosine similarity, cross product
 
 ![L.01 Dot product, cosine similarity, cross product](_static/gallery/l01_dot_product.gif)
