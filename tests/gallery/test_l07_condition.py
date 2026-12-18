@@ -34,7 +34,8 @@ def test_near_singular_and_singular():
     conds = [row["cond"] for row in n["family"]]
     assert conds == sorted(conds)
     assert conds[-1] > 1000
-    assert math.isfinite(n["singular_cond"]) and n["singular_cond"] > 1e15
+    # inf or about 1e16: which one depends on the CPU's rounding.
+    assert n["singular_cond"] > 1e15
     assert math.isclose(n["spectral_after"], 1.0, abs_tol=1e-5)
 
 

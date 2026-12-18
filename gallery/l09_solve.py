@@ -101,6 +101,12 @@ def l09_numbers() -> dict[str, Any]:
     batch = torch.randn(1000, 3, 3, generator=g) + 3 * torch.eye(3)
     rhs = torch.randn(1000, 3, generator=g)
     batched = torch.linalg.solve(batch, rhs)
+    # A float32 solve is exact up to rounding relative to the sizes of A and x.
+    # A fixed atol fails on whichever of the 1000 random systems is worst
+    # conditioned on a given CPU, so the check scales with each system.
+    residual = (torch.einsum("nij,nj->ni", batch, batched) - rhs).norm(dim=1)
+    scale = torch.linalg.matrix_norm(batch) * batched.norm(dim=1) + rhs.norm(dim=1)
+    batched_ok = bool((residual <= 1e-5 * scale).all())
     upper = torch.tensor([[2.0, 1.0, 1.0], [0.0, 3.0, 1.0], [0.0, 0.0, 4.0]])
     tri = torch.linalg.solve_triangular(upper, torch.full((3, 1), 4.0), upper=True).squeeze()
 
@@ -130,9 +136,7 @@ def l09_numbers() -> dict[str, Any]:
         "solve_error": solve_error,
         "solve_ex_info": info,
         "batched_shape": tuple(batched.shape),
-        "batched_ok": bool(
-            torch.allclose(torch.einsum("nij,nj->ni", batch, batched), rhs, atol=1e-5)
-        ),
+        "batched_ok": batched_ok,
         "triangular": tri.tolist(),
         "ridge": ridge.tolist(),
         "true_w": true_w.tolist(),

@@ -467,13 +467,22 @@ class ConditionFilm(Film):
         self.play(FadeIn(rule))
         self.say("A rule of thumb: a solve loses about log10 κ digits of accuracy.")
         self.say("float32 keeps about 7 digits. At κ near 1e7, nothing trustworthy is left.")
-        edge = self.mono(
-            f"t = 0:  cond(A) = {fmt(n['singular_cond'])}, not inf", 20, t.error_color
-        ).next_to(rule, DOWN, buff=0.4)
+        # Whether the smallest singular value rounds to exactly 0 depends on the
+        # CPU and its BLAS, so the film says what this machine computed.
+        finite = math.isfinite(n["singular_cond"])
+        shown = fmt(n["singular_cond"]) if finite else "inf"
+        note = ", not inf" if finite else ""
+        edge = self.mono(f"t = 0:  cond(A) = {shown}{note}", 20, t.error_color).next_to(
+            rule, DOWN, buff=0.4
+        )
         self.play(FadeIn(edge))
         self.say("At t = 0 the matrix is singular, and in theory κ is infinite.")
-        self.say(f"PyTorch prints {fmt(n['singular_cond'])}.")
-        self.say(f"σmin came out as {fmt(n['singular_smin'])} after rounding, not 0.")
+        if finite:
+            self.say(f"PyTorch prints {shown}.")
+            self.say(f"σmin came out as {fmt(n['singular_smin'])} after rounding, not 0.")
+        else:
+            self.say("PyTorch prints inf: σmin came out as exactly 0.")
+            self.say("On other machines rounding leaves a tiny σmin, and κ near 1e16.")
         self.clear()
 
     def deep_learning(self) -> None:
