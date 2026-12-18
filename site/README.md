@@ -36,6 +36,69 @@ its encyclopedia entry, in the sitemap, the feed and `llms.txt` as soon as its p
 request is merged, as long as it follows `docs/adding_a_film.md` (its section in
 `docs/gallery.md`, its `FilmEntry`, its poster and preview, and a changelog line).
 
+## The video gallery (long-form films)
+
+`/gallery/` lists the complete films of manim-torch, ML-manim and DL-manim, each with
+its own page at `/gallery/<id>`. The video files are **not** in this repository and
+are **not** uploaded by the deploy: they are hosted on AWS (or any https host) and
+`site/videos.json` only points to them. That keeps the repository and every deploy small.
+
+Add a film by adding one entry to `site/videos.json`:
+
+```json
+{
+  "videos": [
+    {
+      "id": "t04-strides",
+      "package": "manim-torch",
+      "film": "T.04",
+      "title": "Strides: how a tensor sits in memory",
+      "summary": "The full film: one row of memory, read as a matrix, then transposed without moving a byte.",
+      "src": "https://videos.deepmanim.org/manim-torch/t04_strides.mp4",
+      "duration": 372,
+      "published": "2026-12-20",
+      "captions": "t04-strides.vtt"
+    }
+  ]
+}
+```
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | The page address, `/gallery/<id>`: lowercase words joined by `-`. Never change it once published. |
+| `package` | yes | `manim-torch`, `ml-manim` or `dl-manim` |
+| `title`, `summary` | yes | Shown on the card and the page, and used by search engines |
+| `src` | yes | https address of the `.mp4` (H.264, `-movflags +faststart`) or `.webm` file |
+| `duration` | yes | Length in whole seconds |
+| `published` | yes | `YYYY-MM-DD` |
+| `film` | no | The concept id of the short film it completes (for example `T.04`). Links the two pages and reuses the film's poster and preview. |
+| `poster` | if no `film` | A file name in `site/videos/` or an https address |
+| `captions` | no, but recommended | A `.vtt` file name in `site/videos/` (best: no CORS needed) or an https address |
+| `width`, `height` | no | Default 1920 x 1080 |
+
+The build checks every entry and stops with a clear message if something is wrong,
+so a broken entry never goes live. Each video page gets `VideoObject` structured data,
+Open Graph video tags, a video sitemap entry, a line in `llms.txt` and an IndexNow ping.
+A film page whose concept has a long video shows a "Watch the full film" button.
+
+`scripts/build_web.py --quality h --only <film_id>` writes `video.mp4` and
+`captions.vtt` for a manim-torch film: upload the video to AWS, and commit the
+captions to `site/videos/<id>.vtt`.
+
+### AWS setup (once)
+
+1. An S3 bucket, private (Block Public Access on), for example `deepmanim-videos`.
+2. A CloudFront distribution in front of it with Origin Access Control, HTTPS only,
+   and optionally a custom domain such as `videos.deepmanim.org` (certificate in ACM,
+   us-east-1, and a CNAME at the DNS host).
+3. Upload each video with `Content-Type: video/mp4` and a long cache, for example
+   `aws s3 cp film.mp4 s3://deepmanim-videos/manim-torch/ --content-type video/mp4 --cache-control "public, max-age=31536000, immutable"`.
+   Give a changed video a new file name instead of overwriting it.
+4. Only if captions are hosted on AWS too: add a CORS rule on the bucket allowing
+   `GET` from `https://deepmanim.org`, and forward the `Origin` header in CloudFront.
+   Captions committed to `site/videos/` need none of this.
+5. Set an AWS budget alert. Video traffic is the cost to watch.
+
 ## Build it yourself
 
 ```bash
