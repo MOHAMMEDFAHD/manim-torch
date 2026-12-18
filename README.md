@@ -14,7 +14,7 @@ from PyTorch itself when the scene renders.
 
 ![The L.03 film: a matrix moves the plane, and x lands on A @ x](https://raw.githubusercontent.com/MOHAMMEDFAHD/manim-torch/main/docs/_static/gallery/l03_linear_map.gif)
 
-> **Status:** 0.2.0. It is alpha software: the drawings
+> **Status:** 0.3.0. It is alpha software: the drawings
 > work and are tested, but their options may still change.
 
 ## The films
@@ -146,6 +146,7 @@ pytest
 | M5 | Code panels, trace files and documentation | done |
 | M6 | Release 0.1.0 | done |
 | M7 | Release 0.2.0: all 14 D films, and `TextAxes`, `BracketMatrix` and `CodeLines` | done |
+| M8 | Release 0.3.0: Volume 1 complete, all 48 T, L and D films, and the website deepmanim.org | done |
 
 Why things are built the way they are: [the design decisions](https://deepmanim.org/docs/decisions).
 

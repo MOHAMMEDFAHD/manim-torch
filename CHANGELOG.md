@@ -6,7 +6,18 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+Volume 1 is complete: all 48 films for tensors, linear algebra and
+differentiation are in, each with its notebook. The project now has its own
+home at https://deepmanim.org.
+
 ### Changed
+- The project's home is now https://deepmanim.org: the film gallery at
+  /manim-torch/, the documentation at /docs/. The old GitHub Pages addresses
+  redirect there, and the package links on PyPI point there.
+- The website is built from this repository and published on every merge to main.
+- Every GitHub Action is pinned to a full commit SHA and runs on Node 24.
 - CI renders the films in their own Films job, in parallel. On a pull request
   only the films it adds or changes are rendered, so checks stay short as the
   gallery grows. Pushes to `main` do the same; every film is rendered once a
@@ -177,6 +188,7 @@ PyTorch with full branch coverage:
 - Documentation with a gallery, the API reference, the trace format and the
   design decisions.
 
-[Unreleased]: https://github.com/MOHAMMEDFAHD/manim-torch/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/MOHAMMEDFAHD/manim-torch/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.3.0
 [0.2.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.2.0
 [0.1.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.1.0
