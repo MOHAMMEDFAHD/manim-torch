@@ -117,6 +117,31 @@ smaller PyTorch without GPU support, install it first:
 Manim needs a few system libraries (Cairo, Pango and FFmpeg); see the
 [Manim installation guide](https://docs.manim.community/en/stable/installation.html).
 
+### On Google Colab and Linux
+
+On Windows and on Apple Silicon Macs, `pip install manim-torch` is all you
+need. On Linux, including Colab, PyPI has no ready-built ManimPango or
+pycairo (two packages Manim uses), so pip builds them, and that needs the
+Pango and Cairo headers. pip can't install system libraries, so install them
+first. In a Colab cell:
+
+```text
+!apt-get -qq install -y libcairo2-dev libpango1.0-dev pkg-config
+!pip install manim-torch
+```
+
+On Debian or Ubuntu:
+
+```bash
+sudo apt-get install -y libcairo2-dev libpango1.0-dev pkg-config ffmpeg
+pip install manim-torch
+```
+
+Without these libraries pip stops with
+`Failed to build 'manimpango' when getting requirements to build wheel`.
+You don't need to install `manim` or `manimpango` yourself: installing
+manim-torch brings them.
+
 ## Work on it
 
 You need Python 3.11 to 3.13 and the system libraries Manim uses (Cairo,
