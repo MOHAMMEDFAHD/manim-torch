@@ -17,6 +17,7 @@ All notable changes to this project are recorded here. The format follows
 - `apt-get` retries in CI when the package server does not answer.
 
 ### Added
+- Film T.15, sliding windows with unfold, with its notebook.
 - Film T.14, comparison, where and clamp, with its notebook.
 - Film T.13, sorting, top-k and quantiles, with its notebook.
 - Film T.12, scans (prefix operations), with its notebook.
