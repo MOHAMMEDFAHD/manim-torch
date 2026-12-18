@@ -46,6 +46,7 @@ FILMS = (
     FilmEntry("t16_histogram", "t16_histogram", "HistogramFilm", "t16_numbers"),
     FilmEntry("t17_dtypes", "t17_dtypes", "DtypeFilm", "t17_numbers"),
     FilmEntry("l01_dot_product", "l01_dot_product", "DotProductFilm", "l01_numbers"),
+    FilmEntry("l02_outer", "l02_outer", "OuterFilm", "l02_numbers"),
     FilmEntry("l03_linear_map", "l03_linear_map", "LinearMapFilm", "l03_numbers"),
     FilmEntry("l04_matmul", "l04_matmul", "MatmulFilm", "l04_numbers"),
     FilmEntry("l05_einsum", "l05_einsum", "EinsumFilm", "l05_numbers"),

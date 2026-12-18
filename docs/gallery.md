@@ -168,6 +168,15 @@ Compute a dot product from its parts, then see it as the length of a times b's s
 - Film: [`gallery/l01_dot_product.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l01_dot_product.py), scene `DotProductFilm`
 - Notebook: [`notebooks/l01_dot_product.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l01_dot_product.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l01_dot_product.ipynb)
 
+## L.02 Outer and Kronecker products
+
+![L.02 Outer and Kronecker products](_static/gallery/l02_outer.gif)
+
+A column a and a row b sit at the edges of an empty grid, and every cell fills with one product, a[i] times b[j]. Each row turns out to be a multiple of b, so PyTorch finds rank 1, and in the plane every vector lands on the line through a. Then why `a * b` is an error and `a[:, None] * b` is not, a matrix product as a sum of outer products, the weight gradient of a linear layer as the outer product of the error and the input, LoRA's low-rank updates, and `torch.kron`, where each entry of A opens into a scaled copy of B.
+
+- Film: [`gallery/l02_outer.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/l02_outer.py), scene `OuterFilm`
+- Notebook: [`notebooks/l02_outer.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l02_outer.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/l02_outer.ipynb)
+
 ## L.03 A matrix as a linear map
 
 ![L.03 A matrix as a linear map](_static/gallery/l03_linear_map.gif)

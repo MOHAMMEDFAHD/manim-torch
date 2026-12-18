@@ -17,6 +17,7 @@ All notable changes to this project are recorded here. The format follows
 - `apt-get` retries in CI when the package server does not answer.
 
 ### Added
+- Film L.02, outer and Kronecker products, with its notebook.
 - Film T.17, type promotion and dtypes, with its notebook.
 - Film T.16, histograms, bincount and unique, with its notebook.
 - Film T.15, sliding windows with unfold, with its notebook.

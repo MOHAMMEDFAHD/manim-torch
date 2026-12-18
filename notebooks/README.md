@@ -23,6 +23,7 @@ PyTorch, then draws them with a short Manim scene you can change.
 | T.16 | [Histograms, bincount and unique](t16_histogram.ipynb) |
 | T.17 | [Type promotion and dtypes](t17_dtypes.ipynb) |
 | L.01 | [Dot product, cosine similarity, cross product](l01_dot_product.ipynb) |
+| L.02 | [Outer and Kronecker products](l02_outer.ipynb) |
 | L.03 | [A matrix as a linear map](l03_linear_map.ipynb) |
 | L.04 | [Matrix multiplication and batching](l04_matmul.ipynb) |
 | L.05 | [Einsum and tensor contraction](l05_einsum.ipynb) |
