@@ -434,7 +434,7 @@ def gallery(rel, items, track=None, default_status="released"):
 
 def scene_frame(rel, f, cid, title, *, autoplay=False, caption=True, player=False):
     if f.get("video"):
-        media = (f'<video controls preload="none" poster="{rel}{f["poster"]}" playsinline>'
+        media = (f'<video controls controlslist="nodownload" oncontextmenu="return false" preload="none" poster="{rel}{f["poster"]}" playsinline>'
                  f'<source src="{rel}{f["video"]}" type="video/mp4">'
                  + (f'<track kind="captions" src="{rel}{f["captions"]}" srclang="en" label="English">' if f.get("captions") else "")
                  + '</video>')
@@ -1013,9 +1013,9 @@ def build_video_page(v, prev_v, next_v):
     kind = "video/webm" if ".webm" in v["src"] else "video/mp4"
     player = (f'<figure class="scene player video-player"><div class="scene-bar"><span class="scene-dots"><i></i><i></i><i></i></span>'
               f'<span class="grow">{esc(pkg["name"])} · {v["mmss"]}</span></div>'
-              f'<div class="scene-media"><video controls preload="metadata" playsinline poster="{poster}"{" crossorigin=\"anonymous\"" if remote_caps else ""}>'
+              f'<div class="scene-media"><video controls controlslist="nodownload" oncontextmenu="return false" preload="metadata" playsinline poster="{poster}"{" crossorigin=\"anonymous\"" if remote_caps else ""}>'
               f'<source src="{esc(v["src"])}" type="{kind}">{track}'
-              f'Your browser cannot play this video. <a href="{esc(v["src"])}">Open the video file</a>.</video></div></figure>')
+              f'Your browser cannot play this video.</video></div></figure>')
     film_links = ""
     if c:
         f = c["film"]
