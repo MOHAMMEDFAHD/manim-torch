@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.600
+Top-k sampling, percentiles and robust statistics all start from order.
+
+2
+00:00:07.600 --> 00:00:16.333
+Six values. Under each bar, its index: where it sits in x.
+
+3
+00:00:16.333 --> 00:00:21.883
+Sorted: [1, 1, 3, 4, 5, 9]. Each index travelled with its bar.
+
+4
+00:00:21.883 --> 00:00:29.083
+So indices reads [1, 3, 0, 2, 4, 5]: where each sorted value came from.
+
+5
+00:00:29.083 --> 00:00:37.600
+The two 1s keep their first order, index 1 then 3. That is what stable=True promises.
+
+6
+00:00:37.600 --> 00:00:42.833
+topk(2): the two largest, [9, 5], at indices [5, 4] of x.
+
+7
+00:00:42.833 --> 00:00:49.067
+It finds them without sorting everything, which matters when k is small.
+
+8
+00:00:49.067 --> 00:00:57.583
+A quantile asks: what value sits a fraction q of the way along the sorted bars?
+
+9
+00:00:57.583 --> 00:01:05.050
+q = 0.3: h = 0.3 x 5 = 1.5, halfway between the bars at positions 1 and 2.
+
+10
+00:01:05.050 --> 00:01:11.000
+The straight line between their tops gives 2.
+
+11
+00:01:11.000 --> 00:01:18.367
+q = 1 is the largest value, 9. q = 0 is the smallest.
+
+12
+00:01:18.367 --> 00:01:23.917
+q = 0.5: h = 2.5, between 3 and 4. quantile(0.5) = 3.5.
+
+13
+00:01:23.917 --> 00:01:28.550
+A common belief: median() is just quantile(0.5).
+
+14
+00:01:28.550 --> 00:01:33.467
+With an even count, median() gives the lower middle value: 3.
+
+15
+00:01:33.467 --> 00:01:41.667
+quantile averages them. The median is always one of your values; quantile may not be.
+
+16
+00:01:41.667 --> 00:01:48.867
+Edge case: a nan. sort puts it last, as if it were bigger than everything.
+
+17
+00:01:48.867 --> 00:01:55.467
+median() and quantile() return nan. nanmedian and nanquantile skip it.
+
+18
+00:01:55.467 --> 00:02:00.700
+In deep learning: top-k sampling keeps the k most likely next tokens.
+
+19
+00:02:00.700 --> 00:02:07.567
+Every other logit is set to minus infinity, so softmax gives it probability 0.
+
+20
+00:02:07.567 --> 00:02:17.267
+And topk's gradient goes only to the values it picked: 1 there, 0 everywhere else.
+
+21
+00:02:17.267 --> 00:02:23.183
+Put things in order, and every rank is one look away.

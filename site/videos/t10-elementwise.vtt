@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.233
+exp, log, erf, gelu: most of what a network computes is element-wise.
+
+2
+00:00:09.233 --> 00:00:18.200
+Five inputs, the graph of erf, and an empty output of the same shape.
+
+3
+00:00:18.200 --> 00:00:29.517
+Take x = 1: down to the axis, up to the curve, across. erf(1) = 0.843.
+
+4
+00:00:29.517 --> 00:00:38.217
+Every input takes the same trip on its own. None of them sees the others.
+
+5
+00:00:38.217 --> 00:00:45.633
+Swap the curve for exp. Same inputs, same trips, new outputs.
+
+6
+00:00:45.633 --> 00:00:51.183
+gammaln, the log of the gamma function, is inf at 0, -1, -2.
+
+7
+00:00:51.183 --> 00:00:58.917
+So three outputs come out inf. Element-wise means each one fails alone.
+
+8
+00:00:58.917 --> 00:01:05.183
+ndtr is the normal distribution's CDF: Φ(0) = 0.5.
+
+9
+00:01:05.183 --> 00:01:10.783
+The Jacobian: how each output moves when each input moves.
+
+10
+00:01:10.783 --> 00:01:16.017
+Only the diagonal is non-zero: output i depends on input i alone.
+
+11
+00:01:16.017 --> 00:01:23.250
+So backward just multiplies the incoming gradient by f'(x), element by element.
+
+12
+00:01:23.250 --> 00:01:31.717
+A common belief: 0 · log 0 is 0, so p * log(p) is safe when p has zeros.
+
+13
+00:01:31.717 --> 00:01:35.717
+The entropy comes out nan.
+
+14
+00:01:35.717 --> 00:01:42.267
+torch.log(0) is minus infinity, and 0 times minus infinity is nan, not 0.
+
+15
+00:01:42.267 --> 00:01:51.100
+xlogy follows the 0 · log 0 = 0 rule, and gives 0.693, which is log 2.
+
+16
+00:01:51.100 --> 00:01:58.300
+Edge case: float32 tops out near 3.4e38. exp(89) is past that, so it is inf.
+
+17
+00:01:58.300 --> 00:02:06.500
+Outside a function's domain you get nan, and nan spreads through every sum after it.
+
+18
+00:02:06.500 --> 00:02:12.367
+In deep learning: GELU, the activation in BERT and GPT, is x times Φ(x).
+
+19
+00:02:12.367 --> 00:02:20.517
+Φ is ndtr, the curve we just drew. Each input is scaled by how likely it is kept.
+
+20
+00:02:20.517 --> 00:02:28.933
+The tanh version is a cheaper approximation of that same curve.
+
+21
+00:02:28.933 --> 00:02:33.883
+One curve, every number, each on its own.

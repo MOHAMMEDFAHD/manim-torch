@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.600
+Embedding lookups, losses and pooling all fetch numbers by index.
+
+2
+00:00:07.600 --> 00:00:14.800
+x is the source, idx says where to read, and the output has idx's shape.
+
+3
+00:00:14.800 --> 00:00:21.400
+Output cell (0, 0) looks at idx[0, 0] = 2.
+
+4
+00:00:21.400 --> 00:00:31.600
+With dim=1 the index picks a column, in the same row: x[0, 2] = 12.
+
+5
+00:00:31.600 --> 00:00:37.800
+All four at once: y[i, j] = x[i, idx[i, j]]. Output [[12, 10], [21, 21]].
+
+6
+00:00:37.800 --> 00:00:46.000
+Both cells of row 1 read the same 21. Reading one source twice is fine.
+
+7
+00:00:46.000 --> 00:00:55.550
+Now reverse every arrow. scatter_add pushes each value to the cell idx names.
+
+8
+00:00:55.550 --> 00:01:04.017
+Row 1 sends both its ones to column 1. They land on one cell and add up to 2.
+
+9
+00:01:04.017 --> 00:01:11.250
+And that is gather's gradient. Its backward pass is this exact scatter_add.
+
+10
+00:01:11.250 --> 00:01:18.450
+A common belief: picking columns with a list is a view, just like a slice.
+
+11
+00:01:18.450 --> 00:01:24.317
+It isn't. Indexing with a list or tensor of indices copies into new memory.
+
+12
+00:01:24.317 --> 00:01:31.867
+Writing into v leaves x alone. To write through, use index_put_ or scatter_.
+
+13
+00:01:31.867 --> 00:01:38.067
+Edge case: plain scatter, repeated index. Row 1 sends 7 and 8 to one cell.
+
+14
+00:01:38.067 --> 00:01:44.300
+Only one survives; 7 is lost. Which one wins is not guaranteed.
+
+15
+00:01:44.300 --> 00:01:50.533
+When indices repeat, say what to do: scatter_add, or scatter_reduce with amax.
+
+16
+00:01:50.533 --> 00:01:58.733
+A boolean mask picks every True cell and returns them as a flat 1-D copy.
+
+17
+00:01:58.733 --> 00:02:04.967
+In deep learning: cross-entropy needs each example's score for its true class.
+
+18
+00:02:04.967 --> 00:02:10.200
+gather picks one log-probability per row. That is the loss PyTorch computes.
+
+19
+00:02:10.200 --> 00:02:18.933
+And in backward, the gradient goes only to those cells: a scatter.
+
+20
+00:02:18.933 --> 00:02:24.850
+Pull by index, push by index: two sides of one map.

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.917
+ReLU, leaky ReLU and clipping are all built from these pieces.
+
+2
+00:00:08.917 --> 00:00:14.833
+Two candidate curves: a = x and b = 0.1 x.
+
+3
+00:00:14.833 --> 00:00:23.667
+The mask x > 0: False on the left, True on the right. One boolean per x.
+
+4
+00:00:23.667 --> 00:00:29.533
+where takes a where the mask is True, and b where it is False.
+
+5
+00:00:29.533 --> 00:00:36.767
+The result is one curve, built from two pieces: a leaky ReLU.
+
+6
+00:00:36.767 --> 00:00:43.183
+Now y = x, and two rails at -1 and 1.
+
+7
+00:00:43.183 --> 00:00:50.050
+clamp(x, -1, 1) holds x between the rails: outside, it is flattened onto them.
+
+8
+00:00:50.050 --> 00:00:55.600
+Its gradient: 1 between the rails, 0 outside. Flattened values pass nothing back.
+
+9
+00:00:55.600 --> 00:01:01.867
+ReLU is clamp with only a floor: clamp(x, min=0).
+
+10
+00:01:01.867 --> 00:01:09.067
+A common belief: where only runs the branch it picks, so sqrt(-1) is never touched.
+
+11
+00:01:09.067 --> 00:01:13.333
+But the gradient at x = -1 is nan.
+
+12
+00:01:13.333 --> 00:01:20.850
+Both branches run for every element. sqrt(-1) is nan, and nan times 0 is still nan.
+
+13
+00:01:20.850 --> 00:01:28.083
+The fix: make the input safe before the risky function, then choose.
+
+14
+00:01:28.083 --> 00:01:35.600
+Edge case: floats rarely land exactly. 0.1 + 0.2 is not 0.3, so == says False.
+
+15
+00:01:35.600 --> 00:01:42.150
+isclose allows a tolerance. It scales with the second argument, so order matters.
+
+16
+00:01:42.150 --> 00:01:49.067
+And a mask is booleans: no gradient flows through a comparison.
+
+17
+00:01:49.067 --> 00:01:55.933
+In deep learning: leaky ReLU is exactly our where, and ReLU is a clamp.
+
+18
+00:01:55.933 --> 00:02:02.450
+PPO clamps how far a new policy may move from the old one in one update.
+
+19
+00:02:02.450 --> 00:02:11.183
+Outside the rails the gradient is 0, so the update stops pushing.
+
+20
+00:02:11.183 --> 00:02:17.100
+Choose with a mask, hold with rails, and watch both branches.

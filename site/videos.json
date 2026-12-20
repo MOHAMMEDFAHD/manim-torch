@@ -1,3 +1,185 @@
 {
-  "videos": []
+  "base_url": "https://YOUR-DOMAIN.cloudfront.net/",
+  "videos": [
+    {
+      "id": "t01-tensor",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.01",
+      "src": "manim-torch/t01-tensor.mp4",
+      "duration": 193,
+      "captions": "t01-tensor.vtt"
+    },
+    {
+      "id": "t02-creation",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.02",
+      "src": "manim-torch/t02-creation.mp4",
+      "duration": 341,
+      "captions": "t02-creation.vtt"
+    },
+    {
+      "id": "t03-shape",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.03",
+      "src": "manim-torch/t03-shape.mp4",
+      "duration": 158,
+      "captions": "t03-shape.vtt"
+    },
+    {
+      "id": "t04-strides",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.04",
+      "src": "manim-torch/t04-strides.mp4",
+      "duration": 216,
+      "captions": "t04-strides.vtt"
+    },
+    {
+      "id": "t05-views",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.05",
+      "src": "manim-torch/t05-views.mp4",
+      "duration": 199,
+      "captions": "t05-views.vtt"
+    },
+    {
+      "id": "t06-slicing",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.06",
+      "src": "manim-torch/t06-slicing.mp4",
+      "duration": 152,
+      "captions": "t06-slicing.vtt"
+    },
+    {
+      "id": "t07-gather",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.07",
+      "src": "manim-torch/t07-gather.mp4",
+      "duration": 145,
+      "captions": "t07-gather.vtt"
+    },
+    {
+      "id": "t08-broadcasting",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.08",
+      "src": "manim-torch/t08-broadcasting.mp4",
+      "duration": 219,
+      "captions": "t08-broadcasting.vtt"
+    },
+    {
+      "id": "t09-cat-stack",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.09",
+      "src": "manim-torch/t09-cat-stack.mp4",
+      "duration": 157,
+      "captions": "t09-cat-stack.vtt"
+    },
+    {
+      "id": "t10-elementwise",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.10",
+      "src": "manim-torch/t10-elementwise.mp4",
+      "duration": 154,
+      "captions": "t10-elementwise.vtt"
+    },
+    {
+      "id": "t11-reductions",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.11",
+      "src": "manim-torch/t11-reductions.mp4",
+      "duration": 205,
+      "captions": "t11-reductions.vtt"
+    },
+    {
+      "id": "t12-scans",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.12",
+      "src": "manim-torch/t12-scans.mp4",
+      "duration": 149,
+      "captions": "t12-scans.vtt"
+    },
+    {
+      "id": "t13-sort",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.13",
+      "src": "manim-torch/t13-sort.mp4",
+      "duration": 143,
+      "captions": "t13-sort.vtt"
+    },
+    {
+      "id": "t14-where",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.14",
+      "src": "manim-torch/t14-where.mp4",
+      "duration": 137,
+      "captions": "t14-where.vtt"
+    },
+    {
+      "id": "t15-unfold",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.15",
+      "src": "manim-torch/t15-unfold.mp4",
+      "duration": 389,
+      "captions": "t15-unfold.vtt"
+    },
+    {
+      "id": "t16-histogram",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.16",
+      "src": "manim-torch/t16-histogram.mp4",
+      "duration": 380,
+      "captions": "t16-histogram.vtt"
+    },
+    {
+      "id": "t17-dtypes",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "T.17",
+      "src": "manim-torch/t17-dtypes.mp4",
+      "duration": 354,
+      "captions": "t17-dtypes.vtt"
+    },
+    {
+      "id": "l01-dot-product",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "L.01",
+      "src": "manim-torch/l01-dot-product.mp4",
+      "duration": 203,
+      "captions": "l01-dot-product.vtt"
+    },
+    {
+      "id": "l02-outer",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "L.02",
+      "src": "manim-torch/l02-outer.mp4",
+      "duration": 369,
+      "captions": "l02-outer.vtt"
+    },
+    {
+      "id": "l03-linear-map",
+      "package": "manim-torch",
+      "published": "2026-12-20",
+      "film": "L.03",
+      "src": "manim-torch/l03-linear-map.mp4",
+      "duration": 196,
+      "captions": "l03-linear-map.vtt"
+    }
+  ]
 }

@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.867
+Before you train on data, you look at its shape. A histogram is how.
+
+2
+00:00:06.867 --> 00:00:14.100
+We will count samples by hand, then check every count against PyTorch.
+
+3
+00:00:14.100 --> 00:00:21.367
+Here are twelve samples, numbers between 0 and 4.
+
+4
+00:00:21.367 --> 00:00:26.917
+They land on the number line where their values are. Some crowd together.
+
+5
+00:00:26.917 --> 00:00:32.517
+A histogram turns that crowding into numbers you can compare.
+
+6
+00:00:32.517 --> 00:00:42.667
+Ask for 4 bins from 0 to 4. PyTorch puts the edges at 0, 1, 2, 3, 4.
+
+7
+00:00:42.667 --> 00:00:51.717
+Each sample drops into the bucket it falls in. Now count the stacks.
+
+8
+00:00:51.717 --> 00:00:57.317
+The bars grow to the counts: 2, 4, 4, 2.
+
+9
+00:00:57.317 --> 00:01:03.183
+Check one by hand. Bin [1, 2) holds 1.1, 1.2, 1.6, 1.9: 4 samples.
+
+10
+00:01:03.183 --> 00:01:09.783
+All the counts add up to 12, every sample once.
+
+11
+00:01:09.783 --> 00:01:18.900
+Edge case: 2.0 sits exactly on an edge. It goes right, into [2, 3). A bin keeps its left edge only.
+
+12
+00:01:18.900 --> 00:01:30.933
+But 4.0 is on the last edge, and it is still counted. The last bin keeps both ends, so the top of the range is not lost.
+
+13
+00:01:30.933 --> 00:01:37.800
+Now turn on density=True. Each count is divided by N times the bin width.
+
+14
+00:01:37.800 --> 00:01:44.317
+Here N is 12 and each bin is 1 wide: 2 becomes 0.167, 4 becomes 0.333.
+
+15
+00:01:44.317 --> 00:01:54.433
+The shape doesn't change at all. Only the scale on the side does, so histograms of different sizes can be compared.
+
+16
+00:01:54.433 --> 00:02:01.667
+And the bars' total area is exactly 1, like a probability density.
+
+17
+00:02:01.667 --> 00:02:08.717
+A common belief: with density on, the bar heights add up to 1.
+
+18
+00:02:08.717 --> 00:02:14.950
+Try it with 8 bins, each half as wide. Same twelve samples.
+
+19
+00:02:14.950 --> 00:02:19.900
+The heights add up to 2, not 1.
+
+20
+00:02:19.900 --> 00:02:26.733
+Multiply each height by the width, 0.5, and the total is 1. Density means area, not height.
+
+21
+00:02:26.733 --> 00:02:33.967
+Narrow bins make tall bars. A density can be bigger than 1.
+
+22
+00:02:33.967 --> 00:02:41.067
+Now 1000 samples from a standard normal, in 16 bins.
+
+23
+00:02:41.067 --> 00:02:49.267
+Because density is an area, the bars can sit next to a real density curve.
+
+24
+00:02:49.267 --> 00:02:54.500
+The bell curve of the normal distribution. The bars follow it closely.
+
+25
+00:02:54.500 --> 00:03:02.700
+Total area of the bars: 1. With more samples, the bars hug the curve tighter.
+
+26
+00:03:02.700 --> 00:03:11.133
+Edge case: add a sample at 5, outside the range. There are now 13 samples, but the counts still add to 12.
+
+27
+00:03:11.133 --> 00:03:17.367
+Samples outside the range are dropped without a word. Check the total.
+
+28
+00:03:17.367 --> 00:03:24.233
+histc is the older function. Given the same range, it gives the same counts.
+
+29
+00:03:24.233 --> 00:03:33.350
+Without min and max it uses the data's own smallest and largest values, so the bins move: 0.3 to 4.0 here.
+
+30
+00:03:33.350 --> 00:03:39.950
+And counts are whole numbers. No gradient flows through them.
+
+31
+00:03:39.950 --> 00:03:45.867
+When the samples are whole numbers, like class labels, use bincount.
+
+32
+00:03:45.867 --> 00:03:54.667
+One bin per integer, from 0 to the largest: [1, 2, 0, 3]. Bin k counts how often k appears.
+
+33
+00:03:54.667 --> 00:04:02.183
+No label is 2, and the bin is still there, with a 0. Positions mean labels.
+
+34
+00:04:02.183 --> 00:04:12.300
+If the data might not reach the last class, pass minlength. Now there are 5 bins: [1, 2, 0, 3, 0].
+
+35
+00:04:12.300 --> 00:04:20.767
+With weights, each sample adds its weight instead of 1. Label 3 appears three times with weight 2: 6.
+
+36
+00:04:20.767 --> 00:04:28.317
+bincount needs whole numbers that are not negative. A -1 is an error.
+
+37
+00:04:28.317 --> 00:04:35.183
+For values that are not small integers, like token ids, unique does the counting.
+
+38
+00:04:35.183 --> 00:04:43.017
+It returns the distinct values, sorted: [1, 2, 3], and how often each appears: [2, 1, 3].
+
+39
+00:04:43.017 --> 00:04:50.533
+inverse says where each token went: tokens[0] is 3, which is values[2]. values[inverse] gives tokens back.
+
+40
+00:04:50.533 --> 00:04:58.650
+unique_consecutive is different. It only merges runs that sit next to each other, so 3 shows up twice: [3, 1, 3].
+
+41
+00:04:58.650 --> 00:05:06.200
+Use it for runs in a sequence. Use unique when you want totals.
+
+42
+00:05:06.200 --> 00:05:11.750
+Sometimes you want each sample's bin number, not the counts. That is bucketize.
+
+43
+00:05:11.750 --> 00:05:18.300
+It finds the bin by binary search over the sorted boundaries, like searchsorted.
+
+44
+00:05:18.300 --> 00:05:26.767
+Put in 2.0, exactly on a boundary. By default it lands in bin 1: the bin to the left.
+
+45
+00:05:26.767 --> 00:05:35.883
+With right=True it lands in bin 2, the way histogram counts it. Mixing the two puts edge samples in different bins.
+
+46
+00:05:35.883 --> 00:05:43.117
+searchsorted is the same search, with the arguments the other way round.
+
+47
+00:05:43.117 --> 00:05:49.317
+In deep learning: a dataset with 10 labels, where class 2 shows up only once.
+
+48
+00:05:49.317 --> 00:05:56.517
+A model can ignore class 2 and still be right 90 percent of the time.
+
+49
+00:05:56.517 --> 00:06:04.667
+bincount gives the counts. Divide to get weights: rare class 2 gets 3.33, common class 0 gets 0.556.
+
+50
+00:06:04.667 --> 00:06:14.683
+Pass them to the loss, and a mistake on class 2 costs six times as much.
+
+51
+00:06:14.683 --> 00:06:19.633
+Count first, then decide what your data needs.

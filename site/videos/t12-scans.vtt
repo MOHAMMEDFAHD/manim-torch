@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.633
+cumsum, cumprod, cummax: one loop, many operations.
+
+2
+00:00:06.633 --> 00:00:11.900
+Eight numbers, as bars.
+
+3
+00:00:11.900 --> 00:00:18.367
+The running total starts with the first value, 3.
+
+4
+00:00:18.367 --> 00:00:32.583
+Each next bar is the last total plus one more input: 3 + 1 = 4.
+
+5
+00:00:32.583 --> 00:00:37.850
+The last bar is the sum of everything: 31.
+
+6
+00:00:37.850 --> 00:00:43.450
+diff goes back: each total minus the one before it.
+
+7
+00:00:43.450 --> 00:00:50.000
+A common belief: diff undoes cumsum. Count the values: there are only 7.
+
+8
+00:00:50.000 --> 00:00:56.550
+The first input, 3, has no total before it, so diff drops it.
+
+9
+00:00:56.550 --> 00:01:04.417
+Put a 0 in front with prepend, and diff gives all eight inputs back.
+
+10
+00:01:04.417 --> 00:01:12.133
+A GPU doesn't add left to right. It can scan in rounds, all positions at once.
+
+11
+00:01:12.133 --> 00:01:18.333
+Round 1: every position adds the value 1 place back.
+
+12
+00:01:18.333 --> 00:01:24.533
+Round 2: every position adds the value 2 places back.
+
+13
+00:01:24.533 --> 00:01:30.533
+Round 3: every position adds the value 4 places back.
+
+14
+00:01:30.533 --> 00:01:37.767
+After 3 rounds, the same running totals: log2(8) rounds, not 8 steps.
+
+15
+00:01:37.767 --> 00:01:44.633
+Other scans keep other running results: the largest so far, or a running product.
+
+16
+00:01:44.633 --> 00:01:51.183
+Edge case: a running log-sum-exp done by hand. exp(1000) is inf in float32.
+
+17
+00:01:51.183 --> 00:01:57.783
+logcumsumexp subtracts the largest value first, so it never overflows.
+
+18
+00:01:57.783 --> 00:02:03.650
+In deep learning: nucleus sampling picks the next token from the likely ones only.
+
+19
+00:02:03.650 --> 00:02:09.250
+Sort the probabilities, then take their running total with cumsum.
+
+20
+00:02:09.250 --> 00:02:14.800
+Keep tokens until the total passes 0.9. Here 4 tokens make the cut.
+
+21
+00:02:14.800 --> 00:02:23.217
+Diffusion models use cumprod the same way, for their noise schedule.
+
+22
+00:02:23.217 --> 00:02:29.133
+Keep a running result, and know how to take it back.
