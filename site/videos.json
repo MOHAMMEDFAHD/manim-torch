@@ -1,5 +1,5 @@
 {
-  "base_url": "https://YOUR-DOMAIN.cloudfront.net/",
+  "base_url": "https://programmingoceanacademy.s3.ap-southeast-1.amazonaws.com/deepmanim/",
   "videos": [
     {
       "id": "t01-tensor",
