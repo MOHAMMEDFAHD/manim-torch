@@ -43,20 +43,35 @@ its own page at `/gallery/<id>`. The video files are **not** in this repository 
 are **not** uploaded by the deploy: they are hosted on AWS (or any https host) and
 `site/videos.json` only points to them. That keeps the repository and every deploy small.
 
-Add a film by adding one entry to `site/videos.json`:
+The quickest way to list rendered films is the helper script. Point it at a folder
+laid out the way `scripts/build_web.py` writes it (`<film_file>/video.mp4` and
+`captions.vtt` in each sub-folder):
+
+```bash
+python scripts/add_long_videos.py C:/Users/me/Documents/deepmanim-videos \
+    --base-url https://d1234abcd.cloudfront.net/
+```
+
+For every film it reads the length from the `.mp4` file (no ffmpeg needed), copies the
+captions to `site/videos/<id>.vtt` and adds or updates the entry in `site/videos.json`.
+It does not upload anything: upload the videos as `<package>/<id>.mp4` under the
+base address, where `<id>` is the folder name with `_` turned into `-`
+(`t04_strides` gives `t04-strides.mp4`). Run it again after re-rendering: existing
+entries keep their date, title and summary.
+
+The file it writes looks like this, and can also be edited by hand:
 
 ```json
 {
+  "base_url": "https://d1234abcd.cloudfront.net/",
   "videos": [
     {
       "id": "t04-strides",
       "package": "manim-torch",
-      "film": "T.04",
-      "title": "Strides: how a tensor sits in memory",
-      "summary": "The full film: one row of memory, read as a matrix, then transposed without moving a byte.",
-      "src": "https://videos.deepmanim.org/manim-torch/t04_strides.mp4",
-      "duration": 372,
       "published": "2026-12-20",
+      "film": "T.04",
+      "src": "manim-torch/t04-strides.mp4",
+      "duration": 372,
       "captions": "t04-strides.vtt"
     }
   ]
@@ -65,13 +80,14 @@ Add a film by adding one entry to `site/videos.json`:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
+| `base_url` | if any `src` is a path | The https address the videos are served from, ending in `/` (CloudFront, or later `https://videos.deepmanim.org/`). Changing it moves every video at once. |
 | `id` | yes | The page address, `/gallery/<id>`: lowercase words joined by `-`. Never change it once published. |
 | `package` | yes | `manim-torch`, `ml-manim` or `dl-manim` |
-| `title`, `summary` | yes | Shown on the card and the page, and used by search engines |
-| `src` | yes | https address of the `.mp4` (H.264, `-movflags +faststart`) or `.webm` file |
+| `src` | yes | A path below `base_url` (`manim-torch/t04-strides.mp4`) or a full https address of the `.mp4` (H.264, `-movflags +faststart`) or `.webm` |
 | `duration` | yes | Length in whole seconds |
 | `published` | yes | `YYYY-MM-DD` |
-| `film` | no | The concept id of the short film it completes (for example `T.04`). Links the two pages and reuses the film's poster and preview. |
+| `film` | no | The concept id of the short film it completes (for example `T.04`). Links the two pages and reuses the film's poster, preview, title and summary. |
+| `title`, `summary` | if no `film` | Shown on the card and the page, and used by search engines. Set them to override the film's own. |
 | `poster` | if no `film` | A file name in `site/videos/` or an https address |
 | `captions` | no, but recommended | A `.vtt` file name in `site/videos/` (best: no CORS needed) or an https address |
 | `width`, `height` | no | Default 1920 x 1080 |
@@ -81,18 +97,17 @@ so a broken entry never goes live. Each video page gets `VideoObject` structured
 Open Graph video tags, a video sitemap entry, a line in `llms.txt` and an IndexNow ping.
 A film page whose concept has a long video shows a "Watch the full film" button.
 
-`scripts/build_web.py --quality h --only <film_id>` writes `video.mp4` and
-`captions.vtt` for a manim-torch film: upload the video to AWS, and commit the
-captions to `site/videos/<id>.vtt`.
-
 ### AWS setup (once)
 
-1. An S3 bucket, private (Block Public Access on), for example `deepmanim-videos`.
-2. A CloudFront distribution in front of it with Origin Access Control, HTTPS only,
+1. A private S3 bucket (Block Public Access on). The current setup uses the folder
+   `deepmanim/` in the `programmingoceanacademy` bucket (ap-southeast-1), with one
+   sub-folder per package: `deepmanim/manim-torch/`, later `ml-manim/` and `dl-manim/`.
+2. A CloudFront distribution in front of it with **origin path `/deepmanim`**, so it
+   can reach nothing else in the bucket, Origin Access Control, HTTPS only,
    and optionally a custom domain such as `videos.deepmanim.org` (certificate in ACM,
    us-east-1, and a CNAME at the DNS host).
 3. Upload each video with `Content-Type: video/mp4` and a long cache, for example
-   `aws s3 cp film.mp4 s3://deepmanim-videos/manim-torch/ --content-type video/mp4 --cache-control "public, max-age=31536000, immutable"`.
+   `aws s3 cp t04-strides.mp4 s3://programmingoceanacademy/deepmanim/manim-torch/ --content-type video/mp4 --cache-control "public, max-age=31536000, immutable"`.
    Give a changed video a new file name instead of overwriting it.
 4. Only if captions are hosted on AWS too: add a CORS rule on the bucket allowing
    `GET` from `https://deepmanim.org`, and forward the `Origin` header in CloudFront.

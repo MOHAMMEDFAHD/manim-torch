@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.233
+The dot product multiplies matching parts and adds them into one number.
+
+2
+00:00:06.233 --> 00:00:12.100
+The outer product does the opposite: it multiplies every pair and keeps them all.
+
+3
+00:00:12.100 --> 00:00:20.300
+It is the smallest matrix there is, and it shows up all over deep learning.
+
+4
+00:00:20.300 --> 00:00:27.500
+a has 3 numbers, standing as a column. b has 4, lying as a row.
+
+5
+00:00:27.500 --> 00:00:35.400
+Between them, an empty grid: 3 rows by 4 columns, one cell for every pair.
+
+6
+00:00:35.400 --> 00:00:44.233
+Cell (0, 0) takes a[0] times b[0]: 1 times 2 is 2.
+
+7
+00:00:44.233 --> 00:00:50.433
+Along the first row, a[0] stays and b walks across.
+
+8
+00:00:50.433 --> 00:00:59.550
+Row 1 uses a[1] = 2. Look at cell (1, 2): 2 times -1 is -2.
+
+9
+00:00:59.550 --> 00:01:07.383
+Twelve products, no sums. The result has shape (3, 4): length of a by length of b.
+
+10
+00:01:07.383 --> 00:01:15.183
+Now read the rows. Row 0 is b itself, row 1 is twice b, row 2 is three times b.
+
+11
+00:01:15.183 --> 00:01:23.050
+Read the columns, and each one is a times a single number from b.
+
+12
+00:01:23.050 --> 00:01:29.600
+Twelve numbers, but only one direction of rows. PyTorch measures the rank: 1.
+
+13
+00:01:29.600 --> 00:01:40.350
+Edge cases: if a is all zeros, the rank drops to 0. Add a second outer product and it can rise to 2.
+
+14
+00:01:40.350 --> 00:01:48.500
+What does a rank-1 matrix do? Take a 2 by 2 one, and move some vectors with it.
+
+15
+00:01:48.500 --> 00:01:57.850
+P x is a times the number b dot x. So every answer is a multiple of a.
+
+16
+00:01:57.850 --> 00:02:09.917
+x = (2, 0): b dot x is 2, so it lands on 2 times a, at (2, 4).
+
+17
+00:02:09.917 --> 00:02:16.433
+Every vector lands on the yellow line through a. The whole plane is squashed onto it.
+
+18
+00:02:16.433 --> 00:02:26.233
+(1, 1) has b dot x = 0, so it lands at the origin. A rank-1 matrix loses a lot.
+
+19
+00:02:26.233 --> 00:02:32.783
+A common belief: a times b, with the star, gives the outer product.
+
+20
+00:02:32.783 --> 00:02:41.900
+It doesn't. The star multiplies matching positions, so a and b must have the same length. 3 and 4 don't match.
+
+21
+00:02:41.900 --> 00:02:49.733
+Stand a up as a column first. Broadcasting then stretches both into a 3 by 4 grid.
+
+22
+00:02:49.733 --> 00:02:56.283
+einsum and torch.outer give the same table. outer is the clearest to read.
+
+23
+00:02:56.283 --> 00:03:03.833
+Edge case: outer only takes vectors. Give it a matrix and it refuses.
+
+24
+00:03:03.833 --> 00:03:10.067
+Outer products also build every matrix product. Here is M times N.
+
+25
+00:03:10.067 --> 00:03:18.533
+Take column 0 of M and row 0 of N: their outer product. Then column 1 and row 1.
+
+26
+00:03:18.533 --> 00:03:27.283
+Add them up. Top left: 5 + 14 = 19, the same as row 0 of M dotted with column 0 of N.
+
+27
+00:03:27.283 --> 00:03:36.433
+So a matrix product is a sum of rank-1 pieces, one per inner index. L.15 runs this backwards.
+
+28
+00:03:36.433 --> 00:03:44.267
+In deep learning: a linear layer, y = W x, with a squared-error loss, for one example.
+
+29
+00:03:44.267 --> 00:03:51.133
+Backward needs the error at the output, y minus target, and the input x.
+
+30
+00:03:51.133 --> 00:03:58.967
+Here is W.grad from autograd. Look at its rows: each one is x, scaled by one error.
+
+31
+00:03:58.967 --> 00:04:07.400
+It is exactly the outer product of the error and the input. For one example, the weight gradient always has rank 1.
+
+32
+00:04:07.400 --> 00:04:16.233
+A batch adds one such outer product per example. That is the gradient of every dense layer.
+
+33
+00:04:16.233 --> 00:04:24.700
+That rank-1 shape saves memory. Changing every weight of a 4096 by 4096 layer takes almost 17 million numbers.
+
+34
+00:04:24.700 --> 00:04:31.250
+An outer product u vᵀ changes all of them with just 8,192 numbers.
+
+35
+00:04:31.250 --> 00:04:40.083
+LoRA fine-tunes large models this way: a sum of 8 outer products, 65,536 numbers, about 0.4 percent.
+
+36
+00:04:40.083 --> 00:04:46.633
+Now one level up: the Kronecker product of two matrices, A and B.
+
+37
+00:04:46.633 --> 00:04:54.850
+Instead of numbers times numbers, it multiplies each number of A by the whole of B.
+
+38
+00:04:54.850 --> 00:05:01.467
+A[0, 0] = 1 opens into a block: 1 times B.
+
+39
+00:05:01.467 --> 00:05:07.767
+A[0, 1] = 2: the next block is twice B.
+
+40
+00:05:07.767 --> 00:05:13.417
+A[1, 0] = 0: a block of zeros.
+
+41
+00:05:13.417 --> 00:05:21.283
+And A[1, 1] = -1: B with its signs flipped. Four cells, four blocks.
+
+42
+00:05:21.283 --> 00:05:28.800
+The shape multiplies: an m by n with a p by q gives mp by nq.
+
+43
+00:05:28.800 --> 00:05:36.633
+The identity with a block of ones gives a block diagonal: copies of B along the diagonal.
+
+44
+00:05:36.633 --> 00:05:43.183
+For two vectors, kron is the outer product laid out in one line.
+
+45
+00:05:43.183 --> 00:05:52.933
+And kron keeps products apart: multiply two Kronecker products and the A side and B side multiply on their own. Checked in float64.
+
+46
+00:05:52.933 --> 00:06:03.900
+Edge case: sizes explode. Two 100 by 100 matrices give 100,000,000 numbers, 400 megabytes. Often you never build it.
+
+47
+00:06:03.900 --> 00:06:08.850
+Every pair, multiplied and kept: the outer product.

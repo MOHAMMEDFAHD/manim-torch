@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:10.867
+This film builds one, a dimension at a time, and reads it with PyTorch.
+
+2
+00:00:10.867 --> 00:00:19.067
+Rank 0 is a single number. It has no dimensions, so its shape is ().
+
+3
+00:00:19.067 --> 00:00:26.517
+No index needed: s.item() reads the one number.
+
+4
+00:00:26.517 --> 00:00:34.717
+Rank 1 lines numbers up in a row. One dimension, dim 0, of size 3.
+
+5
+00:00:34.717 --> 00:00:42.817
+One index picks one element: v[2] is the third number.
+
+6
+00:00:42.817 --> 00:00:51.017
+Rank 2 stacks rows into a table. dim 0 counts rows, dim 1 counts columns.
+
+7
+00:00:51.017 --> 00:01:00.067
+Two indices: M[1, 2] is row 1, column 2. Counting starts at 0.
+
+8
+00:01:00.067 --> 00:01:05.983
+Rank 3 stacks tables into layers. dim 0 picks the layer.
+
+9
+00:01:05.983 --> 00:01:13.717
+Only the front layer's numbers show. Lay the layers side by side.
+
+10
+00:01:13.717 --> 00:01:22.950
+Three indices: C[1, 2, 3] is layer 1, row 2, column 3.
+
+11
+00:01:22.950 --> 00:01:29.150
+For C that is 2 × 3 × 4 = 24 numbers, as numel said.
+
+12
+00:01:29.150 --> 00:01:37.383
+For a scalar the product has no factors, so numel is 1.
+
+13
+00:01:37.383 --> 00:01:43.617
+A dimension can have size 0. Then there is nothing to draw.
+
+14
+00:01:43.617 --> 00:01:52.483
+numel is 0, yet the shape still remembers the 5 and ndim is 2.
+
+15
+00:01:52.483 --> 00:01:59.683
+Rank 4 is where deep learning lives. A batch of images is a rank-4 tensor.
+
+16
+00:01:59.683 --> 00:02:06.200
+Each block is one image: 3 colour channels, each a 4 × 4 grid of pixels.
+
+17
+00:02:06.200 --> 00:02:12.433
+This is a layout of four dimensions, not a picture of them.
+
+18
+00:02:12.433 --> 00:02:17.667
+A real batch often has shape (8, 3, 32, 32): 24576 numbers.
+
+19
+00:02:17.667 --> 00:02:24.900
+nn.Conv2d, the image layer, expects exactly this (N, C, H, W) layout.
+
+20
+00:02:24.900 --> 00:02:30.500
+If you learned tensors in physics, note the different meaning.
+
+21
+00:02:30.500 --> 00:02:39.733
+Here rank means ndim: the number of indices, not a physics rank.
+
+22
+00:02:39.733 --> 00:02:44.967
+Every element shares one dtype. Python floats give float32, ints give int64.
+
+23
+00:02:44.967 --> 00:02:52.167
+The cell colour shows the dtype: blue for float, green for int, purple for bool.
+
+24
+00:02:52.167 --> 00:03:00.033
+Mix an int and a float and PyTorch picks one dtype for both: float32.
+
+25
+00:03:00.033 --> 00:03:06.550
+Every element also lives on one device, here cpu. Moving a tensor moves all of it.
+
+26
+00:03:06.550 --> 00:03:13.417
+A grid, its shape, one dtype, one device. Every later film builds on this.

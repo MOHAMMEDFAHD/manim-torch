@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.267
+Follow two arrows, and every other vector follows them.
+
+2
+00:00:07.267 --> 00:00:13.500
+Two arrows: î is one step right, ĵ is one step up.
+
+3
+00:00:13.500 --> 00:00:23.300
+A's first column, (2, 0), is where î will land. Its second column, (1, 1), is where ĵ will land.
+
+4
+00:00:23.300 --> 00:00:31.900
+Take x = (1, 1), which is 1·î + 1·ĵ.
+
+5
+00:00:31.900 --> 00:00:37.767
+Apply A. Grid lines stay straight, parallel and evenly spaced. The origin stays put.
+
+6
+00:00:37.767 --> 00:00:45.967
+î landed on (2, 0) and ĵ on (1, 1), the two columns of A.
+
+7
+00:00:45.967 --> 00:00:57.800
+So x lands on 1·(2, 0) + 1·(1, 1) = (3, 1). That is A @ x.
+
+8
+00:00:57.800 --> 00:01:03.667
+That is what 'linear' means: mix vectors first or map them first, same answer.
+
+9
+00:01:03.667 --> 00:01:13.900
+For x and z = (-1, 2): both sides give (6, 8).
+
+10
+00:01:13.900 --> 00:01:22.500
+First turn the plane a quarter turn: call that B.
+
+11
+00:01:22.500 --> 00:01:29.367
+Then apply A. Now î sits at (1, 1) and ĵ at (-2, 0).
+
+12
+00:01:29.367 --> 00:01:36.567
+Those are the columns of the single matrix A @ B. Two moves, one matrix.
+
+13
+00:01:36.567 --> 00:01:42.117
+B @ A is a different matrix: the order of the moves matters.
+
+14
+00:01:42.117 --> 00:01:47.667
+Two nn.Linear layers with nothing between them collapse into one matrix like this.
+
+15
+00:01:47.667 --> 00:02:04.400
+That is why networks put an activation, such as ReLU, between layers.
+
+16
+00:02:04.400 --> 00:02:11.233
+nn.Linear adds a bias after A. Zero no longer stays at zero: it goes to (1, -0.5).
+
+17
+00:02:11.233 --> 00:02:22.433
+A map that moves the origin is not linear. With a bias, nn.Linear is affine.
+
+18
+00:02:22.433 --> 00:02:34.667
+A rotation by 90 degrees. det = 1: areas stay the same.
+
+19
+00:02:34.667 --> 00:02:49.133
+Scaling: 1.5 along x and 0.5 along y. det = 0.75, so every area becomes 0.75 of its size.
+
+20
+00:02:49.133 --> 00:02:55.000
+Here both columns lie on one line, so the whole plane collapses onto it.
+
+21
+00:02:55.000 --> 00:03:00.233
+The rank is 1 and det = 0: no area is left.
+
+22
+00:03:00.233 --> 00:03:08.700
+î and ĵ both land on (1, 0.5). Two arrows became one point, so no matrix can undo this.
+
+23
+00:03:08.700 --> 00:03:16.217
+In code: A @ x is the columns of A, weighted by x and added up.

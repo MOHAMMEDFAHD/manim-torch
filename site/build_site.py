@@ -847,8 +847,23 @@ def load_videos():
     data = json.loads(VIDEO_MANIFEST.read_text())
     films = {c["id"]: c for c in FILMS}
     out, errors, seen = [], [], set()
-    for n, v in enumerate(data.get("videos", []), 1):
+    # base_url: where the videos live, for example a CloudFront address. Entries then
+    # give src as a path below it ("manim-torch/t04-strides.mp4").
+    base = (data.get("base_url") or "").strip()
+    if base and not re.match(r"^https://[^\s\"'<>]+/$", base):
+        errors.append("site/videos.json: base_url must be an https address ending in /")
+    for n, raw in enumerate(data.get("videos", []), 1):
+        v = dict(raw)
         where = f"site/videos.json, video {n} ({v.get('id', '?')})"
+        if v.get("src") and not v["src"].startswith("https://"):
+            if not base:
+                errors.append(f"{where}: src is a path, so base_url must be set")
+            v["src"] = base + v["src"].lstrip("/")
+        # A long version of a released film may reuse the film's title and summary.
+        c = films.get(v.get("film"))
+        if c:
+            v.setdefault("title", c["film"]["title"])
+            v.setdefault("summary", c["film"]["summary"])
         missing = [k for k in ("id", "package", "title", "summary", "src", "duration", "published") if not v.get(k)]
         if missing:
             errors.append(f"{where}: missing {', '.join(missing)}")
@@ -876,7 +891,7 @@ def load_videos():
                 errors.append(f"{where}: {key} must be an https address or a file name in site/videos/ ending in {' '.join(exts)}")
         if not v.get("poster") and not v.get("film"):
             errors.append(f"{where}: give a poster, or a film whose poster can be used")
-        out.append(dict(v))
+        out.append(v)
     if errors:
         raise SystemExit("videos.json has problems:\n  " + "\n  ".join(errors))
     for v in out:

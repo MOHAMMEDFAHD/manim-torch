@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.550
+It happens in almost every line of a model, usually without being noticed.
+
+2
+00:00:08.550 --> 00:00:17.017
+Add a of shape (4, 1, 3) to b of shape (5, 1). Line them up from the right.
+
+3
+00:00:17.017 --> 00:00:25.217
+b has fewer dimensions, so it gets a 1 on the left: (1, 5, 1).
+
+4
+00:00:25.217 --> 00:00:32.383
+Dim 0: 4 and 1. The 1 in b stretches to match a: 4.
+
+5
+00:00:32.383 --> 00:00:39.550
+Dim 1: 1 and 5. The 1 in a stretches to match b: 5.
+
+6
+00:00:39.550 --> 00:00:45.717
+Dim 2: 3 and 1. The 1 in b stretches to match a: 3.
+
+7
+00:00:45.717 --> 00:00:50.950
+The result has shape (4, 5, 3). PyTorch agrees: (4, 5, 3).
+
+8
+00:00:50.950 --> 00:00:57.217
+In every dim, one side was 1 and stretched.
+
+9
+00:00:57.217 --> 00:01:03.417
+A batch of 4 outputs, shape (4, 3), plus a bias b of shape (3,).
+
+10
+00:01:03.417 --> 00:01:10.467
+This is what nn.Linear does when it adds its bias to every sample.
+
+11
+00:01:10.467 --> 00:01:19.800
+b's one row is repeated down to fill 4 rows. The faint rows are not new data.
+
+12
+00:01:19.800 --> 00:01:28.267
+Its strides are (0, 1): stride 0 down the rows, so all 12 cells read the same 3 numbers.
+
+13
+00:01:28.267 --> 00:01:36.467
+Each row of the result adds the same b. Nothing was copied to do it.
+
+14
+00:01:36.467 --> 00:01:42.700
+expand is what broadcasting uses: a stride-0 view of b's 3 numbers.
+
+15
+00:01:42.700 --> 00:01:48.967
+repeat really copies: 12 new numbers in new memory.
+
+16
+00:01:48.967 --> 00:01:55.883
+Going backward, each of the 4 rows gets its own gradient.
+
+17
+00:01:55.883 --> 00:02:03.350
+But b has only one row, so the 4 rows add up into it: b.grad is (4, 3, 4).
+
+18
+00:02:03.350 --> 00:02:11.583
+That is why a bias gradient is a sum over the batch.
+
+19
+00:02:11.583 --> 00:02:18.450
+Both sides can stretch at once. The column spreads right, the row spreads down.
+
+20
+00:02:18.450 --> 00:02:24.967
+col * row fills a 3 × 4 table: every column value times every row value.
+
+21
+00:02:24.967 --> 00:02:34.483
+That is an outer product. Pairwise distances use the same trick: x[:, None] - y[None, :].
+
+22
+00:02:34.483 --> 00:02:42.350
+Shapes (3,) and (4,): 3 and 4 differ, and neither is 1. PyTorch refuses.
+
+23
+00:02:42.350 --> 00:02:49.217
+In place, the left side must already have the result's shape. It cannot grow.
+
+24
+00:02:49.217 --> 00:02:56.767
+And you cannot write into an expanded view: 4 cells share each number.
+
+25
+00:02:56.767 --> 00:03:03.317
+A classic training bug. Predictions have shape (3,); targets loaded as (3, 1).
+
+26
+00:03:03.317 --> 00:03:10.517
+Lined up from the right, 3 meets 1 and stretches. Every pred meets every target.
+
+27
+00:03:10.517 --> 00:03:17.383
+The loss comes out 2.33 instead of 0.333. No error, and training goes wrong.
+
+28
+00:03:17.383 --> 00:03:24.933
+F.mse_loss gives the same wrong number. It only warns that the sizes differ.
+
+29
+00:03:24.933 --> 00:03:32.800
+Line up from the right, stretch the 1s, and remember: stride 0, no copies.
+
+30
+00:03:32.800 --> 00:03:39.033
+When a result is bigger than you expected, check the shapes first.

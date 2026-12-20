@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:11.050
+We compute it two ways, then strip out length, then leave the plane.
+
+2
+00:00:11.050 --> 00:00:18.250
+Two vectors in the plane. a points right; b points up and to the right.
+
+3
+00:00:18.250 --> 00:00:24.167
+Multiply matching parts and add them. That is the whole definition.
+
+4
+00:00:24.167 --> 00:00:29.517
+torch.dot agrees: 6.
+
+5
+00:00:29.517 --> 00:00:37.350
+Drop a line from b's tip onto a. The part of a it covers is b's shadow.
+
+6
+00:00:37.350 --> 00:00:43.900
+Length of a times the shadow gives the same number: the dot product.
+
+7
+00:00:43.900 --> 00:00:52.100
+The shadow is ‖b‖ cos θ, which gives the textbook form ‖a‖ ‖b‖ cos θ.
+
+8
+00:00:52.100 --> 00:00:58.967
+Now turn b and keep its length. PyTorch recomputes the dot product each frame.
+
+9
+00:00:58.967 --> 00:01:09.017
+At 45° the dot product is 6: positive: the shadow falls on a.
+
+10
+00:01:09.017 --> 00:01:13.283
+At 90° PyTorch gets 5.2e-16: zero, up to rounding.
+
+11
+00:01:13.283 --> 00:01:23.983
+cos 90° can't be stored exactly in floating point, so a tiny bit is left.
+
+12
+00:01:23.983 --> 00:01:32.217
+At 135° the dot product is -6: negative: the shadow points back.
+
+13
+00:01:32.217 --> 00:01:41.450
+Arrows at right angles are called orthogonal. Their dot product is 0.
+
+14
+00:01:41.450 --> 00:01:46.367
+Make b 1.5 times longer. The dot product grows to 9.
+
+15
+00:01:46.367 --> 00:01:52.917
+Same direction, bigger number. So a big dot product does not mean 'alike'.
+
+16
+00:01:52.917 --> 00:02:00.833
+Cosine similarity divides by both lengths. It keeps only the angle.
+
+17
+00:02:00.833 --> 00:02:07.700
+Shrink both arrows to length 1. Their dot product is now the cosine itself.
+
+18
+00:02:07.700 --> 00:02:13.567
+A zero vector has no direction. Dividing by its length by hand gives nan.
+
+19
+00:02:13.567 --> 00:02:21.800
+cosine_similarity guards the division with a tiny eps, so it returns 0.
+
+20
+00:02:21.800 --> 00:02:28.667
+In attention, a query q is compared with every key by a dot product.
+
+21
+00:02:28.667 --> 00:02:35.533
+keys @ q does all three dot products at once: one score per key.
+
+22
+00:02:35.533 --> 00:02:44.733
+softmax turns scores into weights. The key that agrees most gets 0.909 of the attention.
+
+23
+00:02:44.733 --> 00:02:52.600
+In 3-D there is a second product. It returns a vector, not a number.
+
+24
+00:02:52.600 --> 00:03:00.117
+a × b stands straight up off the plane of a and b: [0, 0, 4].
+
+25
+00:03:00.117 --> 00:03:07.317
+Its length, 4, is the area of the parallelogram: ‖a‖ ‖b‖ sin θ = 4.
+
+26
+00:03:07.317 --> 00:03:17.650
+Swap the order and it points down. Curl your right hand from a to b: thumb up.
+
+27
+00:03:17.650 --> 00:03:22.917
+Attention, similarity search and losses all start from these.

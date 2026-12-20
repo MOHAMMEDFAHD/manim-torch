@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.517
+Every tensor has a dtype: how each number is stored, and how many bits it gets.
+
+2
+00:00:07.517 --> 00:00:13.383
+When two dtypes meet, the result needs one. This film is about who wins.
+
+3
+00:00:13.383 --> 00:00:20.617
+Get it wrong and numbers overflow, round or vanish, without an error.
+
+4
+00:00:20.617 --> 00:00:28.250
+Four families of dtypes, from left to right: bool, integer, floating, complex.
+
+5
+00:00:28.250 --> 00:00:35.500
+Integers grow upward: 8, 16, 32, 64 bits. Each holds everything below it.
+
+6
+00:00:35.500 --> 00:00:42.433
+Floats too. At the bottom sit two 16-bit types, side by side.
+
+7
+00:00:42.433 --> 00:00:48.633
+The first rule: the higher family wins. Any integer plus any float gives a float.
+
+8
+00:00:48.633 --> 00:00:54.867
+So int64 plus float16 is float16, even though int64 has more bits.
+
+9
+00:00:54.867 --> 00:01:00.733
+torch.tensor([1, 2]) has dtype int64. 1.5 is a Python float: it has no dtype.
+
+10
+00:01:00.733 --> 00:01:08.933
+It brings only its family, floating. Floating beats integer, so the result is a float.
+
+11
+00:01:08.933 --> 00:01:17.133
+Which float? The default dtype, float32. Not float64, though Python's own floats are 64 bits.
+
+12
+00:01:17.133 --> 00:01:23.683
+Now two floats of the same size: float16 and bfloat16. Which one wins?
+
+13
+00:01:23.683 --> 00:01:29.883
+float16 is finer: neighbouring numbers near 1 are 0.0010 apart. But nothing above 65504 fits.
+
+14
+00:01:29.883 --> 00:01:37.683
+bfloat16 reaches about 3 times 10 to the 38, as far as float32, but its steps are 8 times coarser.
+
+15
+00:01:37.683 --> 00:01:45.550
+Neither can hold every value of the other. So neither can be the answer.
+
+16
+00:01:45.550 --> 00:01:52.750
+PyTorch climbs to the smallest type that holds both: float32. The two arrows meet there.
+
+17
+00:01:52.750 --> 00:02:01.267
+The same happens with uint8 and int8: neither holds the other, and the answer is int16.
+
+18
+00:02:01.267 --> 00:02:08.133
+Look closer, near 1000. Each tick is a number the type can store exactly.
+
+19
+00:02:08.133 --> 00:02:14.050
+float16 has a number every 0.5 here. bfloat16 only every 4.
+
+20
+00:02:14.050 --> 00:02:20.600
+Add 0.3 to 1000 in float16 and you get 1000.5: the nearest tick.
+
+21
+00:02:20.600 --> 00:02:27.433
+In bfloat16 the 0.3 disappears, and even 3 jumps to 1004. Results land on the nearest tick.
+
+22
+00:02:27.433 --> 00:02:36.300
+That is why the dtype of a result matters: it decides which ticks exist.
+
+23
+00:02:36.300 --> 00:02:43.767
+Inside one family there is a second rule. Here: int8 with one dimension, and a zero-dim int64 holding 1000.
+
+24
+00:02:43.767 --> 00:02:51.967
+A zero-dim tensor is treated almost like a Python number. The tensor with dimensions wins.
+
+25
+00:02:51.967 --> 00:03:00.767
+So the result is int8, and 1000 doesn't fit in 8 bits. It wraps around: 1 + 1000 becomes -23.
+
+26
+00:03:00.767 --> 00:03:08.967
+Give 1000 one dimension, and both tensors count. Then int64 wins and you get 1001.
+
+27
+00:03:08.967 --> 00:03:14.233
+Same family, so the dimensions win: float32 stays float32.
+
+28
+00:03:14.233 --> 00:03:24.350
+The one exception: a zero-dim tensor from a higher family brings its own dtype. int64 plus a zero-dim float64 gives float64.
+
+29
+00:03:24.350 --> 00:03:29.900
+A common belief: PyTorch will pick a type big enough for the answer.
+
+30
+00:03:29.900 --> 00:03:38.417
+Here is float16 plus a Python 1e5. The Python number brings no dtype of its own.
+
+31
+00:03:38.417 --> 00:03:44.283
+So the result is float16, whose largest number is 65504. 100001 doesn't fit: inf.
+
+32
+00:03:44.283 --> 00:03:50.150
+The dtype is chosen from the types alone. The values are never looked at.
+
+33
+00:03:50.150 --> 00:03:58.067
+If a result might be large, convert first: x.float() + 1e5.
+
+34
+00:03:58.067 --> 00:04:06.217
+Division is special. 3 / 2 between integers gives 1.5, a float32. True division always returns a float.
+
+35
+00:04:06.217 --> 00:04:13.733
+For an integer answer, use //. It rounds down: -3 // 2 is -2, not -1.
+
+36
+00:04:13.733 --> 00:04:22.533
+Edge case: in-place ops can't change a tensor's dtype. Adding 1.5 into an int64 tensor in place is an error.
+
+37
+00:04:22.533 --> 00:04:30.367
+can_cast tells you which way is safe: int32 to float32 is allowed, float32 to int32 is not.
+
+38
+00:04:30.367 --> 00:04:38.567
+And bool plus bool stays bool: True + True is True. It acts like or.
+
+39
+00:04:38.567 --> 00:04:47.117
+Last, going the other way: casting a float to an integer with .to.
+
+40
+00:04:47.117 --> 00:04:53.633
+It cuts off the fraction, moving toward zero: -1.7 becomes -1, 2.7 becomes 2. No rounding.
+
+41
+00:04:53.633 --> 00:04:59.867
+Floor division went down instead, to -2. The two disagree for negatives.
+
+42
+00:04:59.867 --> 00:05:08.383
+A float too big for the target type is worse: the answer depends on the machine.
+
+43
+00:05:08.383 --> 00:05:15.533
+In deep learning: mixed precision trains in float16 to save memory and time. But gradients can be tiny.
+
+44
+00:05:15.533 --> 00:05:23.367
+A gradient of 1e-08 is below float16's smallest number. It becomes 0, and that weight stops learning.
+
+45
+00:05:23.367 --> 00:05:31.200
+The fix: multiply the loss by 65536 first. Every gradient is scaled too, and now it fits.
+
+46
+00:05:31.200 --> 00:05:37.433
+Before the update, convert to float32 and divide the scale back out.
+
+47
+00:05:37.433 --> 00:05:47.767
+GradScaler does this for you. With bfloat16 it isn't needed: its range is the same as float32's.
+
+48
+00:05:47.767 --> 00:05:53.683
+Know your dtypes, and the numbers will be where you expect.

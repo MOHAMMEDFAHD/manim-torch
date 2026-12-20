@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:10.550
+This film finds elements in memory, then reads the same memory other ways.
+
+2
+00:00:10.550 --> 00:00:15.467
+x = torch.arange(24).reshape(2, 3, 4). The picture has layers and rows.
+
+3
+00:00:15.467 --> 00:00:24.017
+The memory has neither: 24 numbers in one row, addresses 0 to 23.
+
+4
+00:00:24.017 --> 00:00:31.850
+Its strides are (12, 4, 1): how far to jump in memory for +1 along each dim.
+
+5
+00:00:31.850 --> 00:00:38.650
+Where is x[1, 2, 3]? Start at the offset, 0.
+
+6
+00:00:38.650 --> 00:00:45.400
+Dim 0: index 1 times stride 12 moves 12 cells, to address 12.
+
+7
+00:00:45.400 --> 00:00:52.150
+Dim 1: index 2 times stride 4 moves 8 cells, to address 20.
+
+8
+00:00:52.150 --> 00:00:58.700
+Dim 2: index 3 times stride 1 moves 3 cells, to address 23.
+
+9
+00:00:58.700 --> 00:01:04.967
+x[1, 2, 3] is 23, stored at address 23.
+
+10
+00:01:04.967 --> 00:01:13.483
+Stride 12 is the size of everything to the right of dim 0: one 3×4 layer.
+
+11
+00:01:13.483 --> 00:01:22.317
+Stride 4 is the size of everything to the right of dim 1: one row of 4.
+
+12
+00:01:22.317 --> 00:01:32.517
+Stride 1 is the size of everything to the right of dim 2: one element.
+
+13
+00:01:32.517 --> 00:01:39.067
+x[1] is a view. It reads the same memory, starting at offset 12.
+
+14
+00:01:39.067 --> 00:01:44.983
+12 elements of 8 bytes: 96 bytes in. Nothing was copied.
+
+15
+00:01:44.983 --> 00:01:53.533
+The same formula, with offset 12. s[2, 3] is address 23, value 23.
+
+16
+00:01:53.533 --> 00:01:59.400
+Take every other column. The last stride becomes 2: skip a cell each step.
+
+17
+00:01:59.400 --> 00:02:10.917
+It reads addresses 0, 2, 4, 6, 8, 10, with gaps, so it is not contiguous.
+
+18
+00:02:10.917 --> 00:02:18.117
+Strides can even overlap. Stride 1 on both dims: each row starts one cell later.
+
+19
+00:02:18.117 --> 00:02:26.950
+Memory cell 2 shows up 3 times. 12 elements, 6 numbers. Never write into such a view.
+
+20
+00:02:26.950 --> 00:02:33.183
+This is how sliding windows are made. unfold builds exactly this view.
+
+21
+00:02:33.183 --> 00:02:42.333
+Dot each window with a kernel and you have a 1-D convolution, with no copy of the input.
+
+22
+00:02:42.333 --> 00:02:48.200
+An image tensor, shape (1, 3, 2, 2): one picture, 3 channels, 2×2 pixels.
+
+23
+00:02:48.200 --> 00:02:55.900
+By default each channel's pixels sit together: all of channel 0, then 1, then 2.
+
+24
+00:02:55.900 --> 00:03:01.133
+channels_last keeps the 3 channels of each pixel next to each other.
+
+25
+00:03:01.133 --> 00:03:06.367
+Same values, same shape. Only the strides and the memory order change.
+
+26
+00:03:06.367 --> 00:03:12.000
+Some GPUs run convolutions faster on channels_last.
+
+27
+00:03:12.000 --> 00:03:17.917
+NumPy reports strides too, but different numbers for the same tensor.
+
+28
+00:03:17.917 --> 00:03:26.967
+NumPy counts bytes; PyTorch counts elements. 12 elements × 8 bytes = 96.
+
+29
+00:03:26.967 --> 00:03:31.233
+One row of memory, many ways to read it.
+
+30
+00:03:31.233 --> 00:03:36.500
+Views, broadcasting and memory layouts all build on this.

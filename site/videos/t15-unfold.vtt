@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:05.600
+Convolutions, moving averages and image patches all look at windows.
+
+2
+00:00:05.600 --> 00:00:11.150
+PyTorch hands you every window at once, and stores none of them twice.
+
+3
+00:00:11.150 --> 00:00:19.350
+By the end you will see how, and the one way it can bite you.
+
+4
+00:00:19.350 --> 00:00:26.867
+x holds 7 numbers, 0 to 6, side by side in memory. Under each, its address.
+
+5
+00:00:26.867 --> 00:00:33.100
+unfold(0, 3, 2): along axis 0, windows 3 long, starting 2 apart.
+
+6
+00:00:33.100 --> 00:00:39.650
+The first window starts at 0 and covers cells 0, 1 and 2.
+
+7
+00:00:39.650 --> 00:00:44.867
+It becomes row 0 of W.
+
+8
+00:00:44.867 --> 00:00:52.000
+Hop 2. The second window starts at 2 and becomes row 1.
+
+9
+00:00:52.000 --> 00:00:56.917
+Hop 2 again: cells 4, 5 and 6 make row 2.
+
+10
+00:00:56.917 --> 00:01:04.750
+One more hop would need cells 6, 7 and 8. There are only 7, so we stop.
+
+11
+00:01:04.750 --> 00:01:11.983
+That gives the count: whole windows only, so floor division, plus one.
+
+12
+00:01:11.983 --> 00:01:18.850
+Now the wires. Each number in W points at the memory cell it reads.
+
+13
+00:01:18.850 --> 00:01:24.083
+Cells 2 and 4 have two wires each. Neighbouring windows share them.
+
+14
+00:01:24.083 --> 00:01:30.317
+W shows 9 numbers, but they all live in x's 7 cells.
+
+15
+00:01:30.317 --> 00:01:38.150
+The strides say it all. Down a row: 2 cells, the step. Along a row: 1 cell.
+
+16
+00:01:38.150 --> 00:01:46.017
+Same memory as x. W is a view: unfold only wrote down two strides.
+
+17
+00:01:46.017 --> 00:01:50.933
+Let us find one number by hand, the way PyTorch does.
+
+18
+00:01:50.933 --> 00:01:57.167
+Every element's address is the offset, plus each index times its stride.
+
+19
+00:01:57.167 --> 00:02:04.683
+For row 1, position 2: 0 plus 1 times 2 plus 2 times 1. Address 4.
+
+20
+00:02:04.683 --> 00:02:14.517
+And x[4] is 4, the number in the box. That is W[j, t] = x[2j + t].
+
+21
+00:02:14.517 --> 00:02:22.317
+The step decides how many windows you get. Step 1: (7 - 3) // 1 + 1 = 5 windows.
+
+22
+00:02:22.317 --> 00:02:31.183
+Each window overlaps the next in two cells. The middle cells get three wires.
+
+23
+00:02:31.183 --> 00:02:38.050
+Step 3: the windows touch but no longer overlap. Every cell has one wire...
+
+24
+00:02:38.050 --> 00:02:45.517
+...except cell 6. A window starting at 6 would need cells 7 and 8. unfold drops the tail quietly.
+
+25
+00:02:45.517 --> 00:02:52.750
+If the tail matters, pad x first so the last window fits.
+
+26
+00:02:52.750 --> 00:03:00.950
+Edge case: a window longer than x. Not even one fits, and PyTorch says so.
+
+27
+00:03:00.950 --> 00:03:07.183
+A common belief: unfold gives you nine separate numbers to play with.
+
+28
+00:03:07.183 --> 00:03:15.250
+So add 1 to every number of W, in place. What happens to x?
+
+29
+00:03:15.250 --> 00:03:20.200
+Every cell went up by 1, except two.
+
+30
+00:03:20.200 --> 00:03:27.033
+Cells 2 and 4 went up by 2. Two wires each, so each was added to twice.
+
+31
+00:03:27.033 --> 00:03:34.267
+No error, no warning. Writing into overlapping windows changes shared cells twice.
+
+32
+00:03:34.267 --> 00:03:40.783
+The fix: .clone(). Now every window has its own cells: 9 of them, stride (3, 1).
+
+33
+00:03:40.783 --> 00:03:46.733
+Read windows freely. Clone them before you write.
+
+34
+00:03:46.733 --> 00:03:53.283
+Overlap also shows up in training. Sum all nine window numbers and backpropagate.
+
+35
+00:03:53.283 --> 00:04:01.433
+x.grad is [1, 1, 2, 1, 2, 1, 1]. Each cell's gradient counts the windows that read it.
+
+36
+00:04:01.433 --> 00:04:07.633
+Cells 2 and 4 sit in two windows, so their gradients add up to 2.
+
+37
+00:04:07.633 --> 00:04:15.183
+Going back, autograd adds the shared cells together. That sum is called fold.
+
+38
+00:04:15.183 --> 00:04:21.733
+unfold is a friendly name. Underneath, it is a size and a stride.
+
+39
+00:04:21.733 --> 00:04:29.933
+as_strided lets you write them yourself. Size (3, 3), stride (2, 1): the same W.
+
+40
+00:04:29.933 --> 00:04:37.133
+Make one stride wrong, and the last element would sit past the end of x.
+
+41
+00:04:37.133 --> 00:04:43.000
+Address 8 needs 36 bytes of storage; x has 28. PyTorch checks and refuses.
+
+42
+00:04:43.000 --> 00:04:50.867
+Inside the bounds it checks nothing more. Prefer unfold: it gets the strides right.
+
+43
+00:04:50.867 --> 00:04:56.467
+In deep learning: here is a short signal, 8 samples.
+
+44
+00:04:56.467 --> 00:05:03.017
+Unfold it with size 3 and step 1: six windows, one per row.
+
+45
+00:05:03.017 --> 00:05:11.167
+Take a kernel k = [1, 0, -1]. It compares each sample with the one two steps on.
+
+46
+00:05:11.167 --> 00:05:19.317
+Multiply every window by k: one dot product per row. y = [-1, -3, -3, -1, 2, 4].
+
+47
+00:05:19.317 --> 00:05:26.833
+Row 1: 0 times 1, plus 1 times 0, plus 3 times -1. That is -3.
+
+48
+00:05:26.833 --> 00:05:32.383
+That is exactly what nn.Conv1d computes. A convolution is windows times a kernel.
+
+49
+00:05:32.383 --> 00:05:37.933
+Swap k for [1/3, 1/3, 1/3] and you get a moving average instead.
+
+50
+00:05:37.933 --> 00:05:45.167
+C.06 does the same for images with F.unfold, and calls it im2col.
+
+51
+00:05:45.167 --> 00:05:52.683
+Unfold works on any axis, and you can unfold twice. Take a 4 by 4 image.
+
+52
+00:05:52.683 --> 00:05:59.550
+Windows of 2 with step 2 down the rows, then again along the columns.
+
+53
+00:05:59.550 --> 00:06:09.300
+P has shape (2, 2, 2, 2): a 2 by 2 grid of patches, each 2 by 2. Four strides, still one memory.
+
+54
+00:06:09.300 --> 00:06:13.900
+P[0, 1] is the top-right patch: 2, 3, 6, 7.
+
+55
+00:06:13.900 --> 00:06:23.917
+A Vision Transformer cuts its image into 16 by 16 patches this way, before anything else.
+
+56
+00:06:23.917 --> 00:06:28.867
+Sliding windows are one memory read many ways.

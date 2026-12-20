@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.600
+This film wires grids to memory and watches what moves.
+
+2
+00:00:08.600 --> 00:00:16.517
+Six numbers in one row of memory, addresses 0 to 5.
+
+3
+00:00:16.517 --> 00:00:27.850
+A reads them as 2 rows of 3. Stride (3, 1): a row is 3 cells apart.
+
+4
+00:00:27.850 --> 00:00:35.367
+B = A.T reads the same six cells as 3 rows of 2. The wires cross.
+
+5
+00:00:35.367 --> 00:00:40.633
+The memory did not move. No number was copied.
+
+6
+00:00:40.633 --> 00:00:45.900
+Only the strides swapped: (3, 1) became (1, 3).
+
+7
+00:00:45.900 --> 00:00:55.767
+data_ptr gives the address where the data starts. Both start at the same place.
+
+8
+00:00:55.767 --> 00:01:01.683
+Write 100 into B[0, 1]. It lands in memory cell 3.
+
+9
+00:01:01.683 --> 00:01:08.600
+So A[1, 0] is now 100 too. Two views, one memory.
+
+10
+00:01:08.600 --> 00:01:18.900
+Set it back to 3 and read B in order.
+
+11
+00:01:18.900 --> 00:01:24.767
+Walk B row by row and memory is visited out of order: it jumps.
+
+12
+00:01:24.767 --> 00:01:33.633
+A tensor is contiguous when its row order is memory order. B is not.
+
+13
+00:01:33.633 --> 00:01:43.833
+view(6) needs one fixed step through memory. B has no such step, so it refuses.
+
+14
+00:01:43.833 --> 00:01:50.750
+contiguous() copies B's numbers into new memory, in B's row order.
+
+15
+00:01:50.750 --> 00:01:57.617
+Now the wires no longer cross: row order is memory order. Stride (2, 1).
+
+16
+00:01:57.617 --> 00:02:03.883
+And view works: it reads C's memory straight through.
+
+17
+00:02:03.883 --> 00:02:10.433
+reshape tries a view first. When the strides don't allow it, it copies.
+
+18
+00:02:10.433 --> 00:02:16.983
+A.reshape(3, 2) is a view: A's memory fits that shape as it is.
+
+19
+00:02:16.983 --> 00:02:23.850
+Both have shape (3, 2), but look at the numbers. They are different tensors.
+
+20
+00:02:23.850 --> 00:02:32.083
+reshape keeps memory order and refills rows. Transpose swaps axes. Equal: False.
+
+21
+00:02:32.083 --> 00:02:37.317
+permute reorders all the axes at once. Shape and strides move together.
+
+22
+00:02:37.317 --> 00:02:45.183
+(2, 0, 1) puts old dim 2 first, then dim 0, then dim 1.
+
+23
+00:02:45.183 --> 00:02:51.450
+Same memory: True. Transpose is permute for two axes.
+
+24
+00:02:51.450 --> 00:02:57.367
+Image files store each pixel's colours together: (N, H, W, C).
+
+25
+00:02:57.367 --> 00:03:04.233
+nn.Conv2d wants channels second: (N, C, H, W). permute gets there with no copy.
+
+26
+00:03:04.233 --> 00:03:13.283
+The result is not contiguous. Call contiguous() when a later view needs it.
+
+27
+00:03:13.283 --> 00:03:19.200
+A view changes how memory is read, never what it holds.

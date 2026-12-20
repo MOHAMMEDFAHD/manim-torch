@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.917
+Batches, skip connections and attention heads are all built this way.
+
+2
+00:00:07.917 --> 00:00:18.883
+Two slabs of the same shape, 2 x 3. a holds 0 to 5, b holds 10 to 15.
+
+3
+00:00:18.883 --> 00:00:28.183
+cat along dim 0: b slides under a. The rows add up: 2 + 2 = 4, so (4, 3).
+
+4
+00:00:28.183 --> 00:00:40.383
+Along dim 1, b goes beside a: (2, 6). Every other axis must already match.
+
+5
+00:00:40.383 --> 00:00:47.900
+stack puts b behind a, on a new axis. Shape (2, 2, 3): one more dimension.
+
+6
+00:00:47.900 --> 00:00:54.733
+stack is unsqueeze then cat: give each a new axis of size 1, then join along it.
+
+7
+00:00:54.733 --> 00:01:01.333
+stack(dim=2) puts the new axis last instead: (2, 3, 2).
+
+8
+00:01:01.333 --> 00:01:09.700
+split goes the other way: cut a tensor into pieces of a given size.
+
+9
+00:01:09.700 --> 00:01:18.167
+Pieces of 3: [0, 1, 2], [3, 4, 5], and what is left, [6]. The last can be short.
+
+10
+00:01:18.167 --> 00:01:26.367
+split returns views, so it's free. cat must copy into a new block of memory.
+
+11
+00:01:26.367 --> 00:01:31.633
+A common belief: chunk(x, n) always gives n pieces.
+
+12
+00:01:31.633 --> 00:01:36.550
+Ask chunk for 4 pieces of 6 numbers: you get 3.
+
+13
+00:01:36.550 --> 00:01:45.350
+It makes every piece ceil(6 / 4) = 2 long, and 2 + 2 + 2 already uses them all.
+
+14
+00:01:45.350 --> 00:01:53.550
+tensor_split always gives exactly n pieces, as even as it can: 2, 2, 1, 1.
+
+15
+00:01:53.550 --> 00:02:00.417
+Edge case: cat needs every axis to match except the one it joins along.
+
+16
+00:02:00.417 --> 00:02:05.367
+stack is stricter: the shapes must be identical.
+
+17
+00:02:05.367 --> 00:02:11.633
+And unbind undoes stack, handing back the separate slabs.
+
+18
+00:02:11.633 --> 00:02:16.550
+In deep learning: a DataLoader builds each batch by stacking samples.
+
+19
+00:02:16.550 --> 00:02:21.500
+That new first axis is the batch dimension.
+
+20
+00:02:21.500 --> 00:02:30.550
+A U-Net joins its encoder and decoder features with cat along the channels.
+
+21
+00:02:30.550 --> 00:02:37.100
+Join along an axis, or add one. Cut them apart the same way.
