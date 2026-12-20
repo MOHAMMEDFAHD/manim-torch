@@ -436,7 +436,7 @@ def scene_frame(rel, f, cid, title, *, autoplay=False, caption=True, player=Fals
     if f.get("video"):
         media = (f'<video controls preload="none" poster="{rel}{f["poster"]}" playsinline>'
                  f'<source src="{rel}{f["video"]}" type="video/mp4">'
-                 + (f'<track kind="captions" src="{rel}{f["captions"]}" srclang="en" label="English" default>' if f.get("captions") else "")
+                 + (f'<track kind="captions" src="{rel}{f["captions"]}" srclang="en" label="English">' if f.get("captions") else "")
                  + '</video>')
     elif autoplay:
         media = f'<img src="{rel}{f["preview"]}" alt="{esc(cid)} {esc(title)}: animated preview" width="480" height="270" fetchpriority="high">'
@@ -1009,7 +1009,7 @@ def build_video_page(v, prev_v, next_v):
     poster = v["poster_url"] if v["poster_url"].startswith("https://") else rel + v["poster_url"]
     cap = v["captions_url"]
     remote_caps = bool(cap) and cap.startswith("https://")
-    track = (f'<track kind="captions" src="{cap if remote_caps else rel + cap}" srclang="en" label="English" default>' if cap else "")
+    track = (f'<track kind="captions" src="{cap if remote_caps else rel + cap}" srclang="en" label="English">' if cap else "")
     kind = "video/webm" if ".webm" in v["src"] else "video/mp4"
     player = (f'<figure class="scene player video-player"><div class="scene-bar"><span class="scene-dots"><i></i><i></i><i></i></span>'
               f'<span class="grow">{esc(pkg["name"])} · {v["mmss"]}</span></div>'
