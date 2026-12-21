@@ -32,6 +32,35 @@ def test_two_d_and_next_token():
     assert n["io_offsets"] == (0, 1) and n["io_shared"]
 
 
+def test_defaults_negative_indices_and_edges():
+    n = t06_numbers()
+    assert n["parts"]["x[3:]"]["offset"] == 3
+    assert n["parts"]["x[:4]"]["values"] == [0, 1, 2, 3]
+    assert n["parts"]["x[::2]"]["stride"] == (2,)
+    assert n["tail"] == [7, 8, 9] and n["tail_offset"] == 7
+    assert n["last_value"] == 9 and n["last_shape"] == ()
+    assert n["past_end"] == [5, 6, 7, 8, 9] and n["empty_shape"] == (0,)
+    assert n["zeroed"][:6] == [0, 1, 0, 0, 0, 5]
+
+
+def test_clone_owns_its_memory():
+    n = t06_numbers()
+    assert not n["y_contiguous"]
+    assert n["clone_stride"] == (1,) and n["clone_contiguous"]
+    assert not n["clone_shared"]
+
+
+def test_two_d_address_by_hand():
+    n = t06_numbers()
+    assert n["sub"].tolist() == [[4, 6], [8, 10]]
+    assert n["sub_stride"] == (4, 2) and n["sub_offset"] == 4
+    assert n["sub11_address"] == 10 and n["sub11"] == 10
+    assert n["select"] == [4, 5, 6, 7]
+    assert n["ellipsis_shape"] == (2, 3) and n["ellipsis_same"]
+    assert n["last_step_shape"] == (2, 3) and n["last_step_offset"] == 12
+    assert n["last_step_shared"]
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -42,6 +71,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert film.poster is not None
     assert "Then it hops 3 cells at a time: 2, 5, 8." in words
     assert "Write -1 into y[0], and x[2] changes too. It is the same cell." in words
+    assert "4 plus 4 plus 2 is 10." in words
     times = [t for t, _ in film.captions]
     assert times == sorted(times)
 

@@ -12,6 +12,11 @@ All notable changes to this project are recorded here. The format follows
   2, logspace as powers of a linspace and with base 2, safe ways around the
   float-step trap, eye, full and the *_like functions drawn as grids, and the
   waves of a position encoding.
+- Film T.06 rebuilt to meet the film standard. It adds the count of a slice
+  worked out, a clone with memory of its own, assigning to a slice, left-out
+  parts, negative indices, a stop past the end and an empty slice, select and
+  Ellipsis, the address of one element of a 2-D slice worked out by hand, and
+  the last time step of a sequence model.
 
 ## [0.3.0] - 2026-12-19
 
