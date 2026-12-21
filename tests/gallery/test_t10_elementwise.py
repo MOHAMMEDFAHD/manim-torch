@@ -1,6 +1,7 @@
 import math
 
 import numpy as np
+import torch
 from manim import tempconfig
 from PIL import Image
 from t10_elementwise import ElementwiseFilm, t10_numbers
@@ -34,6 +35,26 @@ def test_xlogy_overflow_and_gelu():
     assert math.isinf(n["exp89_f32"]) and math.isfinite(n["exp89_f64"])
     assert math.isnan(n["log_neg"])
     assert n["gelu_ok"] and 0 < n["gelu_tanh_gap"] < 1e-3
+
+
+def test_two_inputs_and_backward_by_hand():
+    n = t10_numbers()
+    assert n["a_times_b"] == [2.0, -2.0, -3.0] and n["maximum"] == [2.0, 1.0, 3.0]
+    assert n["where_same"] and n["int_exp_dtype"] == "float32"
+    slopes = torch.tensor(n["erf_slope"], dtype=torch.float64)
+    expected = torch.tensor(n["upstream"], dtype=torch.float64) * slopes
+    assert torch.allclose(torch.tensor(n["grad"], dtype=torch.float64), expected)
+    assert math.isclose(n["grad"][2], 4 / math.sqrt(math.pi), rel_tol=1e-9)
+
+
+def test_stable_versions():
+    n = t10_numbers()
+    assert n["log_one_plus"] == 0.0 and n["exp_minus_one"] == 0.0
+    assert math.isclose(n["log1p"], 1e-10, rel_tol=1e-6)
+    assert math.isclose(n["expm1"], 1e-10, rel_tol=1e-6)
+    assert math.isinf(n["softplus_naive"]) and math.isclose(n["softplus"], 100.0)
+    assert math.isclose(n["bce_logits"], 200.0, rel_tol=1e-6)
+    assert n["bce_sigmoid"] < n["bce_logits"]
 
 
 def test_film_runs_and_says_what_pytorch_computed():

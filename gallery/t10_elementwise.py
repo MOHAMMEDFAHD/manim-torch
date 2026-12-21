@@ -13,21 +13,28 @@ torch.special.xlogy uses the convention 0 · log 0 = 0 and gives log 2.
 
 Steps: five inputs, the graph of erf, and the outputs; each input carried
 to the axis, up to the curve and across to its output; the curve changed to
-exp, gammaln (infinite at 0, -1 and -2) and ndtr; the Jacobian of erf, zero
-off the diagonal; the misconception; overflow and nan; GELU as x · Φ(x),
-with Φ from ndtr.
+exp, gammaln (infinite at 0, -1 and -2) and ndtr; two-input functions,
+which pair numbers up position by position; an int tensor through exp;
+the Jacobian of erf, zero off the diagonal, and a backward pass worked
+out by hand; the misconception; overflow and nan; log1p, expm1 and
+softplus, the stable versions; GELU as x · Φ(x), with Φ from ndtr; binary
+cross-entropy from logits, which stays exact where the sigmoid version is
+clamped.
 
 Design choices: inputs and the curve are blue, the dot travelling through
 the curve yellow. An infinite output is vermilion. In the Jacobian the
 diagonal is yellow and the zeros are grey.
 
-Limits: binary functions and broadcasting are only named (T.08 covers
-broadcasting). Most of torch.special is listed, not drawn.
+Limits: broadcasting is only named (T.08 covers it). Most of
+torch.special is listed, not drawn.
 
 Sources: PyTorch docs for ``torch.special.erf``, ``torch.special.ndtr``,
 ``torch.special.gammaln``, ``torch.special.xlogy`` and
-``torch.nn.functional.gelu``; Hendrycks and Gimpel, Gaussian Error Linear
-Units (2016). Encyclopedia entry T.10.
+``torch.log1p``, ``torch.expm1``, ``torch.nn.functional.softplus``,
+``torch.nn.functional.gelu`` and
+``torch.nn.functional.binary_cross_entropy_with_logits``; Hendrycks and
+Gimpel, Gaussian Error Linear Units (2016). Encyclopedia entry T.10,
+https://deepmanim.org/concepts/t10.
 
 Render it with:
 
@@ -80,7 +87,34 @@ def t10_numbers() -> dict[str, Any]:
     jac = jacobian(torch.special.erf, x)
     p = torch.tensor([0.5, 0.5, 0.0], dtype=DT)
     g = torch.linspace(-3, 3, 7, dtype=DT)
+    a = torch.tensor([1.0, -2.0, 3.0])
+    b = torch.tensor([2.0, 1.0, -1.0])
+    xg = x.clone().requires_grad_(True)
+    upstream = torch.tensor([1.0, 0.0, 2.0, 0.0, 1.0], dtype=DT)
+    (torch.special.erf(xg) * upstream).sum().backward()
+    assert xg.grad is not None
+    tiny = torch.tensor(1e-10)
+    big = torch.tensor(100.0)
+    low = torch.tensor([-200.0])
+    target = torch.tensor([1.0])
     return {
+        "a": a.tolist(),
+        "b": b.tolist(),
+        "a_times_b": (a * b).tolist(),
+        "maximum": torch.maximum(a, b).tolist(),
+        "where_same": bool(torch.equal(torch.where(a > b, a, b), torch.maximum(a, b))),
+        "int_exp_dtype": str(torch.exp(torch.tensor([0, 1, 2])).dtype).replace("torch.", ""),
+        "upstream": upstream.tolist(),
+        "grad": xg.grad.tolist(),
+        "slope_at_1": 2 / math.sqrt(math.pi) * math.exp(-1),
+        "log_one_plus": torch.log(1 + tiny).item(),
+        "log1p": torch.log1p(tiny).item(),
+        "exp_minus_one": (torch.exp(tiny) - 1).item(),
+        "expm1": torch.expm1(tiny).item(),
+        "softplus_naive": torch.log(1 + torch.exp(big)).item(),
+        "softplus": F.softplus(big).item(),
+        "bce_sigmoid": F.binary_cross_entropy(torch.sigmoid(low), target).item(),
+        "bce_logits": F.binary_cross_entropy_with_logits(low, target).item(),
         "x": x,
         "outputs": {name: f(x) for name, f in FUNCTIONS},
         "jac": jac,
@@ -111,10 +145,14 @@ class ElementwiseFilm(Film):
         self.promise()
         self.through_the_curve()
         self.swap_functions()
+        self.two_inputs()
         self.diagonal()
+        self.backward_by_hand()
         self.xlogy()
         self.overflow()
+        self.stable()
         self.gelu()
+        self.bce()
         self.summary()
 
     # Helpers.
@@ -188,6 +226,8 @@ class ElementwiseFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("exp, log, erf, gelu: most of what a network computes is element-wise.")
+        self.say("We will follow numbers through curves, then see why backward is cheap.")
+        self.say("And where the obvious formula breaks, and which function to use instead.")
         self.play(FadeOut(lines))
 
     # 1 and 2. Through the curve.
@@ -227,6 +267,7 @@ class ElementwiseFilm(Film):
             self.trip(i, float(values[i]), out, 0.3)
             self.play(out.cell(i).animate.set_opacity(1), run_time=0.3)
         self.say("Every input takes the same trip on its own. None of them sees the others.")
+        self.say("Shape (5,) in, shape (5,) out. A 3 by 4 matrix would come out 3 by 4.")
         self.mark_poster()
         self.out = out
 
@@ -255,6 +296,31 @@ class ElementwiseFilm(Film):
             self.graph, self.fname, self.out = graph, fname, out
         self.clear()
 
+    def two_inputs(self) -> None:
+        """Two-input functions pair numbers up position by position."""
+        n, t = self.n, self.theme
+        rows = CodeLines(
+            f"a = {n['a']}",
+            f"b = {n['b']}",
+            f"a * b                 # {n['a_times_b']}",
+            f"torch.maximum(a, b)   # {n['maximum']}",
+            f"torch.where(a > b, a, b) is the same: {n['where_same']}",
+            "torch.exp(torch.tensor([0, 1, 2]))",
+            f"# an int tensor goes in, {n['int_exp_dtype']} comes out",
+            colors={2: t.forward_color, 3: t.forward_color, 6: t.highlight_color},
+            font_size=22,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:2]))
+        self.say("Some element-wise functions take two inputs. They pair numbers by position.")
+        self.play(FadeIn(rows[2:4]))
+        self.say("1 with 2, -2 with 1, 3 with -1. Each pair makes one output, on its own.")
+        self.play(FadeIn(rows[4]))
+        self.say("where picks from a or b at each position: here it is exactly maximum.")
+        self.say("If the shapes differ, broadcasting lines them up first. That is film T.08.")
+        self.play(FadeIn(rows[5:]))
+        self.say("Edge case: exp of an int tensor can't stay int, so PyTorch returns float32.")
+        self.clear()
+
     # 4. The diagonal Jacobian.
     def diagonal(self) -> None:
         """Storyboard 4: the Jacobian of erf is diagonal."""
@@ -279,6 +345,33 @@ class ElementwiseFilm(Film):
         self.say("So backward just multiplies the incoming gradient by f'(x), element by element.")
         self.clear()
 
+    def backward_by_hand(self) -> None:
+        """A worked example: one backward pass through erf."""
+        n, t = self.n, self.theme
+        yellow, orange = t.highlight_color, t.gradient_color
+        grad = ", ".join(fmt(v + 0.0) for v in n["grad"])
+        rows = CodeLines(
+            "x = [-2, -1, 0, 1, 2]",
+            f"upstream gradient g = {[int(v) for v in n['upstream']]}",
+            "x.grad = g * f'(x)            # one multiply per number",
+            f"at x = 0: 2 * 2/√π = {fmt(n['grad'][2])}",
+            f"at x = 1: 0 * {fmt(n['slope_at_1'])} = 0",
+            f"x.grad = [{grad}]",
+            colors={1: orange, 3: yellow, 4: yellow, 5: orange},
+            font_size=22,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:3]))
+        self.say(
+            "Work one backward pass by hand. The loss sends back a gradient g for each output."
+        )
+        self.play(FadeIn(rows[3]))
+        self.say(f"At x = 0 the slope of erf is 2 over root pi, and g is 2: {fmt(n['grad'][2])}.")
+        self.play(FadeIn(rows[4]))
+        self.say("At x = 1 the slope is 0.415, but g is 0, so nothing flows back.")
+        self.play(FadeIn(rows[5]))
+        self.say("PyTorch's answer matches, number by number. No 5 by 5 matrix was ever built.")
+        self.clear()
+
     def xlogy(self) -> None:
         """The misconception: x * log(y) at 0 is nan, not 0."""
         n, t = self.n, self.theme
@@ -294,6 +387,7 @@ class ElementwiseFilm(Film):
         self.say("A common belief: 0 · log 0 is 0, so p * log(p) is safe when p has zeros.")
         self.play(FadeIn(rows[1]))
         self.say("The entropy comes out nan.")
+        self.say("Zeros in p are common: a one-hot target is mostly zeros.")
         self.play(FadeIn(rows[2]))
         self.say("torch.log(0) is minus infinity, and 0 times minus infinity is nan, not 0.")
         self.play(FadeIn(rows[3]))
@@ -314,10 +408,38 @@ class ElementwiseFilm(Film):
         ).move_to(UP * 0.4)
         self.play(FadeIn(rows[:2]))
         self.say("Edge case: float32 tops out near 3.4e38. exp(89) is past that, so it is inf.")
+        self.say("float64 reaches about 1.8e308, so there the same exp is a plain number.")
         self.play(FadeIn(rows[2]))
         self.say(
             "Outside a function's domain you get nan, and nan spreads through every sum after it."
         )
+        self.clear()
+
+    def stable(self) -> None:
+        """log1p, expm1 and softplus: the stable versions."""
+        n, t = self.n, self.theme
+        red, yellow = t.error_color, t.highlight_color
+        rows = CodeLines(
+            "e = torch.tensor(1e-10)                    # float32",
+            f"torch.log(1 + e)       # {fmt(n['log_one_plus'])}",
+            f"torch.log1p(e)         # {n['log1p']:.4g}",
+            f"torch.exp(e) - 1       # {fmt(n['exp_minus_one'])}",
+            f"torch.expm1(e)         # {n['expm1']:.4g}",
+            f"torch.log(1 + torch.exp(100.0))   # {fmt(n['softplus_naive'])}",
+            f"F.softplus(100.0)                 # {fmt(n['softplus'])}",
+            colors={1: red, 2: yellow, 3: red, 4: yellow, 5: red, 6: yellow},
+            font_size=21,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:2]))
+        self.say("Another trap: 1 + 1e-10 is just 1 in float32. The tiny part is rounded away.")
+        self.say("So log(1 + e) gives 0, when the true answer is about 1e-10.")
+        self.play(FadeIn(rows[2]))
+        self.say("log1p computes log(1 + e) without forming 1 + e first, and keeps the 1e-10.")
+        self.play(FadeIn(rows[3:5]))
+        self.say("expm1 is the same fix for exp(e) - 1.")
+        self.play(FadeIn(rows[5:]))
+        self.say("And log(1 + exp(100)) overflows to inf, while softplus returns 100.")
+        self.say("Rule: when a formula mixes log, exp and 1, look for the built-in version.")
         self.clear()
 
     def gelu(self) -> None:
@@ -339,6 +461,32 @@ class ElementwiseFilm(Film):
         self.say("The tanh version is a cheaper approximation of that same curve.")
         self.clear()
 
+    def bce(self) -> None:
+        """A deep-learning use: binary cross-entropy from logits."""
+        n, t = self.n, self.theme
+        rows = CodeLines(
+            "logit = torch.tensor([-200.0]); target = torch.tensor([1.0])",
+            "F.binary_cross_entropy(torch.sigmoid(logit), target)",
+            f"# {fmt(n['bce_sigmoid'])}   sigmoid(-200) is 0; log 0 is clamped at -100",
+            "F.binary_cross_entropy_with_logits(logit, target)",
+            f"# {fmt(n['bce_logits'])}   the true loss",
+            colors={2: t.error_color, 4: t.highlight_color},
+            font_size=20,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:3]))
+        self.say("Same lesson in a loss. A very wrong prediction: logit -200, target 1.")
+        self.say(
+            f"sigmoid(-200) rounds to 0, so PyTorch clamps the log, and the loss reads "
+            f"{fmt(n['bce_sigmoid'])}."
+        )
+        self.play(FadeIn(rows[3:]))
+        self.say(
+            f"The logits version folds sigmoid and log into one stable formula: "
+            f"{fmt(n['bce_logits'])}, the true loss."
+        )
+        self.say("That is why models output logits, and the loss applies the curve itself.")
+        self.clear()
+
     def summary(self) -> None:
         """The last card."""
         lines = VGroup(
@@ -346,6 +494,7 @@ class ElementwiseFilm(Film):
             self.words("the Jacobian is diagonal: backward multiplies by f'(x)", 26),
             self.words("torch.special: erf, ndtr, gammaln, xlogy and more", 26),
             self.words("one bad input gives one inf or nan, and it spreads", 26),
+            self.words("log1p, expm1, softplus, ..._with_logits: the stable versions", 26),
             self.words(
                 "x * log(y) gives nan at 0: use torch.special.xlogy",
                 26,

@@ -25,6 +25,10 @@ All notable changes to this project are recorded here. The format follows
   different lengths and dtypes, stack along dim 1 worked out row by row,
   hstack, vstack and dstack, split by a list of sizes, why cat in a loop is
   slow, and q, k and v cut from one projection with chunk.
+- Film T.10 rebuilt to meet the film standard. It adds two-input functions,
+  exp of an int tensor, a backward pass through erf worked out by hand,
+  log1p, expm1 and softplus as the stable versions, and binary cross-entropy
+  from logits.
 
 ## [0.3.0] - 2026-12-19
 
