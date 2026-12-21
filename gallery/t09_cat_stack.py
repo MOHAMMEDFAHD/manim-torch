@@ -8,21 +8,28 @@ Misunderstanding it corrects: that chunk(x, n) always gives n pieces. It
 gives pieces of size ceil(len / n), so chunk(arange(6), 4) has only 3.
 tensor_split(x, n) always gives n.
 
-Steps: two 2 x 3 slabs; cat along dim 0, then dim 1; stack along a new
-axis, and stack as unsqueeze plus cat; split, with an uneven last piece;
-the misconception; mismatched shapes, and which results share memory;
-batching with default_collate, and a U-Net skip connection.
+Steps: two 2 x 3 slabs; cat along dim 0, then dim 1; a third slab of a
+different length, and an int and a float joined; stack along a new axis,
+stack as unsqueeze plus cat, and stack along dim 1 worked out row by
+row; hstack, vstack and dstack on 1-D tensors; split, with an uneven last
+piece, split by a list of sizes, and sizes that don't add up; the
+misconception; mismatched shapes, and which results share memory; why
+growing a tensor with cat in a loop is slow; batching with
+default_collate, a U-Net skip connection, and q, k and v cut from one
+projection with chunk.
 
 Design choices: the slabs keep their own numbers, 0 to 5 and 10 to 15, so
 each one can be followed into the result. Shapes are yellow. The short last
 piece and the missing chunk are vermilion.
 
-Limits: hstack, vstack and dstack are named, not drawn.
+Limits: hstack, vstack and dstack are shown in code only.
 
 Sources: PyTorch docs for ``torch.cat``, ``torch.stack``,
 ``torch.split``, ``torch.chunk``, ``torch.tensor_split``,
-``torch.unbind`` and ``torch.utils.data.default_collate``; Ronneberger et
-al., U-Net (2015). Encyclopedia entry T.09.
+``torch.unbind``, ``torch.hstack``, ``torch.vstack``, ``torch.dstack`` and
+``torch.utils.data.default_collate``; Ronneberger et al., U-Net (2015);
+Vaswani et al., Attention Is All You Need (2017). Encyclopedia entry T.09,
+https://deepmanim.org/concepts/t09.
 
 Render it with:
 
@@ -73,6 +80,18 @@ def t09_numbers() -> dict[str, Any]:
             errors[name] = str(e)
     items = [torch.full((3,), float(i)) for i in range(4)]
     batch = default_collate(items)
+    c = torch.arange(20, 23).reshape(1, 3)
+    mixed = torch.cat([a, torch.full((1, 3), 0.5)])
+    stack1 = torch.stack([a, b], 1)
+    v, w = torch.arange(3), torch.arange(3) + 10
+    try:
+        torch.split(x, [2, 4])
+        bad_sizes = ""
+    except RuntimeError as e:
+        bad_sizes = str(e)
+    qkv = torch.arange(2 * 5 * 24.0).reshape(2, 5, 24)
+    q, k, _ = qkv.chunk(3, dim=-1)
+    rows_loop = 100
     skip = torch.zeros(1, 64, 8, 8)
     up = torch.zeros(1, 64, 8, 8)
     return {
@@ -94,6 +113,24 @@ def t09_numbers() -> dict[str, Any]:
         "batch_shape": tuple(batch.shape),
         "batch_is_stack": bool(torch.equal(batch, torch.stack(items))),
         "skip_shape": tuple(torch.cat([skip, up], dim=1).shape),
+        "c": c,
+        "cat_uneven": torch.cat([a, c]),
+        "cat_last_same": bool(torch.equal(torch.cat([a, b], -1), torch.cat([a, b], 1))),
+        "mixed_dtype": str(mixed.dtype).replace("torch.", ""),
+        "mixed_last": mixed[-1].tolist(),
+        "stack1": stack1,
+        "stack1_row1": stack1[1].tolist(),
+        "hstack_shape": tuple(torch.hstack([v, w]).shape),
+        "vstack_shape": tuple(torch.vstack([v, w]).shape),
+        "dstack_shape": tuple(torch.dstack([v, w]).shape),
+        "split_sizes": [p.tolist() for p in torch.split(x, [2, 4, 1])],
+        "bad_sizes": bad_sizes,
+        "loop_rows": rows_loop,
+        "loop_copied": rows_loop * (rows_loop + 1) // 2,
+        "q_shape": tuple(q.shape),
+        "qk_offsets": (q.storage_offset(), k.storage_offset()),
+        "q_shared": q.untyped_storage().data_ptr() == qkv.untyped_storage().data_ptr(),
+        "q_contiguous": q.is_contiguous(),
     }
 
 
@@ -109,11 +146,16 @@ class CatStackFilm(Film):
         self.theme = get_theme()
         self.promise()
         self.cat()
+        self.cat_more()
         self.stack()
+        self.stack_dim1()
         self.split()
+        self.split_sizes()
         self.chunk()
         self.edges()
+        self.loop()
         self.batching()
+        self.attention()
         self.summary()
 
     # Helpers.
@@ -158,6 +200,8 @@ class CatStackFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("Batches, skip connections and attention heads are all built this way.")
+        self.say("Two questions decide everything: which axis, and does it exist yet?")
+        self.say("By the end you will also know which of these copy, and which are free.")
         self.play(FadeOut(lines))
 
     # 1 and 2. cat.
@@ -194,6 +238,42 @@ class CatStackFilm(Film):
             run_time=1.5,
         )
         self.say("Along dim 1, b goes beside a: (2, 6). Every other axis must already match.")
+        self.say(f"dim=-1 counts from the end, so here it is dim 1 again: {n['cat_last_same']}.")
+        self.clear()
+
+    def cat_more(self) -> None:
+        """The joined axis may differ in length; dtypes are promoted."""
+        n, t = self.n, self.theme
+        a = TensorGrid(n["a"], theme=t).move_to(LEFT * 3.5 + UP * 0.9)
+        c = TensorGrid(n["c"], theme=t).move_to(LEFT * 3.5 + DOWN * 0.9)
+        names = VGroup(
+            self.mono("a  (2, 3)", 22, t.muted_text_color).next_to(a, UP, buff=0.3),
+            self.mono("c  (1, 3)", 22, t.muted_text_color).next_to(c, UP, buff=0.3),
+        )
+        self.play(FadeIn(a), FadeIn(c), FadeIn(names))
+        self.say("The tensors don't need the same length along the axis cat joins.")
+        out = TensorGrid(n["cat_uneven"], theme=t).move_to(RIGHT * 2.5)
+        code = self.mono("torch.cat([a, c])", 24).next_to(out, UP, buff=0.4)
+        shape = self.mono(self.shape_of(n["cat_uneven"]), 26, t.highlight_color).next_to(
+            out, DOWN, buff=0.35
+        )
+        self.play(FadeIn(code), ReplacementTransform(VGroup(a.copy(), c.copy()), out), run_time=1.5)
+        self.play(FadeIn(shape))
+        self.say("2 rows plus 1 row: (3, 3). Only the joined axis may differ.")
+        self.clear()
+        rows = CodeLines(
+            "torch.cat([a, torch.full((1, 3), 0.5)])",
+            f"# dtype {n['mixed_dtype']}, last row {n['mixed_last']}",
+            colors={1: t.highlight_color},
+            font_size=22,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[0]))
+        self.say("What if one is int64 and the other float? cat doesn't refuse.")
+        self.play(FadeIn(rows[1]))
+        self.say(
+            f"It promotes both to {n['mixed_dtype']}, by the rules of film T.17. "
+            "The ints become 0.0, 1.0, 2.0."
+        )
         self.clear()
 
     # 3. stack.
@@ -220,6 +300,46 @@ class CatStackFilm(Film):
         self.say(f"stack(dim=2) puts the new axis last instead: {self.n['stack2_shape']}.")
         self.clear()
 
+    def stack_dim1(self) -> None:
+        """A worked example: stack along dim 1 pairs up the rows."""
+        n, t = self.n, self.theme
+        yellow = t.highlight_color
+        a, b, names = self.slabs()
+        a.shift(UP * 0.6)
+        b.shift(UP * 0.6)
+        names.shift(UP * 0.6)
+        self.play(FadeIn(a), FadeIn(b), FadeIn(names))
+        self.say("Where the new axis goes changes what sits next to what. Try dim=1.")
+        rule = self.mono("out[i] = stack of a[i] and b[i]", 22, yellow).move_to(DOWN * 0.5)
+        self.play(FadeIn(rule))
+        self.say("Now out[i] holds row i of a and row i of b, one above the other.")
+        marks = VGroup(
+            SurroundingRectangle(VGroup(*(a.cell(1, j) for j in range(3))), color=yellow),
+            SurroundingRectangle(VGroup(*(b.cell(1, j) for j in range(3))), color=yellow),
+        )
+        out = TensorGrid(torch.tensor(n["stack1_row1"]), theme=t).move_to(DOWN * 1.8)
+        label = self.mono("torch.stack([a, b], dim=1)[1]", 20, t.muted_text_color).next_to(
+            out, LEFT, buff=0.4
+        )
+        self.play(FadeIn(marks))
+        self.play(ReplacementTransform(marks.copy(), out), FadeIn(label), run_time=1.5)
+        self.say(f"out[1] = {n['stack1_row1']}. The shape is still (2, 2, 3); the order is not.")
+        self.clear()
+        rows = CodeLines(
+            "v = torch.arange(3); w = v + 10",
+            f"torch.hstack([v, w]).shape   # {n['hstack_shape']}   like cat",
+            f"torch.vstack([v, w]).shape   # {n['vstack_shape']}  like stack",
+            f"torch.dstack([v, w]).shape   # {n['dstack_shape']}",
+            colors={1: yellow, 2: yellow},
+            font_size=21,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows))
+        self.say(
+            "hstack, vstack and dstack are shortcuts from NumPy, for horizontal, vertical, depth."
+        )
+        self.say("On 1-D tensors, hstack is cat and vstack is stack. Check the shape when unsure.")
+        self.clear()
+
     # 4. split.
     def split(self) -> None:
         """Storyboard 4: split undoes cat; the last piece is short."""
@@ -244,6 +364,30 @@ class CatStackFilm(Film):
         ).move_to(DOWN * 2.0)
         self.play(FadeIn(views))
         self.say("split returns views, so it's free. cat must copy into a new block of memory.")
+        self.clear()
+
+    def split_sizes(self) -> None:
+        """Split by a list of sizes, and sizes that don't add up."""
+        n, t = self.n, self.theme
+        x = TensorGrid(torch.arange(7), theme=t).move_to(UP * 1.6)
+        code = self.mono("torch.split(torch.arange(7), [2, 4, 1])", 22).move_to(UP * 2.5)
+        self.play(FadeIn(x), FadeIn(code))
+        self.say("Give split a list instead, and each piece gets its own size.")
+        pieces = VGroup(*(TensorGrid(torch.tensor(p), theme=t) for p in n["split_sizes"])).arrange(
+            RIGHT, buff=0.8
+        )
+        pieces.move_to(UP * 0.2)
+        self.play(ReplacementTransform(x, pieces), run_time=1.5)
+        self.say("2, then 4, then 1. The sizes must add up to 7 exactly.")
+        msg = n["bad_sizes"].split(" (")[0]
+        rows = CodeLines(
+            "torch.split(torch.arange(7), [2, 4])",
+            f"# RuntimeError: {msg}",
+            colors={1: t.error_color},
+            font_size=19,
+        ).move_to(DOWN * 1.8)
+        self.play(FadeIn(rows))
+        self.say("Edge case: sizes that add up to 6 leave one number nowhere to go, so it errors.")
         self.clear()
 
     def chunk(self) -> None:
@@ -287,6 +431,30 @@ class CatStackFilm(Film):
         self.say("And unbind undoes stack, handing back the separate slabs.")
         self.clear()
 
+    def loop(self) -> None:
+        """Growing a tensor with cat in a loop copies again and again."""
+        n, t = self.n, self.theme
+        rows = CodeLines(
+            "out = torch.empty(0, 3)",
+            "for row in rows: out = torch.cat([out, row])",
+            "# 100 rows, and each step copies everything so far",
+            f"# rows copied: 1 + 2 + ... + 100 = {n['loop_copied']}",
+            "# better: keep a Python list, then",
+            "out = torch.cat(list_of_rows)   # one copy",
+            f"# rows copied: {n['loop_rows']}",
+            colors={3: t.error_color, 6: t.highlight_color},
+            font_size=20,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:3]))
+        self.say("Because cat copies, growing a tensor one row at a time is a trap.")
+        self.play(FadeIn(rows[3]))
+        self.say(
+            f"Each step copies all the rows so far: {n['loop_copied']} row copies for 100 rows."
+        )
+        self.play(FadeIn(rows[4:]))
+        self.say("Collect the rows in a Python list, then cat once: 100 copies. Same result.")
+        self.clear()
+
     def batching(self) -> None:
         """A deep-learning use: batching and skip connections."""
         n, t = self.n, self.theme
@@ -304,6 +472,29 @@ class CatStackFilm(Film):
         self.say("That new first axis is the batch dimension.")
         self.play(FadeIn(rows[3:]))
         self.say("A U-Net joins its encoder and decoder features with cat along the channels.")
+        self.say("64 channels plus 64 channels: 128. Height and width must match.")
+        self.clear()
+
+    def attention(self) -> None:
+        """A deep-learning use: q, k and v cut from one projection."""
+        n, t = self.n, self.theme
+        rows = CodeLines(
+            "qkv = proj(x)                  # (2, 5, 24): batch, tokens, 3 x 8",
+            "q, k, v = qkv.chunk(3, dim=-1)",
+            f"q.shape = {n['q_shape']}",
+            f"storage offsets of q and k: {n['qk_offsets']}",
+            f"shares qkv's memory: {n['q_shared']}   contiguous: {n['q_contiguous']}",
+            colors={2: t.highlight_color, 3: t.highlight_color, 4: t.highlight_color},
+            font_size=21,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:2]))
+        self.say("Transformers often compute q, k and v with one big layer, then cut it.")
+        self.play(FadeIn(rows[2:4]))
+        self.say(
+            "chunk along the last axis gives three (2, 5, 8) pieces. k starts 8 numbers after q."
+        )
+        self.play(FadeIn(rows[4]))
+        self.say("They are views into qkv, so cutting is free. They are not contiguous, though.")
         self.clear()
 
     def summary(self) -> None:
@@ -312,7 +503,7 @@ class CatStackFilm(Film):
             self.words("cat(dim=k): axis k grows; every other axis must match", 26),
             self.words("stack: a new axis; shapes must be identical", 26),
             self.words("split and chunk undo cat; unbind undoes stack", 26),
-            self.words("split gives views; cat copies", 26),
+            self.words("split and chunk give views; cat copies, so cat once, not in a loop", 26),
             self.words(
                 "chunk(x, n) can give fewer than n: tensor_split gives exactly n",
                 26,

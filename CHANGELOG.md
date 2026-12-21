@@ -21,6 +21,10 @@ All notable changes to this project are recorded here. The format follows
   an index out of range, assigning with a list, a mask and index_put_, two
   index lists read as pairs, index_select and take_along_dim, and an
   embedding lookup with its gradient.
+- Film T.09 rebuilt to meet the film standard. It adds cat with tensors of
+  different lengths and dtypes, stack along dim 1 worked out row by row,
+  hstack, vstack and dstack, split by a list of sizes, why cat in a loop is
+  slow, and q, k and v cut from one projection with chunk.
 
 ## [0.3.0] - 2026-12-19
 
