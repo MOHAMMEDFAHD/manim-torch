@@ -29,6 +29,10 @@ All notable changes to this project are recorded here. The format follows
   exp of an int tensor, a backward pass through erf worked out by hand,
   log1p, expm1 and softplus as the stable versions, and binary cross-entropy
   from logits.
+- Film T.12 rebuilt to meet the film standard. It adds the sum of a stretch
+  as the difference of two totals, the exclusive scan and start offsets,
+  cumsum along each axis of a grid, a scan run backwards with flip, the extra
+  work a parallel scan does, and position ids counted from a mask.
 
 ## [0.3.0] - 2026-12-19
 
