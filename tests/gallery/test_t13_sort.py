@@ -1,6 +1,7 @@
 import math
 
 import numpy as np
+import torch
 from manim import tempconfig
 from PIL import Image
 from t13_sort import SortFilm, t13_numbers
@@ -28,6 +29,31 @@ def test_nan_sampling_and_gradient():
     assert int((n["kept_probs"] > 0).sum()) == 3
 
 
+def test_ranks_rows_and_more_picks():
+    n = t13_numbers()
+    assert n["ranks"] == [2, 0, 3, 1, 4, 5]
+    assert n["grid_values"].tolist() == [[1, 2, 3], [7, 8, 9]]
+    assert n["grid_index"] == [[1, 2, 0], [1, 2, 0]] and n["grid_gather_same"]
+    assert n["smallest"].tolist() == [1, 1] and n["kth2"] == 1
+    assert n["descending"].tolist() == [9, 5, 4, 3, 1, 1]
+    assert "out of range" in n["too_many"]
+
+
+def test_interpolation_modes_and_router():
+    n = t13_numbers()
+    assert n["quartiles"] == [1.5, 3.5, 4.75]
+    assert n["modes"] == {
+        "linear": 3.5,
+        "lower": 3.0,
+        "higher": 4.0,
+        "midpoint": 3.5,
+        "nearest": 3.0,
+    }
+    assert n["modes"]["lower"] == n["median"]
+    assert n["experts"] == [[0, 2], [2, 3], [3, 1]]
+    assert torch.allclose(n["expert_weights"].sum(-1), torch.ones(3, dtype=torch.float64))
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -38,6 +64,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert film.poster is not None
     assert "The straight line between their tops gives 2." in words
     assert "With an even count, median() gives the lower middle value: 3." in words
+    assert any(w.startswith("Sorting indices does that for every value") for w in words)
     times = [t for t, _ in film.captions]
     assert times == sorted(times)
 
