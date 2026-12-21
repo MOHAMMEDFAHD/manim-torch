@@ -26,6 +26,35 @@ def test_duplicates_masks_and_cross_entropy():
     assert np.isclose(n["loss_gather"], n["loss_ce"])
 
 
+def test_dim_zero_and_out_of_range():
+    n = t07_numbers()
+    assert n["gathered_rows"].tolist() == [[20, 11, 22]]
+    assert "out of bounds" in n["out_of_range"]
+
+
+def test_pairs_and_their_equivalents():
+    n = t07_numbers()
+    assert n["pairs"].tolist() == [12, 20]
+    assert n["rows_swapped"].tolist() == [[20, 21, 22], [10, 11, 12]]
+    assert n["broadcast"].tolist() == n["picked"].tolist()
+    assert n["index_select"].tolist() == n["picked"].tolist()
+    assert n["take_along"].tolist() == n["gathered"].tolist()
+
+
+def test_writing_with_an_index_goes_into_x():
+    n = t07_numbers()
+    assert n["list_write"].tolist() == [[-1, 11, -1], [-1, 21, -1]]
+    assert n["masked_write"].tolist() == [[10, 11, 12], [0, 0, 0]]
+    assert n["index_put_acc"][1, 1].item() == 15.0
+
+
+def test_embedding_lookup_and_gradient():
+    n = t07_numbers()
+    assert n["lookup_same"]
+    assert n["looked_up"].tolist()[0] == [6.0, 7.0, 8.0]
+    assert n["emb_grad"].tolist() == [[1.0] * 3, [0.0] * 3, [2.0] * 3, [0.0] * 3]
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -36,6 +65,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert film.poster is not None
     assert "With dim=1 the index picks a column, in the same row: x[0, 2] = 12." in words
     assert any(w.startswith("Row 1 sends both its ones") for w in words)
+    assert any(w.startswith("Column 0 reads row 1") for w in words)
     times = [t for t, _ in film.captions]
     assert times == sorted(times)
 
