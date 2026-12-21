@@ -29,6 +29,22 @@ def test_other_scans_and_nucleus():
     assert n["keep"].tolist() == [True, True, True, True, False]
 
 
+def test_range_sum_exclusive_and_axes():
+    n = t12_numbers()
+    assert n["range_sum"] == n["range_direct"] == 19.0
+    assert n["exclusive"] == [0, 3, 4, 8, 9, 14, 23, 25]
+    assert n["starts"] == [0, 3, 4] and n["ends"] == [3, 4, 8]
+    assert n["m_cum0"].tolist() == [[1, 2, 3], [5, 7, 9]]
+    assert n["m_cum1"].tolist() == [[1, 3, 6], [4, 9, 15]]
+    assert n["to_go"] == [4.0, 3.0, 3.0, 1.0]
+
+
+def test_counts_and_positions():
+    n = t12_numbers()
+    assert n["flag_count"] == [1, 1, 2] and n["flag_dtype"] == "int64"
+    assert n["positions"] == [-1, -1, 0, 1, 2]
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -39,6 +55,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert film.poster is not None
     assert "The last bar is the sum of everything: 31." in words
     assert "The first input, 3, has no total before it, so diff drops it." in words
+    assert "Subtract: 23 minus 4 is 19, and 4 + 1 + 5 + 9 is 19." in words
     times = [t for t, _ in film.captions]
     assert times == sorted(times)
 
