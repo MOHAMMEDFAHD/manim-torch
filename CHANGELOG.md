@@ -33,6 +33,10 @@ All notable changes to this project are recorded here. The format follows
   as the difference of two totals, the exclusive scan and start offsets,
   cumsum along each axis of a grid, a scan run backwards with flip, the extra
   work a parallel scan does, and position ids counted from a mask.
+- Film T.13 rebuilt to meet the film standard. It adds ranks as argsort of
+  argsort, sorting each row of a grid, the smallest values, kthvalue and k
+  too large, quantile's interpolation modes and several q at once, and a
+  mixture-of-experts router picking its top 2 experts.
 
 ## [0.3.0] - 2026-12-19
 
