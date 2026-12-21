@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.867
+We bend a grid with polar coordinates, then zoom in until the bend disappears.
+
+2
+00:00:09.867 --> 00:00:16.417
+On the left, a plain grid of (r, θ): radius along, angle up.
+
+3
+00:00:16.417 --> 00:00:25.333
+Mark one cell, at r = 2 and θ = π/4.
+
+4
+00:00:25.333 --> 00:00:31.200
+Send every point through x = r cos θ, y = r sin θ.
+
+5
+00:00:31.200 --> 00:00:36.117
+Lines of r become arcs, and lines of θ become rays.
+
+6
+00:00:36.117 --> 00:00:43.667
+The map is curved. The marked cell comes out bent, not a rectangle.
+
+7
+00:00:43.667 --> 00:00:53.100
+Now zoom in. This is the image of a cell of side h, enlarged by 1/h so it stays the same size.
+
+8
+00:00:53.100 --> 00:01:04.650
+The dashed shape is J times the square: a parallelogram, the linear guess.
+
+9
+00:01:04.650 --> 00:01:11.800
+As the cell shrinks, its image straightens out. The gap falls with h, to 0.043 of a side.
+
+10
+00:01:11.800 --> 00:01:21.600
+Close enough, the bent cell is the parallelogram. That is what f(x + δ) ≈ f(x) + J δ means.
+
+11
+00:01:21.600 --> 00:01:29.750
+Build J one entry at a time. Row 1 holds how x changes with r and with θ.
+
+12
+00:01:29.750 --> 00:01:37.583
+Row 2 holds the same for y. Each row is one output; each column is one input.
+
+13
+00:01:37.583 --> 00:01:42.817
+The first column, (0.707, 0.707), is where a step in r goes.
+
+14
+00:01:42.817 --> 00:01:47.733
+The second, (-1.41, 1.41), is where a step in θ goes.
+
+15
+00:01:47.733 --> 00:01:53.683
+They are the two sides of the parallelogram.
+
+16
+00:01:53.683 --> 00:02:03.433
+det J is the area factor, from L.08. Here it is 2, the radius r: cells far from the centre get stretched more.
+
+17
+00:02:03.433 --> 00:02:10.300
+Measure the bent cell itself. Its area ratio tends to 2 as it shrinks.
+
+18
+00:02:10.300 --> 00:02:17.450
+At r = 0 the second column is 0: turning the angle doesn't move the point at all.
+
+19
+00:02:17.450 --> 00:02:25.650
+det J = 0 there, and every cell at the centre is squashed to nothing.
+
+20
+00:02:25.650 --> 00:02:31.200
+jacrev builds J one row at a time: one backward pass per output.
+
+21
+00:02:31.200 --> 00:02:37.400
+jacfwd builds it one column at a time: one forward pass per input. Same J.
+
+22
+00:02:37.400 --> 00:02:44.267
+Reverse is cheaper when there are fewer outputs; forward, when there are fewer inputs.
+
+23
+00:02:44.267 --> 00:02:50.467
+Shapes: g takes 3 numbers and returns 2, so its Jacobian is 2 by 3.
+
+24
+00:02:50.467 --> 00:02:58.883
+Outputs come first. Each row is the gradient of one output.
+
+25
+00:02:58.883 --> 00:03:04.800
+Backprop chains Jacobians together. That is the multivariate chain rule, D.07.

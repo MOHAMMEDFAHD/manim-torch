@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.233
+torch.einsum reads a string like ij,jk->ik and does the arithmetic it describes.
+
+2
+00:00:08.233 --> 00:00:15.750
+Each letter names an index. A has indices i and j; B has j and k.
+
+3
+00:00:15.750 --> 00:00:21.983
+Draw each tensor as a node, with one leg for each index.
+
+4
+00:00:21.983 --> 00:00:28.900
+Both have a leg called j, so the two legs join.
+
+5
+00:00:28.900 --> 00:00:34.767
+j is not after the arrow, so it is summed: the joined leg disappears.
+
+6
+00:00:34.767 --> 00:00:41.317
+What is left has legs i and k. That is the result, C.
+
+7
+00:00:41.317 --> 00:00:49.783
+With real values: A is 2 x 3, B is 3 x 2, and C is A @ B.
+
+8
+00:00:49.783 --> 00:00:55.700
+For each pair i, k, walk along j, multiply, and add.
+
+9
+00:00:55.700 --> 00:01:00.617
+Row 0 of A against column 1 of B gives 28.
+
+10
+00:01:00.617 --> 00:01:07.250
+Summing over j is the whole job.
+
+11
+00:01:07.250 --> 00:01:15.083
+A letter written twice on one tensor: both legs are i, so they join into a loop.
+
+12
+00:01:15.083 --> 00:01:20.683
+The loop walks the diagonal, where both indices are equal.
+
+13
+00:01:20.683 --> 00:01:28.233
+No leg is left, so the answer is one number: the trace, 15.
+
+14
+00:01:28.233 --> 00:01:35.750
+Keep i once and you get the diagonal. Swap the letters and you get the transpose.
+
+15
+00:01:35.750 --> 00:01:43.983
+Shared letter, nothing kept: a dot product. Nothing shared: an outer product.
+
+16
+00:01:43.983 --> 00:01:49.900
+Attention scores. Q and K are (batch, heads, tokens, head size).
+
+17
+00:01:49.900 --> 00:01:57.417
+Q and K share d. It is missing after the arrow, so it will be summed.
+
+18
+00:01:57.417 --> 00:02:04.567
+They also share b and h. But b and h are after the arrow, so they are kept.
+
+19
+00:02:04.567 --> 00:02:12.117
+A common mistake: thinking every shared letter is summed. Only missing ones are.
+
+20
+00:02:12.117 --> 00:02:19.267
+d is gone. For every batch and head, each query meets each key: a 16 x 16 grid.
+
+21
+00:02:19.267 --> 00:02:27.467
+b and h are batch indices: they run in parallel and are never added together.
+
+22
+00:02:27.467 --> 00:02:34.617
+Three matrices in a chain. j = 1000 and k = 10 are summed; i and l stay.
+
+23
+00:02:34.617 --> 00:02:40.533
+PyTorch contracts two tensors at a time. Which pair goes first?
+
+24
+00:02:40.533 --> 00:02:47.083
+Sum j first: A B is only 10 x 10. Total 400,000 FLOPs.
+
+25
+00:02:47.083 --> 00:02:52.317
+Sum k first: B C is 1000 x 1000, a million numbers.
+
+26
+00:02:52.317 --> 00:02:54.667
+Total 40,000,000 FLOPs.
+
+27
+00:02:54.667 --> 00:03:02.533
+Same answer, 100 times the work. The size of the middle result decides it.
+
+28
+00:03:02.533 --> 00:03:07.800
+Without opt_einsum, torch.einsum pairs the tensors left to right.
+
+29
+00:03:07.800 --> 00:03:12.717
+So the order you write the operands in sets the cost.
+
+30
+00:03:12.717 --> 00:03:17.633
+With the opt-einsum package installed, PyTorch searches for a cheap order.
+
+31
+00:03:17.633 --> 00:03:24.233
+Without it, write the operands in a cheap order yourself.
+
+32
+00:03:24.233 --> 00:03:29.833
+Every einsum here matches the operator you would otherwise write.
+
+33
+00:03:29.833 --> 00:03:33.150
+One letter must mean one size.
+
+34
+00:03:33.150 --> 00:03:39.350
+Here j is 3 in A and 2 in the second tensor, so PyTorch refuses.
+
+35
+00:03:39.350 --> 00:03:42.350
+Transformers are full of einsums.
+
+36
+00:03:42.350 --> 00:03:50.450
+Attention scores, multi-head projections and bilinear layers are all contractions.
+
+37
+00:03:50.450 --> 00:03:55.400
+Read the string, and you know the arithmetic.

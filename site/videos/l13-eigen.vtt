@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.600
+We find them by watching which arrows keep their direction.
+
+2
+00:00:07.600 --> 00:00:15.867
+16 arrows of length 1, spread around a circle.
+
+3
+00:00:15.867 --> 00:00:24.067
+Apply A. The circle becomes an ellipse, and most arrows turn off their own line.
+
+4
+00:00:24.067 --> 00:00:29.933
+4 arrows stayed on their lines. Those lines are the eigenvector directions of A.
+
+5
+00:00:29.933 --> 00:00:34.850
+Along (0.707, 0.707), A stretches every arrow by λ = 3.
+
+6
+00:00:34.850 --> 00:00:41.717
+Along (-0.707, 0.707) the stretch is λ = 1, so those arrows don't change.
+
+7
+00:00:41.717 --> 00:00:47.917
+An eigenvector is a direction, not one arrow. −q and 2q work just as well.
+
+8
+00:00:47.917 --> 00:00:55.783
+eigh picks length 1 and some sign. Another library may pick the other sign.
+
+9
+00:00:55.783 --> 00:01:00.383
+Measured along those two directions, A is only a stretch.
+
+10
+00:01:00.383 --> 00:01:04.650
+Qᵀ A Q = diag(1, 3), up to rounding.
+
+11
+00:01:04.650 --> 00:01:19.083
+The λs add up to the trace, 1 + 3 = 4, and multiply to the determinant, 1 × 3 = 3.
+
+12
+00:01:19.083 --> 00:01:26.783
+Apply A again and again. Dividing by 3 each time keeps the plane in view.
+
+13
+00:01:26.783 --> 00:01:36.933
+Along the λ = 3 line arrows keep their length; along the other they shrink to a third.
+
+14
+00:01:36.933 --> 00:01:42.800
+The marked arrow's angle goes 22.5, 37.1, 42.4, 44.1 degrees: toward the 45° line.
+
+15
+00:01:42.800 --> 00:01:49.033
+Every arrow ends up on the largest-λ line. That is power iteration.
+
+16
+00:01:49.033 --> 00:01:53.633
+An RNN multiplies by the same weights at every step.
+
+17
+00:01:53.633 --> 00:01:58.550
+Over 50 steps, λ = 1.1 grows a vector 117 times.
+
+18
+00:01:58.550 --> 00:02:10.550
+λ = 0.9 shrinks to 0.00515: exploding and vanishing gradients.
+
+19
+00:02:10.550 --> 00:02:18.150
+Now follow one arrow and the line it starts on.
+
+20
+00:02:18.150 --> 00:02:27.300
+A rotation by 90 degrees turns it off its line, and the same happens to all 16 arrows.
+
+21
+00:02:27.300 --> 00:02:42.817
+Its eigenvalues are complex, 0+1i and 0-1i, so no real vector can stay on its line.
+
+22
+00:02:42.817 --> 00:02:49.050
+A shear. Its eigenvalues are 1 and 1, the same number twice.
+
+23
+00:02:49.050 --> 00:02:53.317
+Yet only 2 arrows, on one line, stay put.
+
+24
+00:02:53.317 --> 00:02:57.917
+The two eigenvectors eig returns are almost the same arrow.
+
+25
+00:02:57.917 --> 00:03:08.183
+A repeated eigenvalue can leave you one direction short.
+
+26
+00:03:08.183 --> 00:03:14.050
+A warning for training: the gradient of eigh divides by the gap between eigenvalues.
+
+27
+00:03:14.050 --> 00:03:23.200
+With a gap of 0.2 an eigenvector's gradient is 2.5. With a gap of 0.002 it is 250.
+
+28
+00:03:23.200 --> 00:03:30.067
+eigh for symmetric matrices gives real λs in order. eigvals works for any matrix.

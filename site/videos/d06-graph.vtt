@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.517
+We watch the graph grow line by line, read its real names, then watch it go.
+
+2
+00:00:09.517 --> 00:00:18.033
+The code on the left. The canvas on the right is empty: nothing has run yet.
+
+3
+00:00:18.033 --> 00:00:23.950
+x and w are leaves: tensors we made ourselves, with requires_grad=True.
+
+4
+00:00:23.950 --> 00:00:30.817
+Line 3 runs, and a node appears: a = x · w = 6.
+
+5
+00:00:30.817 --> 00:00:37.050
+Line 4 runs, and a node appears: b = sin(a) = -0.279.
+
+6
+00:00:37.050 --> 00:00:43.917
+Line 5 runs, and a node appears: y = b + x = 1.72.
+
+7
+00:00:43.917 --> 00:00:50.433
+x is used twice: once in x · w, and again in the final + x.
+
+8
+00:00:50.433 --> 00:00:58.950
+Two paths lead back to x. Its gradient will have to add up both of them.
+
+9
+00:00:58.950 --> 00:01:04.400
+Ask PyTorch what made y. It prints AddBackward0.
+
+10
+00:01:04.400 --> 00:01:08.350
+Every result has a grad_fn: MulBackward0, SinBackward0, AddBackward0.
+
+11
+00:01:08.350 --> 00:01:14.450
+The leaves get AccumulateGrad, where their gradient will be collected.
+
+12
+00:01:14.450 --> 00:01:18.400
+Each grad_fn's next_functions point back to its inputs.
+
+13
+00:01:18.400 --> 00:01:22.350
+From AddBackward0 they lead to SinBackward0 and AccumulateGrad.
+
+14
+00:01:22.350 --> 00:01:29.550
+Both paths from x end in the same AccumulateGrad node: PyTorch checks this is True.
+
+15
+00:01:29.550 --> 00:01:37.100
+Now y.backward(). It starts at y with gradient 1 and walks the arrows.
+
+16
+00:01:37.100 --> 00:01:42.700
+Through sin it is multiplied by cos(a): 0.96 at a.
+
+17
+00:01:42.700 --> 00:01:47.333
+w gets x · 0.96 = 1.92.
+
+18
+00:01:47.333 --> 00:01:53.533
+x gets one share through x · w, 2.88, and one through + x, 1.
+
+19
+00:01:53.533 --> 00:01:59.483
+Its AccumulateGrad node adds them: x.grad = 3.88.
+
+20
+00:01:59.483 --> 00:02:06.350
+Once backward finishes, PyTorch frees the graph and the values it saved for it.
+
+21
+00:02:06.350 --> 00:02:13.900
+Call backward a second time and it refuses. Pass retain_graph=True to keep it.
+
+22
+00:02:13.900 --> 00:02:19.133
+Inside torch.no_grad, or after detach, nothing is recorded: no grad_fn at all.
+
+23
+00:02:19.133 --> 00:02:25.050
+That is how evaluation runs without spending memory on a graph.
+
+24
+00:02:25.050 --> 00:02:32.200
+And the graph isn't fixed. Here an if picks the operation, so each call records a different graph.
+
+25
+00:02:32.200 --> 00:02:40.933
+PyTorch builds the graph fresh on every forward pass. That is define-by-run.
+
+26
+00:02:40.933 --> 00:02:47.800
+Reverse mode, D.08, is the walk over this graph, done in the right order.

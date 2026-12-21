@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.233
+Solving a linear system is the most common thing linear algebra does.
+
+2
+00:00:08.233 --> 00:00:11.900
+Two equations, two unknowns.
+
+3
+00:00:11.900 --> 00:00:18.450
+The row picture: every point on the blue line solves the first equation.
+
+4
+00:00:18.450 --> 00:00:23.717
+Every point on the white line solves the second.
+
+5
+00:00:23.717 --> 00:00:30.267
+Only one point is on both: where they cross, x = (0.8, 1.4).
+
+6
+00:00:30.267 --> 00:00:34.867
+Stack the numbers and it is A x = b.
+
+7
+00:00:34.867 --> 00:00:41.183
+torch.linalg.solve(A, b) returns that crossing point.
+
+8
+00:00:41.183 --> 00:00:46.733
+The column picture: the columns of A are two arrows, a1 and a2.
+
+9
+00:00:46.733 --> 00:00:54.283
+The question becomes: how much of each do we need to reach b?
+
+10
+00:00:54.283 --> 00:00:58.950
+Take 0.8 of a1.
+
+11
+00:00:58.950 --> 00:01:05.817
+Then add 1.4 of a2, starting from the tip. We land exactly on b.
+
+12
+00:01:05.817 --> 00:01:13.367
+The weights are the same x: rows cross where columns mix to b.
+
+13
+00:01:13.367 --> 00:01:19.317
+The yellow arrow is x = (0.8, 1.4).
+
+14
+00:01:19.317 --> 00:01:27.867
+A moves the whole grid, and carries x to b = (3, 5).
+
+15
+00:01:27.867 --> 00:01:35.067
+A⁻¹ moves everything back. The grid is square again, and b is back at x.
+
+16
+00:01:35.067 --> 00:01:43.267
+So x = A⁻¹ b. It exists exactly when det A is not zero (L.08).
+
+17
+00:01:43.267 --> 00:01:50.100
+A common belief: solve(A, b) and inv(A) @ b are the same thing, so either will do.
+
+18
+00:01:50.100 --> 00:01:56.017
+solve factorises A once and substitutes. It never builds the inverse.
+
+19
+00:01:56.017 --> 00:02:00.283
+On a badly conditioned matrix, the difference is huge.
+
+20
+00:02:00.283 --> 00:02:04.550
+inv(A) @ b leaves a residual 3.15e+11 times larger.
+
+21
+00:02:04.550 --> 00:02:14.067
+It is also slower. Reach for solve; build an inverse only when you need its entries.
+
+22
+00:02:14.067 --> 00:02:21.267
+Two lines that are almost parallel: the thin blue one runs inside the white one.
+
+23
+00:02:21.267 --> 00:02:29.033
+They still cross at exactly one point: (1, 1).
+
+24
+00:02:29.033 --> 00:02:33.950
+Change one number in b by 0.01: the line barely moves.
+
+25
+00:02:33.950 --> 00:02:37.267
+But the crossing slides far away.
+
+26
+00:02:37.267 --> 00:02:41.217
+x jumps from (1, 1) to (0, 2).
+
+27
+00:02:41.217 --> 00:02:43.883
+κ here is 402.
+
+28
+00:02:43.883 --> 00:02:52.083
+When lines are nearly parallel, small errors in b become large errors in x (L.07).
+
+29
+00:02:52.083 --> 00:02:58.283
+If the two lines are parallel, they never cross, or they are the same line.
+
+30
+00:02:58.283 --> 00:03:03.883
+The matrix is singular, and solve refuses with an error.
+
+31
+00:03:03.883 --> 00:03:09.750
+solve_ex does not raise. It returns info: 0 means success, anything else a problem.
+
+32
+00:03:09.750 --> 00:03:17.950
+That is useful inside a batch, where one bad matrix should not stop the rest.
+
+33
+00:03:17.950 --> 00:03:22.867
+solve works on batches: a thousand small systems in one call.
+
+34
+00:03:22.867 --> 00:03:28.783
+For a triangular matrix, solve_triangular substitutes row by row, in O(n²).
+
+35
+00:03:28.783 --> 00:03:34.333
+In deep learning: fitting a linear probe on frozen features is one solve.
+
+36
+00:03:34.333 --> 00:03:43.383
+Ridge regression recovers weights close to the true ones, with no training loop.
+
+37
+00:03:43.383 --> 00:03:46.733
+Solve, don't invert.

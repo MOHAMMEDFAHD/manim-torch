@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:05.267
+Matrix norms measure size. The condition number measures sensitivity.
+
+2
+00:00:05.267 --> 00:00:12.533
+Both come straight from the singular values of L.15.
+
+3
+00:00:12.533 --> 00:00:19.133
+Start with every vector of length 1: the unit circle.
+
+4
+00:00:19.133 --> 00:00:25.683
+A maps it to an ellipse. Some directions get stretched more than others.
+
+5
+00:00:25.683 --> 00:00:32.883
+The longest semi-axis is σmax = 2.19: the most A can stretch any unit vector.
+
+6
+00:00:32.883 --> 00:00:39.117
+The shortest is σmin = 0.439: the most A can shrink one.
+
+7
+00:00:39.117 --> 00:00:44.667
+The 2-norm of a matrix is exactly that largest stretch: ‖A‖₂ = σmax.
+
+8
+00:00:44.667 --> 00:00:49.983
+ord=-2 gives the smallest stretch, σmin.
+
+9
+00:00:49.983 --> 00:00:55.583
+Different norms answer different questions, from the same two numbers.
+
+10
+00:00:55.583 --> 00:01:00.817
+The Frobenius norm combines them like the sides of a right triangle.
+
+11
+00:01:00.817 --> 00:01:04.483
+Here it is 2.23.
+
+12
+00:01:04.483 --> 00:01:12.000
+It is also the square root of the sum of every squared entry. Easy to compute.
+
+13
+00:01:12.000 --> 00:01:15.317
+The nuclear norm adds them: 2.62.
+
+14
+00:01:15.317 --> 00:01:20.583
+It is used to push matrices toward low rank.
+
+15
+00:01:20.583 --> 00:01:28.450
+ord=1 and ord=inf are cheap: no singular values needed, just column and row sums.
+
+16
+00:01:28.450 --> 00:01:32.400
+A common mistake: thinking matrix_norm(A) is the 2-norm.
+
+17
+00:01:32.400 --> 00:01:35.717
+With no ord it is Frobenius.
+
+18
+00:01:35.717 --> 00:01:40.033
+That is 2.23 here, not 2.19.
+
+19
+00:01:40.033 --> 00:01:45.267
+The identity shows the gap. It stretches nothing: its 2-norm is 1.
+
+20
+00:01:45.267 --> 00:01:48.583
+But its Frobenius norm is 10.
+
+21
+00:01:48.583 --> 00:01:55.850
+Ask for ord=2 when you mean the largest stretch.
+
+22
+00:01:55.850 --> 00:02:03.317
+Now solve A x = b. Suppose b is not exact: the truth is somewhere in this small disc.
+
+23
+00:02:03.317 --> 00:02:07.917
+The disc's radius is 0.35, and b is 2 long.
+
+24
+00:02:07.917 --> 00:02:14.550
+That is a relative error of 0.175.
+
+25
+00:02:14.550 --> 00:02:20.750
+Every b in the disc gives some x. Together they fill a long thin ellipse.
+
+26
+00:02:20.750 --> 00:02:28.267
+Its axes are r/σmin and r/σmax, so its length over its width is κ = 4.98.
+
+27
+00:02:28.267 --> 00:02:32.867
+Push b in the worst direction and solve with torch.linalg.solve.
+
+28
+00:02:32.867 --> 00:02:36.817
+The relative error goes from 0.175 to 0.871.
+
+29
+00:02:36.817 --> 00:02:40.450
+That is 4.98 times bigger: exactly κ.
+
+30
+00:02:40.450 --> 00:02:49.317
+κ is the worst-case factor by which a solve can grow a relative error.
+
+31
+00:02:49.317 --> 00:03:01.367
+A_t = [[1, 1], [1, 1 + t]]. As t shrinks, its two columns point the same way.
+
+32
+00:03:01.367 --> 00:03:06.917
+Each step makes σmin ten times smaller. The ellipse flattens toward a line.
+
+33
+00:03:06.917 --> 00:03:11.233
+κ climbs from 6.85 to 4000.
+
+34
+00:03:11.233 --> 00:03:16.783
+A rule of thumb: a solve loses about log10 κ digits of accuracy.
+
+35
+00:03:16.783 --> 00:03:23.333
+float32 keeps about 7 digits. At κ near 1e7, nothing trustworthy is left.
+
+36
+00:03:23.333 --> 00:03:29.200
+At t = 0 the matrix is singular, and in theory κ is infinite.
+
+37
+00:03:29.200 --> 00:03:31.550
+PyTorch prints 5.96e+16.
+
+38
+00:03:31.550 --> 00:03:37.817
+σmin came out as 3.35e-17 after rounding, not 0.
+
+39
+00:03:37.817 --> 00:03:43.367
+Spectral normalisation divides a weight by its largest stretch, so ‖W‖₂ becomes 1.
+
+40
+00:03:43.367 --> 00:03:50.517
+Then no layer can stretch its input by more than 1. GAN critics use it to stay smooth.
+
+41
+00:03:50.517 --> 00:03:53.517
+Conditioning matters in training too.
+
+42
+00:03:53.517 --> 00:04:01.283
+A badly conditioned loss surface is slow to descend.
+
+43
+00:04:01.283 --> 00:04:06.883
+Size is the longest stretch. Sensitivity is longest over shortest.

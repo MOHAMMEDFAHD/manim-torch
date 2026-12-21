@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:11.367
+We slice a surface along x, along y, then along any direction we like.
+
+2
+00:00:11.367 --> 00:00:20.517
+Here is the surface z = x² + 3xy, and the point (1, 2), where f = 7.
+
+3
+00:00:20.517 --> 00:00:26.717
+Cut the surface with a vertical plane along x. The cut is an ordinary curve.
+
+4
+00:00:26.717 --> 00:00:34.233
+On the right is the same curve, laid flat. Its slope at the point is ∂f/∂x.
+
+5
+00:00:34.233 --> 00:00:44.100
+∂f/∂x = 2x + 3y = 8. y is held fixed; only x moves.
+
+6
+00:00:44.100 --> 00:00:53.117
+Turn the plane to point along y. Now x is fixed: ∂f/∂y = 3x = 3.
+
+7
+00:00:53.117 --> 00:01:00.950
+Any direction works. For u = (0.6, 0.8) the slope is 7.2: the directional derivative D_u f.
+
+8
+00:01:00.950 --> 00:01:08.417
+Now put the two partials together. ∇f = (8, 3), and ∇f · u = 7.2. The same slope.
+
+9
+00:01:08.417 --> 00:01:13.333
+So two numbers, the partials, give the slope in every direction.
+
+10
+00:01:13.333 --> 00:01:25.483
+That holds whenever f is smooth at the point. Near it, the surface is nearly a flat plane.
+
+11
+00:01:25.483 --> 00:01:32.000
+Now every direction at once: the slope D_u f as u turns all the way round.
+
+12
+00:01:32.000 --> 00:01:38.550
+The slope rises and falls like a wave. Opposite directions give opposite slopes.
+
+13
+00:01:38.550 --> 00:01:44.783
+The top of the wave is 8.54, not along x or y.
+
+14
+00:01:44.783 --> 00:01:50.983
+It is |∇f| = 8.54, in the direction of ∇f itself. Both partials are smaller.
+
+15
+00:01:50.983 --> 00:01:56.533
+So the steepest way up is along the gradient, not along an axis.
+
+16
+00:01:56.533 --> 00:02:04.083
+Gradient descent steps the opposite way, along -∇f, where the slope is lowest.
+
+17
+00:02:04.083 --> 00:02:11.600
+In PyTorch, jvp gives D_u f in one forward pass. That is forward mode, from D.09.
+
+18
+00:02:11.600 --> 00:02:16.517
+autograd.grad gives all the partials at once, (8, 3): reverse mode.
+
+19
+00:02:16.517 --> 00:02:22.750
+Training needs every partial of one loss, so it uses reverse mode.
+
+20
+00:02:22.750 --> 00:02:33.183
+jvp does not check that u has length 1. Double u and you get 14.4. For a slope, use a unit vector.
+
+21
+00:02:33.183 --> 00:02:40.050
+One warning. Take |x| + |y|, a pyramid with its point at the origin.
+
+22
+00:02:40.050 --> 00:02:47.517
+Step right along x and it climbs with slope 1. Step left, and it climbs with slope 1 too.
+
+23
+00:02:47.517 --> 00:02:55.033
+A slope that is the same in opposite directions can't come from any ∇f · u.
+
+24
+00:02:55.033 --> 00:03:01.233
+PyTorch still returns a gradient of 0 there: a valid choice, but not a slope.
+
+25
+00:03:01.233 --> 00:03:11.250
+∇f · u needs f to be differentiable at the point. At a corner it isn't.
+
+26
+00:03:11.250 --> 00:03:18.117
+Every step of gradient descent relies on this: -∇f is the steepest way down.

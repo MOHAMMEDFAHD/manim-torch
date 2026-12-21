@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:11.367
+We draw the field, test it with a probe, then fill x.grad in PyTorch.
+
+2
+00:00:11.367 --> 00:00:17.883
+A stretched bowl seen from above. Each ring is a contour, where f has one value.
+
+3
+00:00:17.883 --> 00:00:26.250
+The rings are packed tighter along y: f climbs four times faster that way.
+
+4
+00:00:26.250 --> 00:00:32.450
+Now compute ∇f at a grid of points and draw each one as an arrow.
+
+5
+00:00:32.450 --> 00:00:40.650
+Every arrow points outward, uphill, and the arrows are longer where the bowl is steeper.
+
+6
+00:00:40.650 --> 00:00:45.567
+Take the point (2, 0.75), on the contour f = 3.12.
+
+7
+00:00:45.567 --> 00:00:51.433
+There ∇f = (2, 3), and it meets the contour at a right angle.
+
+8
+00:00:51.433 --> 00:00:58.300
+Along the contour f doesn't change: PyTorch gives a slope of 0 that way.
+
+9
+00:00:58.300 --> 00:01:11.767
+Now a probe. A unit vector u turns round the point, and the bar shows the slope D_u f.
+
+10
+00:01:11.767 --> 00:01:18.283
+The slope is largest when u lines up with ∇f. There it equals |∇f| = 3.61.
+
+11
+00:01:18.283 --> 00:01:25.833
+Pointing the other way gives the most negative slope: the fastest way down.
+
+12
+00:01:25.833 --> 00:01:33.667
+Flip the arrow: -∇f is the fastest way down from here. Does it point at the bottom?
+
+13
+00:01:33.667 --> 00:01:36.667
+No. It misses by 35.8°.
+
+14
+00:01:36.667 --> 00:01:43.867
+It crosses the contour squarely, and on a stretched bowl that isn't toward the bottom.
+
+15
+00:01:43.867 --> 00:01:52.700
+At the minimum itself the gradient is 0: no direction goes up, and no arrow is drawn.
+
+16
+00:01:52.700 --> 00:01:58.900
+In PyTorch: mark x with requires_grad, call backward on f(x), and read x.grad, (2, 3).
+
+17
+00:01:58.900 --> 00:02:05.133
+x.grad has the same shape as x: one partial for each entry.
+
+18
+00:02:05.133 --> 00:02:13.283
+Call backward a second time and x.grad becomes (4, 6). It adds each gradient to what is there.
+
+19
+00:02:13.283 --> 00:02:19.200
+That is why training loops zero the gradients before every backward.
+
+20
+00:02:19.200 --> 00:02:25.750
+backward needs one number to differentiate. x squared has two, so it refuses.
+
+21
+00:02:25.750 --> 00:02:34.617
+torch.func.grad turns f into a new function that returns ∇f. grad_and_value returns f too.
+
+22
+00:02:34.617 --> 00:02:44.533
+Last, take small steps against the arrows, from the same point.
+
+23
+00:02:44.533 --> 00:02:50.400
+f falls from 3.12 to 8.82e-04, but the path zigzags across the narrow way.
+
+24
+00:02:50.400 --> 00:02:59.767
+That is because -∇f doesn't point at the minimum. Gradient descent, O.02, starts here.
+
+25
+00:02:59.767 --> 00:03:05.367
+Every optimizer in torch.optim starts from the arrows in x.grad.

@@ -1,0 +1,253 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.867
+The singular value decomposition, A = U Σ Vᵀ, shows what a matrix does.
+
+2
+00:00:06.867 --> 00:00:14.783
+First the geometry, then a picture rebuilt from a few layers.
+
+3
+00:00:14.783 --> 00:00:22.650
+A 2 x 2 matrix, and the unit circle: every vector of length 1.
+
+4
+00:00:22.650 --> 00:00:30.517
+A turns the circle into an ellipse. SVD explains how, in three simple moves.
+
+5
+00:00:30.517 --> 00:00:36.717
+Two special directions on the circle: v1 = (0.755, 0.655), and v2 at right angles.
+
+6
+00:00:36.717 --> 00:00:43.983
+They are the right-singular vectors: the columns of V.
+
+7
+00:00:43.983 --> 00:00:51.133
+Step 1, Vᵀ: a rotation that lays v1 on the x axis and v2 on the y axis.
+
+8
+00:00:51.133 --> 00:01:00.000
+A rotation keeps the circle a circle. Only the arrows show it has turned.
+
+9
+00:01:00.000 --> 00:01:06.833
+Step 2, Σ: stretch along the axes. x by σ1 = 2.7, y by σ2 = 0.463.
+
+10
+00:01:06.833 --> 00:01:15.700
+The circle becomes an ellipse lying flat. σ1 and σ2 are the singular values.
+
+11
+00:01:15.700 --> 00:01:21.250
+Step 3, U: one more rotation, by 22.5°.
+
+12
+00:01:21.250 --> 00:01:27.117
+It lands exactly on the ellipse A made. U Σ Vᵀ equals A: True.
+
+13
+00:01:27.117 --> 00:01:33.317
+v1 ends on the long axis, σ1 long. That is the direction A stretches most.
+
+14
+00:01:33.317 --> 00:01:40.233
+Every matrix works this way: turn, stretch along the axes, turn.
+
+15
+00:01:40.233 --> 00:01:46.783
+The same factorization, read as a sum: one layer for each singular value.
+
+16
+00:01:46.783 --> 00:01:51.050
+The first layer carries 2.7, the second only 0.463.
+
+17
+00:01:51.050 --> 00:01:58.917
+Drop the small layers and you lose little. That is the idea behind compression.
+
+18
+00:01:58.917 --> 00:02:02.233
+A grey picture is a matrix.
+
+19
+00:02:02.233 --> 00:02:07.183
+96 rows, 96 columns, one brightness per pixel.
+
+20
+00:02:07.183 --> 00:02:10.183
+Its singular values fall fast.
+
+21
+00:02:10.183 --> 00:02:14.450
+σ1 = 53.9, σ2 = 9.64, σ10 = 0.836.
+
+22
+00:02:14.450 --> 00:02:18.083
+After σ23 they drop to about 1e-15.
+
+23
+00:02:18.083 --> 00:02:24.400
+That is rounding noise, not picture.
+
+24
+00:02:24.400 --> 00:02:29.000
+The SVD writes the picture as a sum of layers.
+
+25
+00:02:29.000 --> 00:02:34.950
+Each layer is one column times one row.
+
+26
+00:02:34.950 --> 00:02:40.500
+In these tiles grey is zero, lighter is positive and darker is negative.
+
+27
+00:02:40.500 --> 00:02:44.133
+The first layer is a blurry average.
+
+28
+00:02:44.133 --> 00:02:52.600
+Each next one adds detail, weighted by its σ.
+
+29
+00:02:52.600 --> 00:02:54.950
+Keep one layer.
+
+30
+00:02:54.950 --> 00:02:59.550
+You see the overall shading, and the towers as stripes.
+
+31
+00:02:59.550 --> 00:03:03.500
+The error, in the spectral norm, is 9.64.
+
+32
+00:03:03.500 --> 00:03:08.967
+That is exactly σ2, the first value we dropped.
+
+33
+00:03:08.967 --> 00:03:12.600
+Two layers: 386 numbers instead of 9,216.
+
+34
+00:03:12.600 --> 00:03:16.800
+The error is now σ3.
+
+35
+00:03:16.800 --> 00:03:21.400
+Five layers: the sun appears, and the error is σ6.
+
+36
+00:03:21.400 --> 00:03:24.717
+It is always the next σ.
+
+37
+00:03:24.717 --> 00:03:31.150
+This is the Eckart-Young theorem: no rank-k matrix gets closer to A.
+
+38
+00:03:31.150 --> 00:03:34.150
+Ten layers: 2.5 percent error.
+
+39
+00:03:34.150 --> 00:03:39.300
+And it uses a fifth of the numbers.
+
+40
+00:03:39.300 --> 00:03:43.567
+With 23 layers the picture is exact, to rounding.
+
+41
+00:03:43.567 --> 00:03:50.483
+The error and σ24 are both rounding noise now, near 1e-14.
+
+42
+00:03:50.483 --> 00:03:56.683
+A common belief: the rank is the number of singular values that are not zero.
+
+43
+00:03:56.683 --> 00:04:02.917
+Here none are exactly zero. The smallest are about 1e-15, from rounding.
+
+44
+00:04:02.917 --> 00:04:07.833
+matrix_rank counts the values above σ1 · max(m, n) · ε.
+
+45
+00:04:07.833 --> 00:04:12.500
+Here that gives 23.
+
+46
+00:04:12.500 --> 00:04:16.767
+A 6 x 4 matrix built with rank 2.
+
+47
+00:04:16.767 --> 00:04:21.717
+Two values are tiny, and matrix_rank says 2.
+
+48
+00:04:21.717 --> 00:04:27.267
+Add noise of size 0.001 and the tiny values grow past the tolerance.
+
+49
+00:04:27.267 --> 00:04:30.933
+Now matrix_rank says 4.
+
+50
+00:04:30.933 --> 00:04:36.483
+Tell matrix_rank what counts as noise, with atol, and it says 2 again.
+
+51
+00:04:36.483 --> 00:04:44.350
+So rank is not a fact about the numbers alone. It needs a threshold.
+
+52
+00:04:44.350 --> 00:04:50.217
+One edge case. When singular values are equal, U and V are not unique.
+
+53
+00:04:50.217 --> 00:04:53.850
+Any rotation inside that equal block works.
+
+54
+00:04:53.850 --> 00:04:59.117
+So the gradient through U has no answer: NaN.
+
+55
+00:04:59.117 --> 00:05:03.717
+If your loss only needs the singular values, use svdvals.
+
+56
+00:05:03.717 --> 00:05:08.717
+Its gradient is well defined.
+
+57
+00:05:08.717 --> 00:05:16.233
+In code: svd, keep k columns, k values and k rows. The spectral error is S[k].
+
+58
+00:05:16.233 --> 00:05:20.500
+For big matrices, svd_lowrank finds only the top values.
+
+59
+00:05:20.500 --> 00:05:25.417
+It uses a few random passes instead of the full decomposition.
+
+60
+00:05:25.417 --> 00:05:29.050
+Low rank is everywhere in deep learning.
+
+61
+00:05:29.050 --> 00:05:33.967
+LoRA adds a rank-r update B @ A to frozen weights.
+
+62
+00:05:33.967 --> 00:05:42.383
+PCA and the compression of layers start from the SVD too.
+
+63
+00:05:42.383 --> 00:05:47.650
+Every matrix, as a few stretches you can rank.

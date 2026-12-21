@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.200
+We start with a strange kind of number, then run a small function on it.
+
+2
+00:00:09.200 --> 00:00:14.433
+Take a symbol ε that isn't zero, but whose square is zero.
+
+3
+00:00:14.433 --> 00:00:21.633
+Write a number as a + a′ε: a value, and a second part riding along.
+
+4
+00:00:21.633 --> 00:00:27.267
+Multiply two of them. Expand, as usual.
+
+5
+00:00:27.267 --> 00:00:35.100
+The ε² term vanishes. What's left in front of ε is a′b + ab′: the product rule.
+
+6
+00:00:35.100 --> 00:00:43.933
+For sin, the ε part becomes cos a · a′: the chain rule. Derivatives come for free.
+
+7
+00:00:43.933 --> 00:00:50.767
+Now run f(x) = (x0 · x1, sin x0) at x = (1, 2), in dual numbers.
+
+8
+00:00:50.767 --> 00:00:59.567
+Seed the tangents with v = (1, 0): x0 gets 1ε, x1 gets 0ε. We are asking about moving x0.
+
+9
+00:00:59.567 --> 00:01:05.167
+The product: value 2, tangent 1·2 + 1·0 = 2.
+
+10
+00:01:05.167 --> 00:01:09.800
+sin: value 0.841, tangent cos(1)·1 = 0.54.
+
+11
+00:01:09.800 --> 00:01:16.350
+Read the tangents off the outputs. They are a Jacobian-vector product, J v.
+
+12
+00:01:16.350 --> 00:01:23.217
+With v = e₁ that is the first column of J, which jacfwd confirms.
+
+13
+00:01:23.217 --> 00:01:29.083
+Seed v = e₂ instead and run again. Now the tangents give column 2.
+
+14
+00:01:29.083 --> 00:01:36.317
+One forward pass per input: two inputs, two passes, the whole J.
+
+15
+00:01:36.317 --> 00:01:41.917
+torch.func.jvp runs the same dual-number pass and returns J v.
+
+16
+00:01:41.917 --> 00:01:48.433
+Is this just a finite difference, as in D.01? No. That one is off by 3.32e-04.
+
+17
+00:01:48.433 --> 00:01:55.983
+Forward mode has no step and no subtraction. The ε part is exact.
+
+18
+00:01:55.983 --> 00:02:01.933
+Lay out the 2 by 2 Jacobian twice.
+
+19
+00:02:01.933 --> 00:02:08.850
+Forward mode, one pass per input, fills it column by column.
+
+20
+00:02:08.850 --> 00:02:16.717
+Reverse mode, one pass per output, fills it row by row. Same J: True.
+
+21
+00:02:16.717 --> 00:02:22.917
+The rule of thumb. Forward mode costs one pass per input; reverse, one per output.
+
+22
+00:02:22.917 --> 00:02:29.783
+A loss has one output and millions of inputs, so training uses reverse mode.
+
+23
+00:02:29.783 --> 00:02:37.300
+But a map from one number to 1000 gets its whole Jacobian from a single jvp.
+
+24
+00:02:37.300 --> 00:02:47.317
+One rule to keep: the tangent must have the same shape as x. PyTorch refuses otherwise.
+
+25
+00:02:47.317 --> 00:02:51.950
+Forward over reverse gives Hessian-vector products, D.13.

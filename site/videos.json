@@ -180,6 +180,258 @@
       "src": "manim-torch/l03-linear-map.mp4",
       "duration": 196,
       "captions": "l03-linear-map.vtt"
+    },
+    {
+      "id": "l04-matmul",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.04",
+      "src": "manim-torch/l04-matmul.mp4",
+      "duration": 386,
+      "captions": "l04-matmul.vtt"
+    },
+    {
+      "id": "l05-einsum",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.05",
+      "src": "manim-torch/l05-einsum.mp4",
+      "duration": 235,
+      "captions": "l05-einsum.vtt"
+    },
+    {
+      "id": "l06-vector-norms",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.06",
+      "src": "manim-torch/l06-vector-norms.mp4",
+      "duration": 275,
+      "captions": "l06-vector-norms.vtt"
+    },
+    {
+      "id": "l07-condition",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.07",
+      "src": "manim-torch/l07-condition.mp4",
+      "duration": 247,
+      "captions": "l07-condition.vtt"
+    },
+    {
+      "id": "l08-determinant",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.08",
+      "src": "manim-torch/l08-determinant.mp4",
+      "duration": 207,
+      "captions": "l08-determinant.vtt"
+    },
+    {
+      "id": "l09-solve",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.09",
+      "src": "manim-torch/l09-solve.mp4",
+      "duration": 227,
+      "captions": "l09-solve.vtt"
+    },
+    {
+      "id": "l10-lu",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.10",
+      "src": "manim-torch/l10-lu.mp4",
+      "duration": 303,
+      "captions": "l10-lu.vtt"
+    },
+    {
+      "id": "l11-cholesky",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.11",
+      "src": "manim-torch/l11-cholesky.mp4",
+      "duration": 225,
+      "captions": "l11-cholesky.vtt"
+    },
+    {
+      "id": "l12-qr",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.12",
+      "src": "manim-torch/l12-qr.mp4",
+      "duration": 195,
+      "captions": "l12-qr.vtt"
+    },
+    {
+      "id": "l13-eigen",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.13",
+      "src": "manim-torch/l13-eigen.mp4",
+      "duration": 210,
+      "captions": "l13-eigen.vtt"
+    },
+    {
+      "id": "l14-power-iteration",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.14",
+      "src": "manim-torch/l14-power-iteration.mp4",
+      "duration": 205,
+      "captions": "l14-power-iteration.vtt"
+    },
+    {
+      "id": "l15-svd",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.15",
+      "src": "manim-torch/l15-svd.mp4",
+      "duration": 348,
+      "captions": "l15-svd.vtt"
+    },
+    {
+      "id": "l16-pinv",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.16",
+      "src": "manim-torch/l16-pinv.mp4",
+      "duration": 205,
+      "captions": "l16-pinv.vtt"
+    },
+    {
+      "id": "l17-matrix-exp",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "L.17",
+      "src": "manim-torch/l17-matrix-exp.mp4",
+      "duration": 202,
+      "captions": "l17-matrix-exp.vtt"
+    },
+    {
+      "id": "d01-derivative",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.01",
+      "src": "manim-torch/d01-derivative.mp4",
+      "duration": 222,
+      "captions": "d01-derivative.vtt"
+    },
+    {
+      "id": "d02-directional",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.02",
+      "src": "manim-torch/d02-directional.mp4",
+      "duration": 198,
+      "captions": "d02-directional.vtt"
+    },
+    {
+      "id": "d03-gradient",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.03",
+      "src": "manim-torch/d03-gradient.mp4",
+      "duration": 185,
+      "captions": "d03-gradient.vtt"
+    },
+    {
+      "id": "d04-jacobian",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.04",
+      "src": "manim-torch/d04-jacobian.mp4",
+      "duration": 185,
+      "captions": "d04-jacobian.vtt"
+    },
+    {
+      "id": "d05-hessian",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.05",
+      "src": "manim-torch/d05-hessian.mp4",
+      "duration": 184,
+      "captions": "d05-hessian.vtt"
+    },
+    {
+      "id": "d06-graph",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.06",
+      "src": "manim-torch/d06-graph.mp4",
+      "duration": 168,
+      "captions": "d06-graph.vtt"
+    },
+    {
+      "id": "d07-chain-rule",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.07",
+      "src": "manim-torch/d07-chain-rule.mp4",
+      "duration": 161,
+      "captions": "d07-chain-rule.vtt"
+    },
+    {
+      "id": "d08-reverse-mode",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.08",
+      "src": "manim-torch/d08-reverse-mode.mp4",
+      "duration": 201,
+      "captions": "d08-reverse-mode.vtt"
+    },
+    {
+      "id": "d09-forward-mode",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.09",
+      "src": "manim-torch/d09-forward-mode.mp4",
+      "duration": 172,
+      "captions": "d09-forward-mode.vtt"
+    },
+    {
+      "id": "d10-backprop-mlp",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.10",
+      "src": "manim-torch/d10-backprop-mlp.mp4",
+      "duration": 228,
+      "captions": "d10-backprop-mlp.vtt"
+    },
+    {
+      "id": "d11-graph-control",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.11",
+      "src": "manim-torch/d11-graph-control.mp4",
+      "duration": 172,
+      "captions": "d11-graph-control.vtt"
+    },
+    {
+      "id": "d12-gradcheck",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.12",
+      "src": "manim-torch/d12-gradcheck.mp4",
+      "duration": 172,
+      "captions": "d12-gradcheck.vtt"
+    },
+    {
+      "id": "d13-hessian-vector",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.13",
+      "src": "manim-torch/d13-hessian-vector.mp4",
+      "duration": 179,
+      "captions": "d13-hessian-vector.vtt"
+    },
+    {
+      "id": "d14-integration",
+      "package": "manim-torch",
+      "published": "2026-12-21",
+      "film": "D.14",
+      "src": "manim-torch/d14-integration.mp4",
+      "duration": 139,
+      "captions": "d14-integration.vtt"
     }
   ]
 }

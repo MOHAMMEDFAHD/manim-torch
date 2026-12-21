@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.867
+One vector, several lengths. Then the shapes, where they break, and why it matters.
+
+2
+00:00:09.867 --> 00:00:16.133
+Take x = (3, -4). How long is it?
+
+3
+00:00:16.133 --> 00:00:24.333
+p = 1 walks along the grid: |3| + |-4| = 7. The taxicab length.
+
+4
+00:00:24.333 --> 00:00:31.883
+p = 2 goes straight: √(3² + -4²) = 5. The everyday length.
+
+5
+00:00:31.883 --> 00:00:37.800
+p = ∞ keeps only the biggest part: max(|x_i|) = 4.
+
+6
+00:00:37.800 --> 00:00:44.350
+ord=0 counts the parts that aren't zero: 2. Useful, but not a length.
+
+7
+00:00:44.350 --> 00:00:52.550
+One formula covers them all. p = ∞ is its limit: the biggest part wins.
+
+8
+00:00:52.550 --> 00:00:58.467
+Now compare x with y = (5, 0). Which is longer?
+
+9
+00:00:58.467 --> 00:01:07.217
+It depends on p. Under p = 1, x is longer; under p = ∞, y is. Under p = 2 they tie.
+
+10
+00:01:07.217 --> 00:01:15.450
+So a vector has no single length. Say which norm you mean.
+
+11
+00:01:15.450 --> 00:01:24.567
+Draw every vector with ‖x‖₂ = 1. That set is the unit ball. At p = 2 it is a circle.
+
+12
+00:01:24.567 --> 00:01:34.767
+x's direction meets it at x / ‖x‖₂ = (0.6, -0.8). F.normalize does exactly this.
+
+13
+00:01:34.767 --> 00:01:44.467
+Slide p down to 1. The circle becomes a diamond: |x₁| + |x₂| = 1.
+
+14
+00:01:44.467 --> 00:01:51.667
+Slide p up toward ∞. The diamond swells into a square: max(|x₁|, |x₂|) = 1.
+
+15
+00:01:51.667 --> 00:01:58.217
+Together they nest: the diamond inside the circle, the circle inside the square.
+
+16
+00:01:58.217 --> 00:02:04.417
+A smaller ball means a bigger norm, so for every x the 1-norm is largest.
+
+17
+00:02:04.417 --> 00:02:12.617
+All three are convex: the segment between two points of a ball stays inside it.
+
+18
+00:02:12.617 --> 00:02:19.483
+Now p = 0.5. PyTorch still computes the formula, but the ball caves in.
+
+19
+00:02:19.483 --> 00:02:28.283
+(1, 0) and (0, 1) are on it. Their midpoint is outside: its size is 2, not at most 1.
+
+20
+00:02:28.283 --> 00:02:35.800
+The triangle inequality fails: going via u and v is shorter, 2, than going straight, 4.
+
+21
+00:02:35.800 --> 00:02:44.950
+For p ≥ 1 it always holds. That is the line between a norm and just a formula.
+
+22
+00:02:44.950 --> 00:02:51.150
+Every point on this line fits the data equally well. Which one should we pick?
+
+23
+00:02:51.150 --> 00:03:01.167
+Regularization picks the one with the smallest norm. Grow a ball until it touches the line.
+
+24
+00:03:01.167 --> 00:03:09.267
+The circle touches at (0.4, 0.8). Both weights are non-zero.
+
+25
+00:03:09.267 --> 00:03:16.133
+The diamond touches with a corner, at (0, 1). One weight is exactly 0.
+
+26
+00:03:16.133 --> 00:03:24.600
+Its corners stick out along the axes, so they reach the line first. That is why L1 gives zeros.
+
+27
+00:03:24.600 --> 00:03:34.117
+In training: an L1 penalty makes weights sparse, L2 keeps them small, and clipping caps ‖g‖₂.
+
+28
+00:03:34.117 --> 00:03:42.317
+autograd gives (0.6, -0.8) for this norm: x / ‖x‖₂: the unit vector along x.
+
+29
+00:03:42.317 --> 00:03:50.517
+autograd gives (1, -1) for this norm: sign(x): every part pulls with the same strength.
+
+30
+00:03:50.517 --> 00:03:58.383
+autograd gives (0, -1) for this norm: only the biggest part gets a gradient.
+
+31
+00:03:58.383 --> 00:04:05.250
+At zero, x / ‖x‖₂ has no direction. PyTorch returns 0, a valid subgradient.
+
+32
+00:04:05.250 --> 00:04:13.767
+Dividing by a zero norm by hand gives nan. F.normalize guards it with a tiny eps.
+
+33
+00:04:13.767 --> 00:04:20.000
+dim picks the axis. Each row of X gets its own length.
+
+34
+00:04:20.000 --> 00:04:29.367
+F.normalize with dim=1 makes every row length 1, as embeddings are before cosine similarity.
+
+35
+00:04:29.367 --> 00:04:34.967
+Losses, weight decay, clipping and normalization all choose a norm.

@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.233
+A hand-written backward is easy to get subtly wrong. gradcheck catches it.
+
+2
+00:00:08.233 --> 00:00:13.833
+A custom autograd.Function: softmax with a backward we write ourselves.
+
+3
+00:00:13.833 --> 00:00:19.750
+forward computes y and saves it: the backward will need it.
+
+4
+00:00:19.750 --> 00:00:27.267
+backward gets the gradient g of the output and returns y · (g − ⟨g, y⟩).
+
+5
+00:00:27.267 --> 00:00:33.217
+gradcheck says True. Let's see what it checked.
+
+6
+00:00:33.217 --> 00:00:42.833
+Two Jacobians of the same softmax at x = (1, 2, 0.5), built two different ways.
+
+7
+00:00:42.833 --> 00:00:52.450
+Run the backward with e₁, e₂, e₃ as g. Each call gives one row of J.
+
+8
+00:00:52.450 --> 00:00:58.650
+Nudge one input by ±ε = 1e-06 and see how all outputs move: one column.
+
+9
+00:00:58.650 --> 00:01:04.250
+This side never calls our backward. It only runs forward.
+
+10
+00:01:04.250 --> 00:01:12.933
+gradcheck compares every cell against this tolerance.
+
+11
+00:01:12.933 --> 00:01:18.483
+The largest gap is 4.84e-11, far inside the tolerance. All nine cells pass.
+
+12
+00:01:18.483 --> 00:01:25.350
+Note the off-diagonal cells: they are not zero. Each output depends on every input.
+
+13
+00:01:25.350 --> 00:01:33.500
+Now a common mistake: treat softmax like a sigmoid, with backward g · y · (1 − y).
+
+14
+00:01:33.500 --> 00:01:39.100
+The diagonal still matches. Every off-diagonal cell is 0 instead.
+
+15
+00:01:39.100 --> 00:01:46.250
+6 of 9 cells fail, and gradcheck raises: Jacobian mismatch for output 0 with respect to input 0.
+
+16
+00:01:46.250 --> 00:01:54.117
+Softmax isn't elementwise. Its Jacobian is diag(y) − y yᵀ, full of off-diagonal terms.
+
+17
+00:01:54.117 --> 00:01:59.383
+Same correct backward. Now run the check in float32.
+
+18
+00:01:59.383 --> 00:02:03.650
+With ε = 1e-06, float32 rounding swamps the nudge.
+
+19
+00:02:03.650 --> 00:02:07.600
+Every cell fails. The largest gap is 0.0285.
+
+20
+00:02:07.600 --> 00:02:11.550
+The numeric side is wrong, not the backward.
+
+21
+00:02:11.550 --> 00:02:17.500
+PyTorch warns about it: run gradcheck in float64.
+
+22
+00:02:17.500 --> 00:02:21.450
+gradgradcheck does the same for the second derivative.
+
+23
+00:02:21.450 --> 00:02:26.050
+It passes because our backward is built from differentiable ops.
+
+24
+00:02:26.050 --> 00:02:31.917
+You need that for Hessian products (D.13) and for gradient penalties in GAN training.
+
+25
+00:02:31.917 --> 00:02:37.783
+Custom functions are how fused kernels and more stable backwards get into a model.
+
+26
+00:02:37.783 --> 00:02:47.150
+A gradcheck in float64 belongs in the unit tests of every one of them.
+
+27
+00:02:47.150 --> 00:02:52.100
+Never trust a hand-written backward until gradcheck agrees.
