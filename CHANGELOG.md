@@ -17,6 +17,10 @@ All notable changes to this project are recorded here. The format follows
   parts, negative indices, a stop past the end and an empty slice, select and
   Ellipsis, the address of one element of a 2-D slice worked out by hand, and
   the last time step of a sequence model.
+- Film T.07 rebuilt to meet the film standard. It adds gather with dim=0,
+  an index out of range, assigning with a list, a mask and index_put_, two
+  index lists read as pairs, index_select and take_along_dim, and an
+  embedding lookup with its gradient.
 
 ## [0.3.0] - 2026-12-19
 
