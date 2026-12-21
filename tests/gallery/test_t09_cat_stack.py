@@ -29,6 +29,24 @@ def test_errors_and_batching():
     assert n["skip_shape"] == (1, 128, 8, 8)
 
 
+def test_uneven_cat_promotion_and_stack_dim1():
+    n = t09_numbers()
+    assert tuple(n["cat_uneven"].shape) == (3, 3) and n["cat_last_same"]
+    assert n["mixed_dtype"] == "float32" and n["mixed_last"] == [0.5, 0.5, 0.5]
+    assert n["stack1_row1"] == [[3, 4, 5], [13, 14, 15]]
+    assert n["hstack_shape"] == (6,) and n["vstack_shape"] == (2, 3)
+    assert n["dstack_shape"] == (1, 3, 2)
+
+
+def test_split_sizes_loop_and_attention():
+    n = t09_numbers()
+    assert n["split_sizes"] == [[0, 1], [2, 3, 4, 5], [6]]
+    assert "sum exactly to 7" in n["bad_sizes"]
+    assert n["loop_copied"] == 5050
+    assert n["q_shape"] == (2, 5, 8) and n["qk_offsets"] == (0, 8)
+    assert n["q_shared"] and not n["q_contiguous"]
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -39,6 +57,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert film.poster is not None
     assert "Ask chunk for 4 pieces of 6 numbers: you get 3." in words
     assert any(w.startswith("cat along dim 0") for w in words)
+    assert "2 rows plus 1 row: (3, 3). Only the joined axis may differ." in words
     times = [t for t, _ in film.captions]
     assert times == sorted(times)
 
