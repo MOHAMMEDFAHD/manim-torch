@@ -1,85 +1,181 @@
 WEBVTT
 
 1
-00:00:01.000 --> 00:00:09.233
+00:00:01.000 --> 00:00:06.233
 exp, log, erf, gelu: most of what a network computes is element-wise.
 
 2
-00:00:09.233 --> 00:00:18.200
-Five inputs, the graph of erf, and an empty output of the same shape.
+00:00:06.233 --> 00:00:11.467
+We will follow numbers through curves, then see why backward is cheap.
 
 3
-00:00:18.200 --> 00:00:29.517
-Take x = 1: down to the axis, up to the curve, across. erf(1) = 0.843.
+00:00:11.467 --> 00:00:19.700
+And where the obvious formula breaks, and which function to use instead.
 
 4
-00:00:29.517 --> 00:00:38.217
-Every input takes the same trip on its own. None of them sees the others.
+00:00:19.700 --> 00:00:28.667
+Five inputs, the graph of erf, and an empty output of the same shape.
 
 5
-00:00:38.217 --> 00:00:45.633
-Swap the curve for exp. Same inputs, same trips, new outputs.
+00:00:28.667 --> 00:00:39.967
+Take x = 1: down to the axis, up to the curve, across. erf(1) = 0.843.
 
 6
-00:00:45.633 --> 00:00:51.183
-gammaln, the log of the gamma function, is inf at 0, -1, -2.
+00:00:39.967 --> 00:00:46.167
+Every input takes the same trip on its own. None of them sees the others.
 
 7
-00:00:51.183 --> 00:00:58.917
-So three outputs come out inf. Element-wise means each one fails alone.
+00:00:46.167 --> 00:00:55.500
+Shape (5,) in, shape (5,) out. A 3 by 4 matrix would come out 3 by 4.
 
 8
-00:00:58.917 --> 00:01:05.183
-ndtr is the normal distribution's CDF: Φ(0) = 0.5.
+00:00:55.500 --> 00:01:02.900
+Swap the curve for exp. Same inputs, same trips, new outputs.
 
 9
-00:01:05.183 --> 00:01:10.783
-The Jacobian: how each output moves when each input moves.
+00:01:02.900 --> 00:01:08.433
+gammaln, the log of the gamma function, is inf at 0, -1, -2.
 
 10
-00:01:10.783 --> 00:01:16.017
-Only the diagonal is non-zero: output i depends on input i alone.
+00:01:08.433 --> 00:01:16.167
+So three outputs come out inf. Element-wise means each one fails alone.
 
 11
-00:01:16.017 --> 00:01:23.250
-So backward just multiplies the incoming gradient by f'(x), element by element.
+00:01:16.167 --> 00:01:22.433
+ndtr is the normal distribution's CDF: Φ(0) = 0.5.
 
 12
-00:01:23.250 --> 00:01:31.717
-A common belief: 0 · log 0 is 0, so p * log(p) is safe when p has zeros.
+00:01:22.433 --> 00:01:28.333
+Some element-wise functions take two inputs. They pair numbers by position.
 
 13
-00:01:31.717 --> 00:01:35.717
-The entropy comes out nan.
+00:01:28.333 --> 00:01:36.167
+1 with 2, -2 with 1, 3 with -1. Each pair makes one output, on its own.
 
 14
-00:01:35.717 --> 00:01:42.267
-torch.log(0) is minus infinity, and 0 times minus infinity is nan, not 0.
+00:01:36.167 --> 00:01:42.033
+where picks from a or b at each position: here it is exactly maximum.
 
 15
-00:01:42.267 --> 00:01:51.100
-xlogy follows the 0 · log 0 = 0 rule, and gives 0.693, which is log 2.
+00:01:42.033 --> 00:01:48.567
+If the shapes differ, broadcasting lines them up first. That is film T.08.
 
 16
-00:01:51.100 --> 00:01:58.300
-Edge case: float32 tops out near 3.4e38. exp(89) is past that, so it is inf.
+00:01:48.567 --> 00:01:56.433
+Edge case: exp of an int tensor can't stay int, so PyTorch returns float32.
 
 17
-00:01:58.300 --> 00:02:06.500
-Outside a function's domain you get nan, and nan spreads through every sum after it.
+00:01:56.433 --> 00:02:02.033
+The Jacobian: how each output moves when each input moves.
 
 18
-00:02:06.500 --> 00:02:12.367
-In deep learning: GELU, the activation in BERT and GPT, is x times Φ(x).
+00:02:02.033 --> 00:02:07.267
+Only the diagonal is non-zero: output i depends on input i alone.
 
 19
-00:02:12.367 --> 00:02:20.517
-Φ is ndtr, the curve we just drew. Each input is scaled by how likely it is kept.
+00:02:07.267 --> 00:02:14.500
+So backward just multiplies the incoming gradient by f'(x), element by element.
 
 20
-00:02:20.517 --> 00:02:28.933
-The tanh version is a cheaper approximation of that same curve.
+00:02:14.500 --> 00:02:22.000
+Work one backward pass by hand. The loss sends back a gradient g for each output.
 
 21
-00:02:28.933 --> 00:02:33.883
+00:02:22.000 --> 00:02:30.133
+At x = 0 the slope of erf is 2 over root pi, and g is 2: 2.26.
+
+22
+00:02:30.133 --> 00:02:37.633
+At x = 1 the slope is 0.415, but g is 0, so nothing flows back.
+
+23
+00:02:37.633 --> 00:02:45.500
+PyTorch's answer matches, number by number. No 5 by 5 matrix was ever built.
+
+24
+00:02:45.500 --> 00:02:53.967
+A common belief: 0 · log 0 is 0, so p * log(p) is safe when p has zeros.
+
+25
+00:02:53.967 --> 00:02:56.967
+The entropy comes out nan.
+
+26
+00:02:56.967 --> 00:03:02.867
+Zeros in p are common: a one-hot target is mostly zeros.
+
+27
+00:03:02.867 --> 00:03:09.400
+torch.log(0) is minus infinity, and 0 times minus infinity is nan, not 0.
+
+28
+00:03:09.400 --> 00:03:18.233
+xlogy follows the 0 · log 0 = 0 rule, and gives 0.693, which is log 2.
+
+29
+00:03:18.233 --> 00:03:24.433
+Edge case: float32 tops out near 3.4e38. exp(89) is past that, so it is inf.
+
+30
+00:03:24.433 --> 00:03:30.967
+float64 reaches about 1.8e308, so there the same exp is a plain number.
+
+31
+00:03:30.967 --> 00:03:39.167
+Outside a function's domain you get nan, and nan spreads through every sum after it.
+
+32
+00:03:39.167 --> 00:03:45.667
+Another trap: 1 + 1e-10 is just 1 in float32. The tiny part is rounded away.
+
+33
+00:03:45.667 --> 00:03:52.200
+So log(1 + e) gives 0, when the true answer is about 1e-10.
+
+34
+00:03:52.200 --> 00:03:59.400
+log1p computes log(1 + e) without forming 1 + e first, and keeps the 1e-10.
+
+35
+00:03:59.400 --> 00:04:04.667
+expm1 is the same fix for exp(e) - 1.
+
+36
+00:04:04.667 --> 00:04:09.567
+And log(1 + exp(100)) overflows to inf, while softplus returns 100.
+
+37
+00:04:09.567 --> 00:04:17.433
+Rule: when a formula mixes log, exp and 1, look for the built-in version.
+
+38
+00:04:17.433 --> 00:04:23.300
+In deep learning: GELU, the activation in BERT and GPT, is x times Φ(x).
+
+39
+00:04:23.300 --> 00:04:31.433
+Φ is ndtr, the curve we just drew. Each input is scaled by how likely it is kept.
+
+40
+00:04:31.433 --> 00:04:38.333
+The tanh version is a cheaper approximation of that same curve.
+
+41
+00:04:38.333 --> 00:04:43.867
+Same lesson in a loss. A very wrong prediction: logit -200, target 1.
+
+42
+00:04:43.867 --> 00:04:50.733
+sigmoid(-200) rounds to 0, so PyTorch clamps the log, and the loss reads 100.
+
+43
+00:04:50.733 --> 00:04:56.933
+The logits version folds sigmoid and log into one stable formula: 200, the true loss.
+
+44
+00:04:56.933 --> 00:05:05.967
+That is why models output logits, and the loss applies the curve itself.
+
+45
+00:05:05.967 --> 00:05:10.900
 One curve, every number, each on its own.
