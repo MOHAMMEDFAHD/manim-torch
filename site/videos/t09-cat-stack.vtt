@@ -1,85 +1,173 @@
 WEBVTT
 
 1
-00:00:01.000 --> 00:00:07.917
+00:00:01.000 --> 00:00:05.900
 Batches, skip connections and attention heads are all built this way.
 
 2
-00:00:07.917 --> 00:00:18.883
-Two slabs of the same shape, 2 x 3. a holds 0 to 5, b holds 10 to 15.
+00:00:05.900 --> 00:00:10.800
+Two questions decide everything: which axis, and does it exist yet?
 
 3
-00:00:18.883 --> 00:00:28.183
-cat along dim 0: b slides under a. The rows add up: 2 + 2 = 4, so (4, 3).
+00:00:10.800 --> 00:00:19.000
+By the end you will also know which of these copy, and which are free.
 
 4
-00:00:28.183 --> 00:00:40.383
-Along dim 1, b goes beside a: (2, 6). Every other axis must already match.
+00:00:19.000 --> 00:00:29.967
+Two slabs of the same shape, 2 x 3. a holds 0 to 5, b holds 10 to 15.
 
 5
-00:00:40.383 --> 00:00:47.900
-stack puts b behind a, on a new axis. Shape (2, 2, 3): one more dimension.
+00:00:29.967 --> 00:00:39.267
+cat along dim 0: b slides under a. The rows add up: 2 + 2 = 4, so (4, 3).
 
 6
-00:00:47.900 --> 00:00:54.733
-stack is unsqueeze then cat: give each a new axis of size 1, then join along it.
+00:00:39.267 --> 00:00:45.467
+Along dim 1, b goes beside a: (2, 6). Every other axis must already match.
 
 7
-00:00:54.733 --> 00:01:01.333
-stack(dim=2) puts the new axis last instead: (2, 3, 2).
+00:00:45.467 --> 00:00:53.000
+dim=-1 counts from the end, so here it is dim 1 again: True.
 
 8
-00:01:01.333 --> 00:01:09.700
-split goes the other way: cut a tensor into pieces of a given size.
+00:00:53.000 --> 00:01:00.733
+The tensors don't need the same length along the axis cat joins.
 
 9
-00:01:09.700 --> 00:01:18.167
-Pieces of 3: [0, 1, 2], [3, 4, 5], and what is left, [6]. The last can be short.
+00:01:00.733 --> 00:01:08.267
+2 rows plus 1 row: (3, 3). Only the joined axis may differ.
 
 10
-00:01:18.167 --> 00:01:26.367
-split returns views, so it's free. cat must copy into a new block of memory.
+00:01:08.267 --> 00:01:14.500
+What if one is int64 and the other float? cat doesn't refuse.
 
 11
-00:01:26.367 --> 00:01:31.633
-A common belief: chunk(x, n) always gives n pieces.
+00:01:14.500 --> 00:01:27.333
+It promotes both to float32, by the rules of film T.17. The ints become 0.0, 1.0, 2.0.
 
 12
-00:01:31.633 --> 00:01:36.550
-Ask chunk for 4 pieces of 6 numbers: you get 3.
+00:01:27.333 --> 00:01:34.833
+stack puts b behind a, on a new axis. Shape (2, 2, 3): one more dimension.
 
 13
-00:01:36.550 --> 00:01:45.350
-It makes every piece ceil(6 / 4) = 2 long, and 2 + 2 + 2 already uses them all.
+00:01:34.833 --> 00:01:41.667
+stack is unsqueeze then cat: give each a new axis of size 1, then join along it.
 
 14
-00:01:45.350 --> 00:01:53.550
-tensor_split always gives exactly n pieces, as even as it can: 2, 2, 1, 1.
+00:01:41.667 --> 00:01:48.267
+stack(dim=2) puts the new axis last instead: (2, 3, 2).
 
 15
-00:01:53.550 --> 00:02:00.417
-Edge case: cat needs every axis to match except the one it joins along.
+00:01:48.267 --> 00:01:54.800
+Where the new axis goes changes what sits next to what. Try dim=1.
 
 16
-00:02:00.417 --> 00:02:05.367
-stack is stricter: the shapes must be identical.
+00:01:54.800 --> 00:02:03.800
+Now out[i] holds row i of a and row i of b, one above the other.
 
 17
-00:02:05.367 --> 00:02:11.633
-And unbind undoes stack, handing back the separate slabs.
+00:02:03.800 --> 00:02:13.267
+out[1] = [[3, 4, 5], [13, 14, 15]]. The shape is still (2, 2, 3); the order is not.
 
 18
-00:02:11.633 --> 00:02:16.550
-In deep learning: a DataLoader builds each batch by stacking samples.
+00:02:13.267 --> 00:02:18.500
+hstack, vstack and dstack are shortcuts from NumPy, for horizontal, vertical, depth.
 
 19
-00:02:16.550 --> 00:02:21.500
-That new first axis is the batch dimension.
+00:02:18.500 --> 00:02:26.700
+On 1-D tensors, hstack is cat and vstack is stack. Check the shape when unsure.
 
 20
-00:02:21.500 --> 00:02:30.550
-A U-Net joins its encoder and decoder features with cat along the channels.
+00:02:26.700 --> 00:02:35.067
+split goes the other way: cut a tensor into pieces of a given size.
 
 21
-00:02:30.550 --> 00:02:37.100
+00:02:35.067 --> 00:02:43.533
+Pieces of 3: [0, 1, 2], [3, 4, 5], and what is left, [6]. The last can be short.
+
+22
+00:02:43.533 --> 00:02:51.733
+split returns views, so it's free. cat must copy into a new block of memory.
+
+23
+00:02:51.733 --> 00:02:58.467
+Give split a list instead, and each piece gets its own size.
+
+24
+00:02:58.467 --> 00:03:05.000
+2, then 4, then 1. The sizes must add up to 7 exactly.
+
+25
+00:03:05.000 --> 00:03:13.833
+Edge case: sizes that add up to 6 leave one number nowhere to go, so it errors.
+
+26
+00:03:13.833 --> 00:03:19.100
+A common belief: chunk(x, n) always gives n pieces.
+
+27
+00:03:19.100 --> 00:03:24.000
+Ask chunk for 4 pieces of 6 numbers: you get 3.
+
+28
+00:03:24.000 --> 00:03:32.800
+It makes every piece ceil(6 / 4) = 2 long, and 2 + 2 + 2 already uses them all.
+
+29
+00:03:32.800 --> 00:03:41.000
+tensor_split always gives exactly n pieces, as even as it can: 2, 2, 1, 1.
+
+30
+00:03:41.000 --> 00:03:47.867
+Edge case: cat needs every axis to match except the one it joins along.
+
+31
+00:03:47.867 --> 00:03:52.800
+stack is stricter: the shapes must be identical.
+
+32
+00:03:52.800 --> 00:03:59.067
+And unbind undoes stack, handing back the separate slabs.
+
+33
+00:03:59.067 --> 00:04:05.933
+Because cat copies, growing a tensor one row at a time is a trap.
+
+34
+00:04:05.933 --> 00:04:12.800
+Each step copies all the rows so far: 5050 row copies for 100 rows.
+
+35
+00:04:12.800 --> 00:04:20.667
+Collect the rows in a Python list, then cat once: 100 copies. Same result.
+
+36
+00:04:20.667 --> 00:04:25.567
+In deep learning: a DataLoader builds each batch by stacking samples.
+
+37
+00:04:25.567 --> 00:04:30.500
+That new first axis is the batch dimension.
+
+38
+00:04:30.500 --> 00:04:36.033
+A U-Net joins its encoder and decoder features with cat along the channels.
+
+39
+00:04:36.033 --> 00:04:42.933
+64 channels plus 64 channels: 128. Height and width must match.
+
+40
+00:04:42.933 --> 00:04:49.800
+Transformers often compute q, k and v with one big layer, then cut it.
+
+41
+00:04:49.800 --> 00:04:57.633
+chunk along the last axis gives three (2, 5, 8) pieces. k starts 8 numbers after q.
+
+42
+00:04:57.633 --> 00:05:07.000
+They are views into qkv, so cutting is free. They are not contiguous, though.
+
+43
+00:05:07.000 --> 00:05:13.533
 Join along an axis, or add one. Cut them apart the same way.
