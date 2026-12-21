@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:10.517
+We shrink a secant into a tangent, then find out how small h can usefully get.
+
+2
+00:00:10.517 --> 00:00:18.033
+Here is sin x, and the point x = 1. How steep is the curve there?
+
+3
+00:00:18.033 --> 00:00:25.833
+Take a second point h = 1 further on. The line through both is a secant. Its slope is 0.0678.
+
+4
+00:00:25.833 --> 00:00:36.383
+That slope averages over the whole gap. It doesn't describe the point itself.
+
+5
+00:00:36.383 --> 00:00:42.300
+Shrink h. The second point slides in, and the secant turns.
+
+6
+00:00:42.300 --> 00:00:49.133
+In the limit the secant becomes the tangent. Its slope is the derivative, cos 1 = 0.54.
+
+7
+00:00:49.133 --> 00:00:53.733
+Autograd gives that number directly: sin(x).backward() puts it in x.grad.
+
+8
+00:00:53.733 --> 00:01:02.567
+Near the point, f(x + h) ≈ f(x) + f′(x)·h. The tangent is that best straight line.
+
+9
+00:01:02.567 --> 00:01:09.117
+Back to h = 1. The forward secant looks only to the right.
+
+10
+00:01:09.117 --> 00:01:14.983
+A central difference uses one point on each side: (f(x+h) - f(x-h)) / 2h.
+
+11
+00:01:14.983 --> 00:01:25.650
+Same h, much closer: 0.455 against 0.0678. The errors on the two sides cancel.
+
+12
+00:01:25.650 --> 00:01:31.200
+Each time h shrinks 10 times, the forward error shrinks about 10 times.
+
+13
+00:01:31.200 --> 00:01:39.067
+The central error shrinks about 100 times. Forward is first order; central is second.
+
+14
+00:01:39.067 --> 00:01:46.267
+Often there is no formula, only samples: here 13 values of sin x, 0.25 apart.
+
+15
+00:01:46.267 --> 00:01:53.133
+torch.gradient estimates the slope at every sample. It returns a tuple, one per dim.
+
+16
+00:01:53.133 --> 00:01:59.650
+Inside it uses central differences. At the two ends there is no point on one side.
+
+17
+00:01:59.650 --> 00:02:06.850
+So the edges fall back to one-sided differences, and miss by about ten times more.
+
+18
+00:02:06.850 --> 00:02:15.050
+edge_order=2 uses three points at each end, which brings the edges close to the rest.
+
+19
+00:02:15.050 --> 00:02:21.883
+Now the error at x = 1 for every h from 1 down to 1e-16, in float64.
+
+20
+00:02:21.883 --> 00:02:30.583
+Both axes are on a log scale, so each step is a factor of 10.
+
+21
+00:02:30.583 --> 00:02:40.550
+Start on the right. As h shrinks, the forward error falls along a line of slope 1: first order.
+
+22
+00:02:40.550 --> 00:02:45.817
+The central error falls with slope 2: second order.
+
+23
+00:02:45.817 --> 00:02:51.683
+Then both turn around. Below their best h, smaller h makes the error worse.
+
+24
+00:02:51.683 --> 00:02:56.283
+f(x + h) and f(x) agree in almost every digit.
+
+25
+00:02:56.283 --> 00:03:03.483
+Subtracting them leaves mostly rounding error, and dividing by a tiny h blows it up.
+
+26
+00:03:03.483 --> 00:03:10.317
+At h = 1e-16, x + h rounds back to x, and the forward slope is 0.
+
+27
+00:03:10.317 --> 00:03:14.950
+So smaller h is not always better.
+
+28
+00:03:14.950 --> 00:03:22.467
+Autograd has no h. It applies the rule for sin exactly: its error here is 0.
+
+29
+00:03:22.467 --> 00:03:27.067
+In float32 a central difference can't get below about 7.06e-06.
+
+30
+00:03:27.067 --> 00:03:35.483
+That is why gradcheck tests autograd against central differences in float64.
+
+31
+00:03:35.483 --> 00:03:41.717
+Every gradient in training comes from autograd, not from differences like these.

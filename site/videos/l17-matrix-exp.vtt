@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.100
+torch.linalg.matrix_exp computes it. Rotations, spirals and shears all come out.
+
+2
+00:00:09.100 --> 00:00:15.617
+Each grey arrow is A x at that point: the velocity a point there would have.
+
+3
+00:00:15.617 --> 00:00:19.883
+For this A, every arrow points round the origin.
+
+4
+00:00:19.883 --> 00:00:28.450
+Drop a point at (2, 0) and let it move with the arrows.
+
+5
+00:00:28.450 --> 00:00:38.650
+At t = π/4 it has turned 45 degrees. matrix_exp(π/4 · A) is that rotation.
+
+6
+00:00:38.650 --> 00:00:46.900
+Keep going: a full circle. e^(tA) is orthogonal, with det = 1.
+
+7
+00:00:46.900 --> 00:00:57.500
+The whole grid at once: e^(tA) carries every line round.
+
+8
+00:00:57.500 --> 00:01:09.367
+Eigenvalues -0.25 ± 1i: it turns, and -0.25 pulls it in. A spiral sink.
+
+9
+00:01:09.367 --> 00:01:19.917
+A nilpotent A: A² = 0. The flow just slides the top along.
+
+10
+00:01:19.917 --> 00:01:28.150
+The series stops after two terms: e^(tA) = I + tA, exactly.
+
+11
+00:01:28.150 --> 00:01:34.383
+A common belief: e^A means e to the power of each entry.
+
+12
+00:01:34.383 --> 00:01:40.933
+That is torch.exp. It gives this matrix: not a rotation, not even orthogonal.
+
+13
+00:01:40.933 --> 00:01:46.167
+torch.linalg.matrix_exp sums the whole series I + A + A²/2! + ...
+
+14
+00:01:46.167 --> 00:01:52.767
+and gives the 45 degree rotation. Same symbol, different function.
+
+15
+00:01:52.767 --> 00:01:59.967
+Edge case: for numbers, e^(a+b) = e^a e^b. For matrices only if AB = BA.
+
+16
+00:01:59.967 --> 00:02:05.233
+These two don't commute, and the two answers differ.
+
+17
+00:02:05.233 --> 00:02:13.100
+One rule always holds: det e^X = e^(trace X). So e^X is never singular.
+
+18
+00:02:13.100 --> 00:02:19.650
+For a small A, the series settles fast. Ten terms give nine digits.
+
+19
+00:02:19.650 --> 00:02:25.850
+For a big A, the terms grow to millions before they shrink, and cancel badly.
+
+20
+00:02:25.850 --> 00:02:30.117
+The sum comes out nearly three times too big.
+
+21
+00:02:30.117 --> 00:02:37.350
+PyTorch scales A down, uses a short series, then squares back up.
+
+22
+00:02:37.350 --> 00:02:43.900
+The step-by-step version: multiply by A once per step, A^k after k steps.
+
+23
+00:02:43.900 --> 00:02:49.167
+F^10 holds the Fibonacci numbers 34, 55 and 89.
+
+24
+00:02:49.167 --> 00:02:55.117
+matrix_power also takes negative powers: it inverts first.
+
+25
+00:02:55.117 --> 00:03:01.983
+In deep learning: some layers must stay orthogonal, as in RNNs that keep norms.
+
+26
+00:03:01.983 --> 00:03:07.217
+The model learns any skew-symmetric S. matrix_exp turns it into a rotation.
+
+27
+00:03:07.217 --> 00:03:15.950
+Gradient steps can't break the orthogonality: it comes from the map itself.
+
+28
+00:03:15.950 --> 00:03:22.183
+A matrix moves things. The exponential says how far, after any time.

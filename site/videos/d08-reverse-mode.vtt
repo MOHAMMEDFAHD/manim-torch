@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.267
+This is how loss.backward() trains every network in PyTorch.
+
+2
+00:00:08.267 --> 00:00:14.667
+While the forward pass runs, PyTorch writes down every operation.
+
+3
+00:00:14.667 --> 00:00:20.733
+x · w = 2 · 3 = 6
+
+4
+00:00:20.733 --> 00:00:24.883
+sin(6) = -0.279
+
+5
+00:00:24.883 --> 00:00:29.833
+-0.279 + 2 = 1.72. That is y.
+
+6
+00:00:29.833 --> 00:00:36.667
+Each step also saved what its backward will need. MulBackward0 keeps x and w: 2 and 3.
+
+7
+00:00:36.667 --> 00:00:42.217
+SinBackward0 keeps its input, 6, to take a cosine later. Add needs nothing.
+
+8
+00:00:42.217 --> 00:00:45.850
+They stay in memory until backward runs.
+
+9
+00:00:45.850 --> 00:00:53.083
+That is why training needs more memory than just running a model.
+
+10
+00:00:53.083 --> 00:01:01.083
+Backward starts at the end. The gradient of y with respect to itself is 1.
+
+11
+00:01:01.083 --> 00:01:09.083
+AddBackward0 passes 1 to both of its inputs: to sin, and straight back to x.
+
+12
+00:01:09.083 --> 00:01:14.200
+SinBackward0 multiplies by cos(6) = 0.96.
+
+13
+00:01:14.200 --> 00:01:22.033
+MulBackward0 sends w × 0.96 = 2.88 to x and x × 0.96 = 1.92 to w.
+
+14
+00:01:22.033 --> 00:01:28.233
+x is used twice, so its two gradients add up: 1 + 2.88 = 3.88.
+
+15
+00:01:28.233 --> 00:01:37.100
+One pass from y back to the start gave the gradient for every input.
+
+16
+00:01:37.100 --> 00:01:41.050
+Backward frees the saved tensors as it goes.
+
+17
+00:01:41.050 --> 00:01:46.967
+So a second backward has nothing to use, and PyTorch refuses.
+
+18
+00:01:46.967 --> 00:01:52.567
+retain_graph=True keeps them. Then run backward twice and read x.grad.
+
+19
+00:01:52.567 --> 00:01:57.800
+3.88 became 7.76. .grad is not replaced: new gradients add to it.
+
+20
+00:01:57.800 --> 00:02:07.317
+It is the same rule as x's two paths. That is why training loops call zero_grad().
+
+21
+00:02:07.317 --> 00:02:14.183
+Now y has two numbers. backward() refuses: which mix of them should it follow?
+
+22
+00:02:14.183 --> 00:02:21.383
+Give it a vector v. Backward returns vᵀJ: here the first row of the Jacobian.
+
+23
+00:02:21.383 --> 00:02:28.900
+v = (0, 1) gives the second row. One backward, one row. J is never built.
+
+24
+00:02:28.900 --> 00:02:32.533
+The full Jacobian agrees, row by row.
+
+25
+00:02:32.533 --> 00:02:39.450
+torch.func.vjp gives the same vᵀJ, as a function you can call.
+
+26
+00:02:39.450 --> 00:02:47.283
+A loss is one number. Its v is just 1, so one backward is all it takes.
+
+27
+00:02:47.283 --> 00:02:51.883
+That one walk fills a gradient for all 1,001,000 parameters.
+
+28
+00:02:51.883 --> 00:02:56.483
+It costs only a small multiple of the forward pass.
+
+29
+00:02:56.483 --> 00:03:00.117
+That is why training uses reverse mode.
+
+30
+00:03:00.117 --> 00:03:07.033
+The price is memory: the saved tensors wait until backward runs.
+
+31
+00:03:07.033 --> 00:03:14.950
+y.backward() does the walk we watched, and gives the same numbers.
+
+32
+00:03:14.950 --> 00:03:20.867
+Reverse mode: one walk back, every gradient, never the full Jacobian.

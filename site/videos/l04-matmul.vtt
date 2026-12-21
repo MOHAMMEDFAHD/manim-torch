@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.833
+We build one product by hand, then follow it as a map, in batches and in cost.
+
+2
+00:00:09.833 --> 00:00:16.700
+A has 2 rows and 3 columns. B has 3 rows and 2 columns.
+
+3
+00:00:16.700 --> 00:00:24.567
+Write the shapes side by side. The inner sizes, 3 and 3, must match.
+
+4
+00:00:24.567 --> 00:00:31.433
+They cancel. The outer sizes are what remain: the result is 2 by 2.
+
+5
+00:00:31.433 --> 00:00:38.667
+C[0, 0] uses row 0 of A and column 0 of B.
+
+6
+00:00:38.667 --> 00:00:45.533
+Turn the row so it lies along the column. Now the entries pair up.
+
+7
+00:00:45.533 --> 00:00:49.850
+Multiply each pair: 1×4, 2×(-1), 0×2.
+
+8
+00:00:49.850 --> 00:00:57.600
+Add the products: 2. A row times a column is a dot product.
+
+9
+00:00:57.600 --> 00:01:04.233
+That number is C[0, 0] = 2.
+
+10
+00:01:04.233 --> 00:01:13.100
+Row 0 of A against column 1 of B gives C[0, 1] = 1.
+
+11
+00:01:13.100 --> 00:01:21.967
+Row 1 of A against column 0 of B gives C[1, 0] = -3.
+
+12
+00:01:21.967 --> 00:01:29.833
+Row 1 of A against column 1 of B gives C[1, 1] = 5.
+
+13
+00:01:29.833 --> 00:01:35.067
+In PyTorch, A @ B, torch.matmul and torch.mm all give this C.
+
+14
+00:01:35.067 --> 00:01:44.217
+Every entry is a dot product, from L.01, of a row of A and a column of B.
+
+15
+00:01:44.217 --> 00:01:52.367
+Try A @ A. A row of A has 3 numbers; a column of A has only 2.
+
+16
+00:01:52.367 --> 00:01:59.600
+The pairs can't line up, so PyTorch refuses and names both shapes.
+
+17
+00:01:59.600 --> 00:02:09.433
+Now the same product as moves of the plane. Each matrix is a map, as in L.03.
+
+18
+00:02:09.433 --> 00:02:16.983
+S is a shear, [[1, 1], [0, 1]]. It slides the plane sideways.
+
+19
+00:02:16.983 --> 00:02:24.900
+Then R, [[0, -1], [1, 0]], turns it a quarter turn.
+
+20
+00:02:24.900 --> 00:02:30.450
+On the right, one matrix: R @ S = [[0, -1], [1, 1]].
+
+21
+00:02:30.450 --> 00:02:36.000
+Same grid, same arrows. R @ S means: do S first, then R.
+
+22
+00:02:36.000 --> 00:02:46.517
+The columns of R @ S are where î and ĵ end up after both moves.
+
+23
+00:02:46.517 --> 00:02:52.383
+Swap the order: S @ R = [[1, -1], [1, 0]]. A different grid.
+
+24
+00:02:52.383 --> 00:03:01.217
+Turn then shear is not shear then turn. In general A @ B ≠ B @ A.
+
+25
+00:03:01.217 --> 00:03:06.167
+In code: the two orders give different matrices.
+
+26
+00:03:06.167 --> 00:03:14.000
+The grouping does not matter, though. (R @ S) @ x equals R @ (S @ x).
+
+27
+00:03:14.000 --> 00:03:19.867
+And * is not the matrix product. It multiplies matching entries, one by one.
+
+28
+00:03:19.867 --> 00:03:29.017
+S * R is not a move of the plane made of two moves. Use @ for that.
+
+29
+00:03:29.017 --> 00:03:35.883
+matmul also takes 1-D tensors. Two vectors give their dot product, a 0-d tensor.
+
+30
+00:03:35.883 --> 00:03:42.750
+A @ v treats v as a column, multiplies, then drops that extra axis.
+
+31
+00:03:42.750 --> 00:03:52.217
+w @ A treats w as a row. The result is a vector, not a 1 by 3 matrix.
+
+32
+00:03:52.217 --> 00:04:00.883
+A batch: 4 matrices of shape (2, 3), and 4 of shape (3, 2).
+
+33
+00:04:00.883 --> 00:04:09.683
+Layer k of the output is layer k of A times layer k of B. All run in one call.
+
+34
+00:04:09.683 --> 00:04:15.600
+torch.bmm is the batched mm. Each slice matches a single product.
+
+35
+00:04:15.600 --> 00:04:21.833
+baddbmm adds a tensor to the batched product in the same call.
+
+36
+00:04:21.833 --> 00:04:28.433
+bmm wants both batches the same size. It never broadcasts.
+
+37
+00:04:28.433 --> 00:04:33.350
+torch.matmul splits each shape: the last two dims are the matrices.
+
+38
+00:04:33.350 --> 00:04:39.900
+Everything before them is batch, and the batch dims broadcast, as in T.08.
+
+39
+00:04:39.900 --> 00:04:46.733
+Batch (10, 1) with (3,) gives (10, 3). Matrices (4, 5) @ (5, 6) give (4, 6).
+
+40
+00:04:46.733 --> 00:04:54.600
+So the result has shape (10, 3, 4, 6): 30 products in one call.
+
+41
+00:04:54.600 --> 00:05:00.517
+nn.Linear on a batch of 32 examples is one matrix product.
+
+42
+00:05:00.517 --> 00:05:08.667
+addmm adds the bias in the same call: x @ Wᵀ + b. That is what F.linear runs.
+
+43
+00:05:08.667 --> 00:05:15.183
+Attention scores: batch 2 and 4 heads, so 8 products of (6, 8) @ (8, 6).
+
+44
+00:05:15.183 --> 00:05:23.417
+Most of the work in a network is matrix products like these.
+
+45
+00:05:23.417 --> 00:05:29.650
+Stack one cube for every multiply: m rows, n columns, K deep.
+
+46
+00:05:29.650 --> 00:05:36.850
+One output entry is one row of cubes going in: 3 multiplies and their adds.
+
+47
+00:05:36.850 --> 00:05:44.367
+The volume of the block is the work: 2·m·n·K flops, a multiply and an add each.
+
+48
+00:05:44.367 --> 00:05:50.967
+PyTorch's FlopCounterMode counts the same 24 for A @ B.
+
+49
+00:05:50.967 --> 00:05:57.517
+Three matrices. The grouping doesn't change the answer, but it changes the cost.
+
+50
+00:05:57.517 --> 00:06:05.317
+x @ y first makes a small (10, 5) matrix. y @ z first makes a big (100, 50) one.
+
+51
+00:06:05.317 --> 00:06:10.267
+15000 flops against 150000: 10 times the work.
+
+52
+00:06:10.267 --> 00:06:19.000
+linalg.multi_dot looks at the shapes and picks the cheap grouping for you.
+
+53
+00:06:19.000 --> 00:06:25.550
+Layers, attention and most of a network's work run on this one operation.

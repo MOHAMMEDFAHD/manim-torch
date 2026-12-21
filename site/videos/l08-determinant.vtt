@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.550
+We watch one square change area, then take the idea to 500 dimensions.
+
+2
+00:00:09.550 --> 00:00:19.250
+The square between î and ĵ has area 1. The identity matrix has det 1.
+
+3
+00:00:19.250 --> 00:00:25.767
+Apply A. î goes to (2, 1), ĵ to (1, 3). The square becomes a parallelogram.
+
+4
+00:00:25.767 --> 00:00:32.633
+Its area is 5. Every shape in the plane grows by that same factor.
+
+5
+00:00:32.633 --> 00:00:38.833
+For 2 by 2, det is ad - bc. PyTorch doesn't use that formula, though.
+
+6
+00:00:38.833 --> 00:00:45.667
+It factors A = P L U and multiplies U's diagonal: about n³ steps, not n! terms.
+
+7
+00:00:45.667 --> 00:00:56.900
+The eigenvalues multiply to det too. All three give the same area.
+
+8
+00:00:56.900 --> 00:01:02.133
+Now a mirror. The square keeps its size, but det = -1.
+
+9
+00:01:02.133 --> 00:01:14.433
+î and ĵ have swapped sides: going from î to ĵ now turns clockwise. The minus sign records that flip.
+
+10
+00:01:14.433 --> 00:01:21.567
+First B, which stretches upward: area 2.
+
+11
+00:01:21.567 --> 00:01:27.800
+Then A scales that area by 5: 2 × 5 = 10.
+
+12
+00:01:27.800 --> 00:01:38.667
+So det(AB) = det A · det B. Areas scale one after the other.
+
+13
+00:01:38.667 --> 00:01:44.533
+autograd gives the gradient of det: det A times the inverse transpose of A.
+
+14
+00:01:44.533 --> 00:01:54.267
+It only exists while det isn't 0, which is the next case.
+
+15
+00:01:54.267 --> 00:02:00.467
+Here ĵ lands on twice î. Both columns lie on one line: det = 0.
+
+16
+00:02:00.467 --> 00:02:09.983
+The whole plane is squashed onto that line. No area is left, so no way back.
+
+17
+00:02:09.983 --> 00:02:14.583
+Now 500 dimensions. Doubling every axis multiplies volume by 2^500.
+
+18
+00:02:14.583 --> 00:02:20.817
+That is far past float32's largest number, so det overflows to inf.
+
+19
+00:02:20.817 --> 00:02:27.367
+slogdet returns the sign and log|det| instead. The log is easy to store.
+
+20
+00:02:27.367 --> 00:02:32.967
+And it is right: 500 · log 2 = 347.
+
+21
+00:02:32.967 --> 00:02:39.517
+Halving every axis underflows the other way: det comes out as exactly 0.
+
+22
+00:02:39.517 --> 00:02:45.433
+slogdet still knows the volume: log|det| is minus the same number.
+
+23
+00:02:45.433 --> 00:02:51.633
+And 0.5·I is as easy to invert as any matrix: its condition number is 1.
+
+24
+00:02:51.633 --> 00:03:00.150
+So a tiny det does not mean nearly singular. det grows and shrinks with the size.
+
+25
+00:03:00.150 --> 00:03:06.350
+torch.logdet is log det for matrices with det > 0, such as a covariance Σ.
+
+26
+00:03:06.350 --> 00:03:12.867
+A negative det has no real log, so logdet gives nan. slogdet keeps the sign apart.
+
+27
+00:03:12.867 --> 00:03:20.967
+Gaussian likelihoods and normalizing flows add up log-determinants like these.
+
+28
+00:03:20.967 --> 00:03:26.567
+Areas, flips and log-volumes: one number, read off one factorization.

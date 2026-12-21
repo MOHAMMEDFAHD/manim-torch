@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:09.517
+These rules cause most training bugs. We draw .grad as a bucket and watch it fill.
+
+2
+00:00:09.517 --> 00:00:16.317
+A leaf w with requires_grad=True. Its .grad starts empty: None.
+
+3
+00:00:16.317 --> 00:00:22.433
+Call backward once. d(2w)/dw = 2, so the bucket holds 2.
+
+4
+00:00:22.433 --> 00:00:28.867
+Call it again. The new 2 is added, not swapped in: 4.
+
+5
+00:00:28.867 --> 00:00:34.817
+A third time: 6. Three calls, three pours.
+
+6
+00:00:34.817 --> 00:00:41.017
+zero_grad empties it. Since PyTorch 2.0 it sets .grad to None rather than to 0.
+
+7
+00:00:41.017 --> 00:00:48.883
+Training loops call it every step, so each step starts from an empty bucket.
+
+8
+00:00:48.883 --> 00:00:55.433
+Adding up is deliberate. Say a batch of 8 doesn't fit in memory.
+
+9
+00:00:55.433 --> 00:01:00.667
+Run it as 4 micro-batches of 2, each loss divided by 4.
+
+10
+00:01:00.667 --> 00:01:06.900
+Call backward on each one, and don't zero the bucket in between.
+
+11
+00:01:06.900 --> 00:01:10.850
+The bucket ends up holding the full-batch gradient.
+
+12
+00:01:10.850 --> 00:01:17.450
+That is gradient accumulation: big batches on a small GPU.
+
+13
+00:01:17.450 --> 00:01:24.317
+Now z = (w · w).detach() · w. w reaches z along two paths.
+
+14
+00:01:24.317 --> 00:01:32.183
+detach keeps the value but cuts the edge. Gradient can't flow back through it.
+
+15
+00:01:32.183 --> 00:01:39.017
+Only the direct path counts: w.grad = w · w = 1, not the 3 of w³.
+
+16
+00:01:39.017 --> 00:01:47.533
+detach is how you freeze part of a model, or stop a target from being trained.
+
+17
+00:01:47.533 --> 00:01:52.483
+A common mistake: treating detach as a copy.
+
+18
+00:01:52.483 --> 00:01:59.683
+It isn't. y points at the same memory as x; it only leaves the graph.
+
+19
+00:01:59.683 --> 00:02:07.233
+Write into y, and x changes too. For a real copy, use x.detach().clone().
+
+20
+00:02:07.233 --> 00:02:16.033
+Only leaves get a bucket. b = a · 3 is made by an operation, so it isn't a leaf.
+
+21
+00:02:16.033 --> 00:02:23.267
+After backward, b.grad is None. Call b.retain_grad() first if you want it.
+
+22
+00:02:23.267 --> 00:02:28.867
+Inside torch.no_grad the values are computed, but nothing is recorded.
+
+23
+00:02:28.867 --> 00:02:34.467
+enable_grad switches recording back on inside it, for one block.
+
+24
+00:02:34.467 --> 00:02:38.100
+inference_mode goes further and skips more bookkeeping.
+
+25
+00:02:38.100 --> 00:02:46.517
+The price: its tensors can never be used by autograd later.
+
+26
+00:02:46.517 --> 00:02:51.783
+Most gradient bugs are one of these rules, forgotten.

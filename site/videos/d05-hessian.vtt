@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.600
+Three surfaces, their second derivatives, and what those numbers predict.
+
+2
+00:00:08.600 --> 00:00:14.833
+A bowl. At its centre ∇f = 0: the ground is level.
+
+3
+00:00:14.833 --> 00:00:21.700
+H holds the second derivatives. Both eigenvalues are positive: it curves up every way.
+
+4
+00:00:21.700 --> 00:00:27.017
+So the centre is a minimum.
+
+5
+00:00:27.017 --> 00:00:33.933
+Flip it into a dome. Both eigenvalues are negative: a maximum.
+
+6
+00:00:33.933 --> 00:00:40.450
+A saddle. ∇f = (0, 0) here too, but one eigenvalue is positive and one negative.
+
+7
+00:00:40.450 --> 00:00:49.967
+Up one way, down the other. ∇f = 0 alone doesn't tell you it's a minimum.
+
+8
+00:00:49.967 --> 00:00:55.833
+Now a saddle turned by 45°: f = 2xy. Its H is not diagonal.
+
+9
+00:00:55.833 --> 00:01:03.350
+Along x or along y, f doesn't bend at all. The bending is on the diagonals.
+
+10
+00:01:03.350 --> 00:01:06.667
+The eigenvectors of H find them.
+
+11
+00:01:06.667 --> 00:01:12.267
+Along (0.707, 0.707) the surface bends up, with curvature 2.
+
+12
+00:01:12.267 --> 00:01:18.817
+Along (-0.707, 0.707) it bends down, with -2. These are the principal axes.
+
+13
+00:01:18.817 --> 00:01:25.733
+H is symmetric: ∂²f/∂x∂y = ∂²f/∂y∂x. torch.func.hessian is jacfwd of jacrev.
+
+14
+00:01:25.733 --> 00:01:32.600
+A curved function, cos x · cos y, sliced along x through (0.4, 0.2).
+
+15
+00:01:32.600 --> 00:01:40.433
+The gradient and H build a quadratic model at the point. Near it, the two curves touch.
+
+16
+00:01:40.433 --> 00:01:46.633
+Farther out they drift apart. The model is good near x, and only near x.
+
+17
+00:01:46.633 --> 00:01:54.500
+Ten times farther, the error grows about 1322 times: it shrinks like distance cubed.
+
+18
+00:01:54.500 --> 00:02:00.733
+One warning. These two functions have exactly the same Hessian at 0.
+
+19
+00:02:00.733 --> 00:02:06.933
+x² + y⁴ has a minimum there; x² + y³ doesn't, since y³ goes negative.
+
+20
+00:02:06.933 --> 00:02:14.483
+With a zero eigenvalue the second derivatives can't decide. The test is inconclusive.
+
+21
+00:02:14.483 --> 00:02:20.350
+Last, a narrow valley. Its curvatures are 1 along x and 25 along y.
+
+22
+00:02:20.350 --> 00:02:31.217
+That ratio, 25, is the condition number. It decides how fast descent can go.
+
+23
+00:02:31.217 --> 00:02:38.367
+A step small enough not to overshoot across y is tiny along x. The walk bounces and crawls.
+
+24
+00:02:38.367 --> 00:02:45.883
+After 30 steps it is still at x = 0.227. Gradient descent, O.02, picks this up.
+
+25
+00:02:45.883 --> 00:02:51.433
+And H has n² entries: for a million parameters, 4 TB in float32.
+
+26
+00:02:51.433 --> 00:02:58.883
+So large models use Hessian-vector products instead, D.13.
+
+27
+00:02:58.883 --> 00:03:04.150
+Second-order optimizers and learning-rate limits both read these curvatures.

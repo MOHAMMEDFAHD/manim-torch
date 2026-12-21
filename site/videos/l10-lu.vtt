@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.550
+Behind solve, det and inv, PyTorch factors the matrix into three simple pieces.
+
+2
+00:00:08.550 --> 00:00:15.100
+Start with A. Elimination clears the numbers below the diagonal, column by column.
+
+3
+00:00:15.100 --> 00:00:22.617
+L will keep the multipliers. P will keep the row swaps. Both start as the identity.
+
+4
+00:00:22.617 --> 00:00:28.850
+Column 1: look down it for the largest number, in absolute value.
+
+5
+00:00:28.850 --> 00:00:38.167
+It is 4, in row 2. That will be the pivot.
+
+6
+00:00:38.167 --> 00:00:45.117
+Swap rows 1 and 2. P does the same swap, so it remembers.
+
+7
+00:00:45.117 --> 00:00:53.067
+Row 2: the multiplier is the number below the pivot over the pivot.
+
+8
+00:00:53.067 --> 00:00:59.183
+Subtract 0.5 times row 1 from row 2: a zero appears.
+
+9
+00:00:59.183 --> 00:01:05.483
+And 0.5 goes into L, in row 2, column 1.
+
+10
+00:01:05.483 --> 00:01:13.433
+Row 3: the multiplier is the number below the pivot over the pivot.
+
+11
+00:01:13.433 --> 00:01:19.550
+Subtract 0.25 times row 1 from row 3: a zero appears.
+
+12
+00:01:19.550 --> 00:01:25.450
+And 0.25 goes into L, in row 3, column 1.
+
+13
+00:01:25.450 --> 00:01:31.683
+Column 2: look down it for the largest number, in absolute value.
+
+14
+00:01:31.683 --> 00:01:38.683
+It is 2, already on the diagonal. No swap needed.
+
+15
+00:01:38.683 --> 00:01:46.633
+Row 3: the multiplier is the number below the pivot over the pivot.
+
+16
+00:01:46.633 --> 00:01:52.750
+Subtract 0.5 times row 2 from row 3: a zero appears.
+
+17
+00:01:52.750 --> 00:01:59.650
+And 0.5 goes into L, in row 3, column 2.
+
+18
+00:01:59.650 --> 00:02:05.517
+Every number below the diagonal is zero. What is left is U, upper triangular.
+
+19
+00:02:05.517 --> 00:02:15.067
+L is lower triangular with ones on its diagonal, and holds every multiplier.
+
+20
+00:02:15.067 --> 00:02:21.617
+PyTorch writes it with P on the left: A = P L U.
+
+21
+00:02:21.617 --> 00:02:28.850
+torch.linalg.lu returns the three matrices we built. They multiply back to A.
+
+22
+00:02:28.850 --> 00:02:34.400
+A common belief: rows only need swapping when a pivot is exactly zero.
+
+23
+00:02:34.400 --> 00:02:41.917
+Here the first pivot is 1e-20. Not zero, so we could keep going without a swap.
+
+24
+00:02:41.917 --> 00:02:48.150
+The multiplier is 1e+20, and 1 minus it rounds to minus it.
+
+25
+00:02:48.150 --> 00:02:55.017
+The 1 was lost, and x comes out (0, 1). Far from (1, 1).
+
+26
+00:02:55.017 --> 00:02:59.933
+Swap first and the pivot is 1. The answer is right.
+
+27
+00:02:59.933 --> 00:03:05.167
+Picking the largest pivot keeps every multiplier at most 1 in size.
+
+28
+00:03:05.167 --> 00:03:13.033
+On a random 100 x 100 matrix, the largest entry of L is 1.
+
+29
+00:03:13.033 --> 00:03:18.300
+Triangular matrices have an easy determinant: multiply the diagonal.
+
+30
+00:03:18.300 --> 00:03:24.500
+So det A = -1 x 1 x 4 x 2 x 1 = -8.
+
+31
+00:03:24.500 --> 00:03:30.767
+That is how torch.linalg.det computes it, and slogdet too.
+
+32
+00:03:30.767 --> 00:03:38.283
+Row 2 of S is twice row 1, so S is singular. The factorization still finishes.
+
+33
+00:03:38.283 --> 00:03:45.800
+The sign is on U's diagonal: the last pivot is 0, so det S = 0.
+
+34
+00:03:45.800 --> 00:03:51.033
+lu_factor_ex reports it: info = 3, the 1-based place of the zero.
+
+35
+00:03:51.033 --> 00:03:58.267
+lu_factor raises instead, because solving with that U would divide by zero.
+
+36
+00:03:58.267 --> 00:04:04.817
+lu_factor keeps L and U in one matrix. L's ones are not stored.
+
+37
+00:04:04.817 --> 00:04:11.050
+Below the diagonal: the multipliers of L. On and above it: U.
+
+38
+00:04:11.050 --> 00:04:19.200
+pivots = [2, 2, 3]: at step 1 row 1 swapped with row 2; then no more swaps.
+
+39
+00:04:19.200 --> 00:04:24.750
+Factoring costs about n³ work. Each new right-hand side then costs only n².
+
+40
+00:04:24.750 --> 00:04:30.983
+So factor once and reuse it, for any number of right-hand sides.
+
+41
+00:04:30.983 --> 00:04:37.900
+lu_unpack turns the packed form back into P, L and U.
+
+42
+00:04:37.900 --> 00:04:42.817
+In deep learning: normalizing flows need log|det W| at every step.
+
+43
+00:04:42.817 --> 00:04:49.050
+Glow stores its mixing weights already split into P, L and U.
+
+44
+00:04:49.050 --> 00:04:58.417
+Then the log-determinant is a sum over U's diagonal: n work instead of n³.
+
+45
+00:04:58.417 --> 00:05:03.050
+Eliminate, write it down, and reuse it.

@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.550
+We follow one example through a small network, then a batch, then depth.
+
+2
+00:00:08.550 --> 00:00:13.467
+A network with 3 inputs, 5 hidden neurons and 3 outputs.
+
+3
+00:00:13.467 --> 00:00:19.300
+Thicker lines are bigger weights: blue ones are positive, red ones negative.
+
+4
+00:00:19.300 --> 00:00:25.767
+One example goes in: x = (1.54, -0.293, -2.18).
+
+5
+00:00:25.767 --> 00:00:33.833
+The first layer mixes x with W¹, adds b¹, and tanh squashes the result.
+
+6
+00:00:33.833 --> 00:00:39.433
+The second layer turns those 5 numbers into 3 scores.
+
+7
+00:00:39.433 --> 00:00:45.100
+softmax turns the scores into probabilities: (0.415, 0.311, 0.274).
+
+8
+00:00:45.100 --> 00:00:52.967
+The right answer is class 0, so the loss is -log 0.415 = 0.879.
+
+9
+00:00:52.967 --> 00:01:01.233
+Backward starts at the output: δ² = p - onehot(y) = (-0.585, 0.311, 0.274).
+
+10
+00:01:01.233 --> 00:01:07.433
+Each weight's gradient is the δ at its head times the value at its tail.
+
+11
+00:01:07.433 --> 00:01:14.583
+The biggest here: (-0.585) × (-0.943) = 0.551.
+
+12
+00:01:14.583 --> 00:01:20.783
+δ² goes back through the same weights, then tanh's slope, 1 - a², scales it.
+
+13
+00:01:20.783 --> 00:01:27.450
+That gives δ¹ = (0.108, 0.133, -0.00392, -0.083, 0.00552).
+
+14
+00:01:27.450 --> 00:01:34.050
+Same rule one layer down: 0.133 × (-2.18) = -0.289.
+
+15
+00:01:34.050 --> 00:01:45.283
+The same steps in PyTorch. This code runs while the film renders.
+
+16
+00:01:45.283 --> 00:01:49.883
+allclose prints True: the formulas give exactly what loss.backward() gives.
+
+17
+00:01:49.883 --> 00:01:59.400
+And the loss is 0.879, the same as in the diagram.
+
+18
+00:01:59.400 --> 00:02:04.317
+One SGD step moves every weight a little against its gradient.
+
+19
+00:02:04.317 --> 00:02:08.583
+p for class 0 rises from 0.415 to 0.799.
+
+20
+00:02:08.583 --> 00:02:15.533
+And the loss falls from 0.879 to 0.224.
+
+21
+00:02:15.533 --> 00:02:21.450
+Training uses a batch. Here 4 examples go through at once.
+
+22
+00:02:21.450 --> 00:02:28.967
+Each example gets its own row of δ. cross_entropy averages, so δ is divided by 4.
+
+23
+00:02:28.967 --> 00:02:36.167
+Every weight gradient is now a sum over the batch: one matrix product, Δᵀ A.
+
+24
+00:02:36.167 --> 00:02:43.683
+A bias is added to every example, so its gradient is δ summed over the batch.
+
+25
+00:02:43.683 --> 00:02:49.633
+All three match what loss.backward() put in .grad.
+
+26
+00:02:49.633 --> 00:02:56.183
+δ¹ is multiplied by tanh's slope, 1 - a², at each hidden unit.
+
+27
+00:02:56.183 --> 00:03:01.100
+Make the input 10 times bigger. tanh flattens out near ±1.
+
+28
+00:03:01.100 --> 00:03:07.617
+Its slope drops to about 0, so almost no δ gets through to the first layer.
+
+29
+00:03:07.617 --> 00:03:16.217
+That is why inputs are normalised and weights start small.
+
+30
+00:03:16.217 --> 00:03:23.083
+Now 10 layers of Linear and tanh, and the size of each layer's gradient.
+
+31
+00:03:23.083 --> 00:03:28.633
+The last layer gets 0.0158; the first gets 2.04e-04, about 78 times less.
+
+32
+00:03:28.633 --> 00:03:35.467
+Every layer multiplies δ by Wᵀ and a slope below 1, so it shrinks on the way.
+
+33
+00:03:35.467 --> 00:03:41.733
+These are vanishing gradients: the early layers learn slowly.
+
+34
+00:03:41.733 --> 00:03:47.650
+loss.backward() does all of this, for every weight, in one walk.

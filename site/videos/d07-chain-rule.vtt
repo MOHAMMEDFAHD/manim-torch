@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.233
+One rule, three pictures: numbers, matrices, and a graph with two paths.
+
+2
+00:00:08.233 --> 00:00:15.433
+Start with numbers: y = exp(sin(x²)) at x = 0.5, a chain of three steps.
+
+3
+00:00:15.433 --> 00:00:21.033
+Nudge x. Squaring stretches the nudge by 2x = 1.
+
+4
+00:00:21.033 --> 00:00:25.983
+sin stretches what arrives by cos(x²) = 0.969.
+
+5
+00:00:25.983 --> 00:00:30.300
+exp stretches it again, by 1.28.
+
+6
+00:00:30.300 --> 00:00:34.933
+The stretches multiply. That product is dy/dx.
+
+7
+00:00:34.933 --> 00:00:41.850
+y.backward() gives the same number. Every local derivative was used once.
+
+8
+00:00:41.850 --> 00:00:48.367
+Now vectors. A small network takes 5 numbers to 4, then to 3, then to one.
+
+9
+00:00:48.367 --> 00:00:55.200
+Each step has a Jacobian. The last step's is on the left: J = J3 J2 J1.
+
+10
+00:00:55.200 --> 00:01:02.400
+Each block is drawn entry by entry. Neighbouring sizes match, so they can be multiplied.
+
+11
+00:01:02.400 --> 00:01:09.633
+PyTorch's Jacobian of the whole chain, 1 by 5, equals that product.
+
+12
+00:01:09.633 --> 00:01:14.583
+Group from the left first: J3 times J2.
+
+13
+00:01:14.583 --> 00:01:20.183
+A row times a matrix: still one row. 24 flops.
+
+14
+00:01:20.183 --> 00:01:24.450
+Then that row times J1: 64 flops in all.
+
+15
+00:01:24.450 --> 00:01:31.083
+Every middle result was a single row.
+
+16
+00:01:31.083 --> 00:01:36.033
+Now from the right: J2 times J1 first.
+
+17
+00:01:36.033 --> 00:01:43.233
+That is a whole matrix times a matrix: a 3 by 5 result, 120 flops.
+
+18
+00:01:43.233 --> 00:01:49.500
+Same answer, allclose True, but 150 flops against 64.
+
+19
+00:01:49.500 --> 00:01:55.100
+With layers 1000 wide, the gap is no longer small.
+
+20
+00:01:55.100 --> 00:01:59.700
+Starting from the output side costs about 500 times less.
+
+21
+00:01:59.700 --> 00:02:05.900
+A loss is one number, so starting from it keeps every step a single row.
+
+22
+00:02:05.900 --> 00:02:10.900
+That is reverse mode, D.08.
+
+23
+00:02:10.900 --> 00:02:18.100
+Last, a diamond: y = x² · sin x. x reaches y along two paths.
+
+24
+00:02:18.100 --> 00:02:22.417
+Each edge carries its local derivative.
+
+25
+00:02:22.417 --> 00:02:27.083
+Along each path, multiply.
+
+26
+00:02:27.083 --> 00:02:35.183
+Across paths, add: 2.22, exactly what autograd puts in x.grad.
+
+27
+00:02:35.183 --> 00:02:41.417
+backward() is this rule, applied from the loss back to every parameter.

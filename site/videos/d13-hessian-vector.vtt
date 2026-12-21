@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:07.600
+Second derivatives in PyTorch are a backward through a backward.
+
+2
+00:00:07.600 --> 00:00:15.150
+f(x) = x³ at x = 2. The forward pass records this graph.
+
+3
+00:00:15.150 --> 00:00:21.383
+With create_graph=True, the backward pass records its own steps as new nodes.
+
+4
+00:00:21.383 --> 00:00:29.533
+So g = 3x² = 12 is not just a number: it has a graph of its own.
+
+5
+00:00:29.533 --> 00:00:36.083
+A second backward runs through those orange nodes: f″ = 6x = 12.
+
+6
+00:00:36.083 --> 00:00:43.000
+Keep create_graph on and you can go again: f‴ = 6.
+
+7
+00:00:43.000 --> 00:00:48.917
+Without create_graph, PyTorch frees the backward and returns a plain number.
+
+8
+00:00:48.917 --> 00:00:56.833
+There is nothing left to differentiate, so the second call fails.
+
+9
+00:00:56.833 --> 00:01:04.667
+Now two inputs: f(x, y) = x²y + y³. At (1, 1) the gradient is (2, 4).
+
+10
+00:01:04.667 --> 00:01:12.217
+Slide the point along v = (1, 0) and watch the gradient arrow.
+
+11
+00:01:12.217 --> 00:01:22.083
+The point moved only in x, yet the arrow grew in y as well.
+
+12
+00:01:22.083 --> 00:01:29.600
+Divide the change of the arrow by how far the point moved, and shrink the step.
+
+13
+00:01:29.600 --> 00:01:36.433
+The limit is Hv = (2, 2): how fast the gradient turns as you move along v.
+
+14
+00:01:36.433 --> 00:01:46.267
+The y part comes from the off-diagonal ∂²f/∂x∂y = 2x. Moving in x changes the y slope.
+
+15
+00:01:46.267 --> 00:01:51.867
+PyTorch's recommended recipe: a forward-mode JVP of the gradient function.
+
+16
+00:01:51.867 --> 00:01:57.133
+Reverse over reverse, and autograd.functional.hvp, give the same vector.
+
+17
+00:01:57.133 --> 00:02:02.050
+On a 50-input function, Hv matches the full Hessian times v.
+
+18
+00:02:02.050 --> 00:02:07.367
+But it never built that Hessian.
+
+19
+00:02:07.367 --> 00:02:14.683
+A common belief: to use curvature you must build the Hessian.
+
+20
+00:02:14.683 --> 00:02:18.950
+For a billion parameters the Hessian needs 4 EB.
+
+21
+00:02:18.950 --> 00:02:23.217
+Hv needs 4 GB, the size of one gradient.
+
+22
+00:02:23.217 --> 00:02:26.217
+Hv costs about two gradients.
+
+23
+00:02:26.217 --> 00:02:32.483
+Newton-CG, sharpness studies and influence functions use only Hv.
+
+24
+00:02:32.483 --> 00:02:39.350
+In WGAN-GP, the critic D is pushed to have input gradients of norm 1.
+
+25
+00:02:39.350 --> 00:02:42.983
+The penalty is built from a gradient.
+
+26
+00:02:42.983 --> 00:02:46.933
+Training it means a backward through a backward.
+
+27
+00:02:46.933 --> 00:02:55.033
+create_graph=True is what lets the critic's weights receive that gradient.
+
+28
+00:02:55.033 --> 00:02:59.350
+Curvature, one direction at a time.
