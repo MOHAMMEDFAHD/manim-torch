@@ -1,81 +1,185 @@
 WEBVTT
 
 1
-00:00:01.000 --> 00:00:07.600
+00:00:01.000 --> 00:00:05.600
 Embedding lookups, losses and pooling all fetch numbers by index.
 
 2
-00:00:07.600 --> 00:00:14.800
-x is the source, idx says where to read, and the output has idx's shape.
+00:00:05.600 --> 00:00:10.200
+gather reads numbers by index. scatter writes them by index.
 
 3
-00:00:14.800 --> 00:00:21.400
-Output cell (0, 0) looks at idx[0, 0] = 2.
+00:00:10.200 --> 00:00:18.400
+By the end you will see why one is the backward pass of the other.
 
 4
-00:00:21.400 --> 00:00:31.600
-With dim=1 the index picks a column, in the same row: x[0, 2] = 12.
+00:00:18.400 --> 00:00:25.600
+x is the source, idx says where to read, and the output has idx's shape.
 
 5
-00:00:31.600 --> 00:00:37.800
-All four at once: y[i, j] = x[i, idx[i, j]]. Output [[12, 10], [21, 21]].
+00:00:25.600 --> 00:00:32.200
+Output cell (0, 0) looks at idx[0, 0] = 2.
 
 6
-00:00:37.800 --> 00:00:46.000
-Both cells of row 1 read the same 21. Reading one source twice is fine.
+00:00:32.200 --> 00:00:42.400
+With dim=1 the index picks a column, in the same row: x[0, 2] = 12.
 
 7
-00:00:46.000 --> 00:00:55.550
-Now reverse every arrow. scatter_add pushes each value to the cell idx names.
+00:00:42.400 --> 00:00:48.600
+All four at once: y[i, j] = x[i, idx[i, j]]. Output [[12, 10], [21, 21]].
 
 8
-00:00:55.550 --> 00:01:04.017
-Row 1 sends both its ones to column 1. They land on one cell and add up to 2.
+00:00:48.600 --> 00:00:54.800
+Both cells of row 1 read the same 21. Reading one source twice is fine.
 
 9
-00:01:04.017 --> 00:01:11.250
-And that is gather's gradient. Its backward pass is this exact scatter_add.
+00:00:54.800 --> 00:01:03.667
+Notice: idx has 2 columns, x has 3. The output follows idx, not x.
 
 10
-00:01:11.250 --> 00:01:18.450
-A common belief: picking columns with a list is a view, just like a slice.
+00:01:03.667 --> 00:01:13.867
+Change dim to 0, and the index picks a row instead. The column stays fixed.
 
 11
-00:01:18.450 --> 00:01:24.317
-It isn't. Indexing with a list or tensor of indices copies into new memory.
+00:01:13.867 --> 00:01:21.000
+Column 0 reads row 1, column 1 reads row 0, column 2 reads row 1: [20, 11, 22].
 
 12
-00:01:24.317 --> 00:01:31.867
-Writing into v leaves x alone. To write through, use index_put_ or scatter_.
+00:01:21.000 --> 00:01:29.200
+This is how you pick one value per column, like the best class of each.
 
 13
-00:01:31.867 --> 00:01:38.067
-Edge case: plain scatter, repeated index. Row 1 sends 7 and 8 to one cell.
+00:01:29.200 --> 00:01:36.700
+Edge case: x has 3 columns, numbered 0, 1 and 2. What does index 3 read?
 
 14
-00:01:38.067 --> 00:01:44.300
-Only one survives; 7 is lost. Which one wins is not guaranteed.
+00:01:36.700 --> 00:01:42.567
+Nothing. On the CPU PyTorch stops with an error that names the bad index.
 
 15
-00:01:44.300 --> 00:01:50.533
-When indices repeat, say what to do: scatter_add, or scatter_reduce with amax.
+00:01:42.567 --> 00:01:50.433
+On a GPU the same mistake can show up as a vaguer device error.
 
 16
-00:01:50.533 --> 00:01:58.733
-A boolean mask picks every True cell and returns them as a flat 1-D copy.
+00:01:50.433 --> 00:01:56.933
+Back to dim=1 and the same idx. Start from zeros, and a 1 for every arrow.
 
 17
-00:01:58.733 --> 00:02:04.967
-In deep learning: cross-entropy needs each example's score for its true class.
+00:01:56.933 --> 00:02:06.467
+Now reverse every arrow. scatter_add pushes each value to the cell idx names.
 
 18
-00:02:04.967 --> 00:02:10.200
-gather picks one log-probability per row. That is the loss PyTorch computes.
+00:02:06.467 --> 00:02:14.933
+Row 1 sends both its ones to column 1. They land on one cell and add up to 2.
 
 19
-00:02:10.200 --> 00:02:18.933
-And in backward, the gradient goes only to those cells: a scatter.
+00:02:14.933 --> 00:02:20.167
+And that is gather's gradient. Its backward pass is this exact scatter_add.
 
 20
-00:02:18.933 --> 00:02:24.850
+00:02:20.167 --> 00:02:29.000
+Each x cell gets a 1 for every time gather read it. x[1, 1] was read twice.
+
+21
+00:02:29.000 --> 00:02:36.200
+A common belief: picking columns with a list is a view, just like a slice.
+
+22
+00:02:36.200 --> 00:02:42.067
+It isn't. Indexing with a list or tensor of indices copies into new memory.
+
+23
+00:02:42.067 --> 00:02:47.367
+Writing into v leaves x alone.
+
+24
+00:02:47.367 --> 00:02:53.567
+But on the left of an equals sign, the same index writes straight into x.
+
+25
+00:02:53.567 --> 00:03:01.400
+Reading with a list makes a copy. Assigning with a list or a mask writes in place.
+
+26
+00:03:01.400 --> 00:03:08.300
+index_put_ with accumulate=True adds repeated hits: 7 plus 8 is 15.
+
+27
+00:03:08.300 --> 00:03:15.167
+Two lists in two places are read as pairs: (0, 2) and (1, 0).
+
+28
+00:03:15.167 --> 00:03:21.700
+So you get two numbers, [12, 20], not a 2 by 2 block.
+
+29
+00:03:21.700 --> 00:03:27.300
+One list alone picks whole rows. Here it swaps them.
+
+30
+00:03:27.300 --> 00:03:32.833
+Shape the lists as a column, (2, 1), and a row, (1, 2).
+
+31
+00:03:32.833 --> 00:03:40.667
+They broadcast like any tensors, into a 2 by 2 block: the same as x[:, [2, 0]].
+
+32
+00:03:40.667 --> 00:03:44.600
+index_select takes the same columns for every row.
+
+33
+00:03:44.600 --> 00:03:52.133
+take_along_dim lets each row choose its own: it is gather under another name.
+
+34
+00:03:52.133 --> 00:03:58.333
+Edge case: plain scatter, repeated index. Row 1 sends 7 and 8 to one cell.
+
+35
+00:03:58.333 --> 00:04:04.567
+Only one survives; 7 is lost. Which one wins is not guaranteed.
+
+36
+00:04:04.567 --> 00:04:10.800
+When indices repeat, say what to do: scatter_add, or scatter_reduce with amax.
+
+37
+00:04:10.800 --> 00:04:19.000
+A boolean mask picks every True cell and returns them as a flat 1-D copy.
+
+38
+00:04:19.000 --> 00:04:27.033
+In deep learning: an embedding table keeps one row of numbers per word.
+
+39
+00:04:27.033 --> 00:04:36.867
+Looking up the tokens [2, 0, 2] copies rows 2, 0 and 2. It is E.weight[tokens]: True.
+
+40
+00:04:36.867 --> 00:04:41.467
+Call .sum().backward() on the looked-up rows, and the arrows reverse.
+
+41
+00:04:41.467 --> 00:04:47.667
+Word 2 was used twice, so its row gets 2s. Word 0 was used once.
+
+42
+00:04:47.667 --> 00:04:54.900
+Words that never appeared get zeros: the gradient is a scatter_add again.
+
+43
+00:04:54.900 --> 00:05:00.800
+One more: cross-entropy needs each example's score for its true class.
+
+44
+00:05:00.800 --> 00:05:06.033
+gather picks one log-probability per row. That is the loss PyTorch computes.
+
+45
+00:05:06.033 --> 00:05:14.767
+And in backward, the gradient goes only to those cells: a scatter.
+
+46
+00:05:14.767 --> 00:05:20.667
 Pull by index, push by index: two sides of one map.

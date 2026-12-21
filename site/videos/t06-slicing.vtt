@@ -1,89 +1,205 @@
 WEBVTT
 
 1
-00:00:01.000 --> 00:00:08.867
-x[2:9:3] picks every third number. Where it reads them from is the whole story.
+00:00:01.000 --> 00:00:06.233
+Batches, time steps, channels, the last token: you slice tensors all day.
 
 2
-00:00:08.867 --> 00:00:16.383
-x holds the numbers 0 to 9, one after another in memory. Under each, its address.
+00:00:06.233 --> 00:00:12.100
+x[2:9:3] picks every third number. Where it reads them from is the whole story.
 
 3
-00:00:16.383 --> 00:00:23.533
-Now slice it. y starts at 2: the arrow points at address 2.
+00:00:12.100 --> 00:00:20.300
+By the end you will know when a slice shares memory, and when that bites.
 
 4
-00:00:23.533 --> 00:00:28.450
-Then it hops 3 cells at a time: 2, 5, 8.
+00:00:20.300 --> 00:00:27.800
+x holds the numbers 0 to 9, one after another in memory. Under each, its address.
 
 5
-00:00:28.450 --> 00:00:34.683
-It stops before 9: ceil((9 - 2) / 3) = 3 values.
+00:00:27.800 --> 00:00:32.700
+Now slice it: start at 2, stop before 9, step 3.
 
 6
-00:00:34.683 --> 00:00:42.883
-The cells y skips are dimmed. They are still x's; y just never reads them.
+00:00:32.700 --> 00:00:38.900
+y starts at 2: the arrow points at address 2.
 
 7
-00:00:42.883 --> 00:00:50.400
-Here is y as a tensor. Each wire shows which cell of x's memory it reads.
+00:00:38.900 --> 00:00:44.800
+Then it hops 3 cells at a time: 2, 5, 8.
 
 8
-00:00:50.400 --> 00:00:56.000
-PyTorch keeps two numbers for it: stride (3,), offset 2.
+00:00:44.800 --> 00:00:50.333
+How many values? The distance, 7, divided by the step, rounded up: 3.
 
 9
-00:00:56.000 --> 00:01:01.267
-No new memory. y is a view of x.
+00:00:50.333 --> 00:00:57.200
+The next hop, to 11, would pass the stop, so y ends at 8.
 
 10
-00:01:01.267 --> 00:01:10.733
-A common belief: a slice is a copy, so changing it leaves x alone.
+00:00:57.200 --> 00:01:05.400
+The cells y skips are dimmed. They are still x's; y just never reads them.
 
 11
-00:01:10.733 --> 00:01:16.283
-Write -1 into y[0], and x[2] changes too. It is the same cell.
+00:01:05.400 --> 00:01:12.900
+Here is y as a tensor. Each wire shows which cell of x's memory it reads.
 
 12
-00:01:16.283 --> 00:01:23.833
-A slice is a view. When you need your own copy, call .clone().
+00:01:12.900 --> 00:01:17.500
+PyTorch keeps two numbers for it: stride (3,), offset 2.
 
 13
-00:01:23.833 --> 00:01:30.383
-Edge case: in NumPy, x[::-1] reverses an array as a view. PyTorch refuses.
+00:01:17.500 --> 00:01:24.033
+The offset is where it starts. The stride is how far it hops.
 
 14
-00:01:30.383 --> 00:01:37.933
-x.flip(0) reverses instead. It writes a new storage: a copy, not a view.
+00:01:24.033 --> 00:01:29.300
+No new memory. y is a view of x.
 
 15
-00:01:37.933 --> 00:01:43.200
-In more dimensions, each axis gets its own index.
+00:01:29.300 --> 00:01:34.200
+A clone is different: three numbers of its own, stride (1,).
 
 16
-00:01:43.200 --> 00:01:49.750
-An integer picks one row and removes that axis: M[1] has shape (4,).
+00:01:34.200 --> 00:01:42.067
+Nothing ties it to x any more. Change it, and x stays the same.
 
 17
-00:01:49.750 --> 00:01:55.350
-A column hops a whole row: stride (4,), offset 1.
+00:01:42.067 --> 00:01:49.733
+A common belief: a slice is a copy, so changing it leaves x alone.
 
 18
-00:01:55.350 --> 00:02:03.867
-None adds an axis of size 1. narrow is a slice written as a function call.
+00:01:49.733 --> 00:01:55.467
+Write -1 into the first number of y.
 
 19
-00:02:03.867 --> 00:02:11.100
-In deep learning: a language model learns to predict each next token.
+00:01:55.467 --> 00:02:01.000
+Write -1 into y[0], and x[2] changes too. It is the same cell.
 
 20
-00:02:11.100 --> 00:02:17.650
-The inputs are the tokens without the last; the targets, without the first.
+00:02:01.000 --> 00:02:06.533
+No warning, no error. Any change through a slice lands in the original.
 
 21
-00:02:17.650 --> 00:02:26.383
-Two slices, offsets 0 and 1, one memory. Building them costs nothing.
+00:02:06.533 --> 00:02:14.067
+A slice is a view. When you need your own copy, call .clone().
 
 22
-00:02:26.383 --> 00:02:32.300
+00:02:14.067 --> 00:02:22.567
+The same rule is useful on purpose. Assign to a slice, and you write into x.
+
+23
+00:02:22.567 --> 00:02:30.767
+Cells 2, 3 and 4 become 0 in place, with no copy of x made.
+
+24
+00:02:30.767 --> 00:02:37.300
+Any part of a slice can be left out. Each has a default.
+
+25
+00:02:37.300 --> 00:02:43.200
+No stop: run to the end. x[3:] starts at offset 3.
+
+26
+00:02:43.200 --> 00:02:48.800
+No start: begin at 0. x[:4] is the first four.
+
+27
+00:02:48.800 --> 00:02:54.700
+Only a step: every other cell, stride 2, from the start.
+
+28
+00:02:54.700 --> 00:03:00.567
+Negative numbers count from the end. x[-3:] is the last three, at offset 7.
+
+29
+00:03:00.567 --> 00:03:06.167
+x[-1] is 9: one number, a tensor with shape ().
+
+30
+00:03:06.167 --> 00:03:11.700
+Edge cases: a stop past the end is quietly cut to the end.
+
+31
+00:03:11.700 --> 00:03:19.233
+A start after the stop gives an empty tensor. Neither raises an error.
+
+32
+00:03:19.233 --> 00:03:24.767
+Edge case: in NumPy, x[::-1] reverses an array as a view. PyTorch refuses.
+
+33
+00:03:24.767 --> 00:03:31.633
+A PyTorch stride can't be negative, so there is no view that reads backwards.
+
+34
+00:03:31.633 --> 00:03:39.167
+x.flip(0) reverses instead. It writes a new storage: a copy, not a view.
+
+35
+00:03:39.167 --> 00:03:45.400
+In more dimensions, each axis gets its own index, separated by commas.
+
+36
+00:03:45.400 --> 00:03:53.533
+An integer picks one row and removes that axis: M[1] has shape (4,), and starts at offset 4.
+
+37
+00:03:53.533 --> 00:04:00.733
+A column hops a whole row each time: stride (4,), offset 1. Still a view.
+
+38
+00:04:00.733 --> 00:04:08.233
+None adds an axis of size 1. narrow is a slice written as a function call.
+
+39
+00:04:08.233 --> 00:04:17.067
+select is the integer index as a call, and ... stands for every axis you didn't name.
+
+40
+00:04:17.067 --> 00:04:23.600
+Now slice two axes at once: rows from 1 on, every other column.
+
+41
+00:04:23.600 --> 00:04:31.433
+V is 2 by 2: [[4, 6], [8, 10]]. Its strides are (4, 2), its offset 4.
+
+42
+00:04:31.433 --> 00:04:39.267
+Find V[1, 1] by hand, the way PyTorch does: the offset, plus each index times its stride.
+
+43
+00:04:39.267 --> 00:04:43.900
+4 plus 4 plus 2 is 10.
+
+44
+00:04:43.900 --> 00:04:52.733
+Address 10 of M holds 10: M[2, 2]. Every slice, of any rank, is found this way.
+
+45
+00:04:52.733 --> 00:04:59.967
+In deep learning: a language model learns to predict each next token.
+
+46
+00:04:59.967 --> 00:05:06.500
+The inputs are the tokens without the last; the targets, without the first.
+
+47
+00:05:06.500 --> 00:05:13.733
+Two slices, offsets 0 and 1, one memory. Building them costs nothing.
+
+48
+00:05:13.733 --> 00:05:19.967
+Another every-day slice: a sequence model gives one output per time step.
+
+49
+00:05:19.967 --> 00:05:25.200
+To classify a whole sequence, you often keep only the last step.
+
+50
+00:05:25.200 --> 00:05:34.233
+hidden[:, -1, :] picks it: shape (2, 3), offset 12, and no copy.
+
+51
+00:05:34.233 --> 00:05:40.133
 A slice is a way of reading, not a new tensor.
