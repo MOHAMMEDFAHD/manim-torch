@@ -54,6 +54,25 @@ def test_empty_and_parameter_counts():
     assert n["total_bytes"] == n["total"] * torch.empty((), dtype=torch.float32).element_size()
 
 
+def test_squeeze_flatten_and_scalars():
+    n = t03_numbers()
+    assert "only one dimension can be inferred" in n["two_inferred"]
+    assert n["squeezed"] == (3, 4) and n["squeeze0"] == (3, 1, 4)
+    assert n["squeeze1"] == (1, 3, 1, 4) and n["unsqueeze_last"] == (1, 3, 1, 4, 1)
+    assert n["flat"] == (24,) and n["flat1"] == (2, 12)
+    assert n["scalar_shape"] == () and n["scalar_ndim"] == 0 and n["scalar_numel"] == 1
+    assert "0-d tensor" in n["no_len"] and n["len_x"] == 2
+
+
+def test_images_and_conv_counts():
+    n = t03_numbers()
+    assert n["batch_numel"] == 64 * 3 * 32 * 32 and n["batch_flat"] == (64, 3072)
+    assert n["batch_bytes"] == 4 * n["batch_numel"]
+    assert n["unpacked"] == (64, 3, 32, 32) and n["tail_ok"]
+    assert n["conv_weight"] == (16, 3, 3, 3)
+    assert n["conv_weight_numel"] == 432 and n["conv_bias_numel"] == 16
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -66,6 +85,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert any(f"numel {n['numel']}" in w for w in words)
     assert any(f"you get {n['added_numel']} numbers" in w for w in words)
     assert any(f"model size: {n['total']}" in w for w in words)
+    assert "Yet numel is 1, not 0. A product of no sizes at all is 1." in words
     assert any(f"{n['total_bytes']} bytes" in w for w in words)
     times = [t for t, _ in film.captions]
     assert times == sorted(times)

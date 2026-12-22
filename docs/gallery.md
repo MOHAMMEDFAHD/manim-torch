@@ -28,7 +28,7 @@ Values drop one by one onto a number line, each with its index: `torch.arange(0,
 
 ![T.03 Shape, rank and number of elements](_static/gallery/t03_shape.gif)
 
-Count a tensor's elements one dimension at a time, then put the same 24 numbers in other shapes and watch PyTorch refuse one that doesn't fit. See why `(3,)`, `(1, 3)` and `(3, 1)` are different tensors, empty a tensor with a size-0 dimension, and count a layer's parameters and bytes.
+The cells of a (2, 3, 4) tensor are counted one dimension at a time, 4, then 3 × 4 = 12, then 2 × 3 × 4 = 24, which is numel; `torch.Size` reads one size, and negative dims count from the end. The same 24 numbers take other shapes with `reshape`, where -1 works out one size; PyTorch refuses (5, 5), and refuses two -1s. A row (1, 3) and a column (3, 1) hold the same three numbers, but adding them gives nine. squeeze, unsqueeze and flatten move sizes without touching a number, and squeeze(1) on a size-3 dim silently does nothing. A dim of size 0 empties the tensor, while a 0-dim tensor of shape () holds one number, because a product of no sizes is 1, and has no len. It ends with the parameters of a linear layer and their bytes, a batch of images unpacked, checked and flattened, and a conv layer's 448 parameters counted by hand.
 
 - Film: [`gallery/t03_shape.py`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/gallery/t03_shape.py), scene `ShapeFilm`
 - Notebook: [`notebooks/t03_shape.ipynb`](https://github.com/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t03_shape.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MOHAMMEDFAHD/manim-torch/blob/main/notebooks/t03_shape.ipynb)
