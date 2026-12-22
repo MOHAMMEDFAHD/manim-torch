@@ -37,6 +37,10 @@ All notable changes to this project are recorded here. The format follows
   argsort, sorting each row of a grid, the smallest values, kthvalue and k
   too large, quantile's interpolation modes and several q at once, and a
   mixture-of-experts router picking its top 2 experts.
+- Film T.14 rebuilt to meet the film standard. It adds masks combined with
+  &, | and ~ and counted with sum, Python's and failing on a tensor, where
+  with one argument, the gradient of where worked out by hand, clamp with a
+  rail per element and rails the wrong way round, and attention masking.
 
 ## [0.3.0] - 2026-12-19
 
