@@ -29,6 +29,25 @@ def test_comparing_floats():
     assert np.allclose(n["ppo"].tolist(), [0.8, 1.0, 1.2])
 
 
+def test_masks_and_where_gradient():
+    n = t14_numbers()
+    assert n["inner"] == [False, True, True, True, False]
+    assert n["inner_count"] == 3 and n["inner_fraction"] == 0.6
+    assert n["any"] and not n["all"]
+    assert "ambiguous" in n["ambiguous"]
+    assert n["where_one"] == [3, 4]
+    assert n["where_grad"].tolist() == [0.1, 0.1, 0.1, 1.0, 1.0]
+
+
+def test_clamp_edges_and_attention():
+    n = t14_numbers()
+    assert n["per_element"].tolist() == [-1.0, -1.0, 0.0, 1.0, 1.0]
+    assert n["rails_crossed"].tolist() == [-1.0] * 5
+    good, bad = n["attn"]
+    assert good[2] == 0.0 and abs(sum(good) - 1.0) < 1e-12
+    assert all(math.isnan(v) for v in bad)
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -38,6 +57,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     words = [w for _, w in film.captions]
     assert film.poster is not None
     assert "But the gradient at x = -1 is nan." in words
+    assert any(w.startswith("So x.grad is [0.1, 0.1, 0.1, 1, 1].") for w in words)
     assert any(w.startswith("where takes a where the mask is True") for w in words)
     times = [t for t, _ in film.captions]
     assert times == sorted(times)

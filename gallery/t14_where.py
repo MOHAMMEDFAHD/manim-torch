@@ -12,21 +12,27 @@ computed. where(x > 0, sqrt(x), 0) at x = -1 has a nan in sqrt, and the
 gradient comes out nan. Make the input safe before the risky function.
 
 Steps: two curves, x and 0.1x; the mask x > 0 lighting a strip under the
-axis; where tracing the composite, a leaky ReLU; clamp with rails at -1
-and 1, and its gradient, 1 between the rails and 0 outside; the
+axis; where tracing the composite, a leaky ReLU; masks combined with &, |
+and ~, counted with sum, and Python's `and` failing on them; where with
+one argument; the gradient of where worked out by hand; clamp with rails
+at -1 and 1, and its gradient, 1 between the rails and 0 outside; clamp
+with a rail per element, and rails the wrong way round; the
 misconception; floats compared with == and isclose, which is not
-symmetric; ReLU as clamp, and PPO's clipped ratio.
+symmetric; ReLU as clamp, and PPO's clipped ratio; attention masking with
+masked_fill, and a row with nothing left to attend to.
 
 Design choices: the two candidate curves are faint, the chosen curve
 yellow. The mask strip is yellow where True. Gradients are orange. The nan
 is vermilion.
 
 Limits: logical_and, sign, maximum and minimum are named, not drawn.
+Mask arithmetic is shown in code.
 
 Sources: PyTorch docs for ``torch.where``, ``torch.clamp``,
 ``torch.isclose``, ``torch.nn.functional.leaky_relu`` and
 ``torch.nn.functional.relu``; Schulman et al., Proximal Policy
-Optimization Algorithms (2017). Encyclopedia entry T.14.
+Optimization Algorithms (2017); Vaswani et al., Attention Is All You Need
+(2017). Encyclopedia entry T.14, https://deepmanim.org/concepts/t14.
 
 Render it with:
 
@@ -82,7 +88,35 @@ def t14_numbers() -> dict[str, Any]:
     s = torch.tensor(0.1, dtype=DT) + torch.tensor(0.2, dtype=DT)
     one, more = torch.tensor(1.0, dtype=DT), torch.tensor(1.1, dtype=DT)
     ratio = torch.tensor([0.7, 1.0, 1.4], dtype=DT)
+    inner = (x > -2) & (x < 2)
+    try:
+        bool((x > -2) and (x < 2))
+        ambiguous = ""
+    except RuntimeError as e:
+        ambiguous = str(e)
+    xg = x.clone().requires_grad_()
+    torch.where(xg > 0, xg, SLOPE * xg).sum().backward()
+    assert xg.grad is not None
+    floor = torch.tensor([-1.0, -1.0, 0.0, 0.0, 0.0], dtype=DT)
+    scores = torch.tensor([[1.0, 2.0, 3.0], [0.5, 0.5, 0.5]], dtype=DT)
+    allowed = torch.tensor([[True, True, False], [False, False, False]])
+    attn = scores.masked_fill(~allowed, float("-inf")).softmax(-1)
     return {
+        "inner": inner.tolist(),
+        "inner_count": int(inner.sum()),
+        "inner_fraction": inner.to(DT).mean().item(),
+        "not_positive": (~(x > 0)).tolist(),
+        "outer": ((x < -1) | (x > 1)).tolist(),
+        "any": bool((x > 0).any()),
+        "all": bool((x > 0).all()),
+        "ambiguous": ambiguous,
+        "where_one": torch.where(x > 0)[0].tolist(),
+        "where_grad": xg.grad,
+        "rails_crossed": x.clamp(min=HIGH, max=LOW),
+        "floor": floor,
+        "per_element": x.clamp(min=floor, max=torch.full_like(x, HIGH)),
+        # A list, not a tensor: the second row is nan.
+        "attn": attn.tolist(),
         "x": x,
         "mask": (x > 0).tolist(),
         "leaky": leaky,
@@ -116,10 +150,14 @@ class WhereFilm(Film):
         self.theme = get_theme()
         self.promise()
         self.where_curves()
+        self.masks()
+        self.where_gradient()
         self.clamp_rails()
+        self.clamp_edges()
         self.nan_gradient()
         self.comparing_floats()
         self.activations()
+        self.attention()
         self.summary()
 
     # Helpers.
@@ -165,6 +203,8 @@ class WhereFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("ReLU, leaky ReLU and clipping are all built from these pieces.")
+        self.say("So are attention masks, which hide the tokens a model must not see.")
+        self.say("And one trap: where does not stop a nan from reaching the gradient.")
         self.play(FadeOut(lines))
 
     # 1 to 3. where.
@@ -217,6 +257,64 @@ class WhereFilm(Film):
         self.mark_poster()
         self.clear()
 
+    def masks(self) -> None:
+        """Masks combined, counted, and turned into positions."""
+        n, t = self.n, self.theme
+        yellow, red = t.highlight_color, t.error_color
+        rows = CodeLines(
+            f"x = {self.vec(n['x'])}",
+            "(x > -2) & (x < 2)".ljust(22) + f"# {n['inner']}",
+            "(x < -1) | (x > 1)".ljust(22) + f"# {n['outer']}",
+            "~(x > 0)".ljust(22) + f"# {n['not_positive']}",
+            f"mask.sum() = {n['inner_count']}, mask.double().mean() = {fmt(n['inner_fraction'])}",
+            f"(x > 0).any() = {n['any']}, (x > 0).all() = {n['all']}",
+            "(x > -2) and (x < 2)",
+            f"# RuntimeError: {n['ambiguous']}",
+            f"torch.where(x > 0)    # positions {n['where_one']}",
+            colors={4: yellow, 7: red, 8: yellow},
+            font_size=19,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:4]))
+        self.say("Masks combine element by element: & for and, | for or, ~ for not.")
+        self.say("Strictly inside -2 and 2: three Trues in the middle.")
+        self.play(FadeIn(rows[4:6]))
+        self.say(
+            f"A True counts as 1. sum gives how many: {n['inner_count']}. "
+            f"mean gives the fraction: {fmt(n['inner_fraction'])}."
+        )
+        self.play(FadeIn(rows[6:8]))
+        self.say("Edge case: Python's and asks one tensor for one True or False. It has five.")
+        self.say("So it raises an error. Use & and |, with brackets around each comparison.")
+        self.play(FadeIn(rows[8]))
+        self.say("With only a mask, where gives the positions of the Trues: 3 and 4.")
+        self.clear()
+
+    def where_gradient(self) -> None:
+        """A worked example: the gradient through where."""
+        n, t = self.n, self.theme
+        orange = t.gradient_color
+        rows = CodeLines(
+            f"x    = {self.vec(n['x'])}",
+            f"mask = {n['mask']}",
+            f"y = torch.where(x > 0, x, {fmt(SLOPE)} * x);  y.sum().backward()",
+            "where True:  dy/dx = d(x)/dx     = 1",
+            f"where False: dy/dx = d({fmt(SLOPE)} x)/dx = {fmt(SLOPE)}",
+            f"x.grad = {self.vec(n['where_grad'])}",
+            colors={3: orange, 4: orange, 5: orange},
+            font_size=21,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:3]))
+        self.say("Work out the gradient of our leaky ReLU by hand.")
+        self.play(FadeIn(rows[3:5]))
+        self.say("Each element takes the slope of the branch it came from.")
+        self.say(f"True gives the slope of x, 1. False gives the slope of {fmt(SLOPE)} x.")
+        self.play(FadeIn(rows[5]))
+        self.say(
+            f"So x.grad is {self.vec(n['where_grad'])}. At x = 0 the mask is False, "
+            f"so the slope there is {fmt(SLOPE)}."
+        )
+        self.clear()
+
     # 4. clamp.
     def clamp_rails(self) -> None:
         """Storyboard 4: rails at -1 and 1, and the gradient below."""
@@ -261,7 +359,30 @@ class WhereFilm(Film):
         self.say(
             "Its gradient: 1 between the rails, 0 outside. Flattened values pass nothing back."
         )
+        self.say(
+            "Exactly at -1 and 1, PyTorch still passes a gradient of 1: the rails count as inside."
+        )
         self.say("ReLU is clamp with only a floor: clamp(x, min=0).")
+        self.clear()
+
+    def clamp_edges(self) -> None:
+        """Clamp with a rail per element, and rails the wrong way round."""
+        n, t = self.n, self.theme
+        rows = CodeLines(
+            f"x = {self.vec(n['x'])}",
+            f"floor = {self.vec(n['floor'])};  ones = torch.ones(5)",
+            f"x.clamp(min=floor, max=ones)   # {self.vec(n['per_element'])}",
+            "x.clamp(min=1, max=-1)",
+            f"# {self.vec(n['rails_crossed'])}   max wins",
+            colors={2: t.highlight_color, 4: t.error_color},
+            font_size=21,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:3]))
+        self.say("The rails can be tensors too, one floor and one ceiling per element.")
+        self.say("Here the floor is -1 for the first two numbers and 0 for the rest.")
+        self.play(FadeIn(rows[3:]))
+        self.say("Edge case: put the rails the wrong way round, min above max.")
+        self.say("PyTorch doesn't complain. Every value becomes max, -1. Check your order.")
         self.clear()
 
     def nan_gradient(self) -> None:
@@ -311,6 +432,10 @@ class WhereFilm(Film):
         self.say(
             "isclose allows a tolerance. It scales with the second argument, so order matters."
         )
+        self.say(
+            "isclose(1.0, 1.1): the tolerance is 0.095 x 1.1 = 0.1045, and the gap of 0.1 fits."
+        )
+        self.say("Swap them: 0.095 x 1.0 = 0.095, and the same gap no longer fits.")
         self.play(FadeIn(rows[6]))
         self.say("And a mask is booleans: no gradient flows through a comparison.")
         self.clear()
@@ -330,13 +455,41 @@ class WhereFilm(Film):
         self.say("In deep learning: leaky ReLU is exactly our where, and ReLU is a clamp.")
         self.play(FadeIn(rows[2:]))
         self.say("PPO clamps how far a new policy may move from the old one in one update.")
+        self.say("A ratio of 1.4 is cut to 1.2. A ratio of 0.7 is raised to 0.8.")
         self.say("Outside the rails the gradient is 0, so the update stops pushing.")
+        self.clear()
+
+    def attention(self) -> None:
+        """A second deep-learning use: attention masking."""
+        n, t = self.n, self.theme
+        good, bad = n["attn"]
+        rows = CodeLines(
+            "scores = [[1, 2, 3], [0.5, 0.5, 0.5]]",
+            "allowed = [[True, True, False], [False, False, False]]",
+            "p = scores.masked_fill(~allowed, -inf).softmax(-1)",
+            f"p[0] = {self.vec([round(v, 3) for v in good])}",
+            f"p[1] = {self.vec(bad)}",
+            colors={3: t.highlight_color, 4: t.error_color},
+            font_size=21,
+        ).move_to(UP * 0.4)
+        self.play(FadeIn(rows[:3]))
+        self.say("One more: attention hides tokens with a mask before the softmax.")
+        self.say("masked_fill writes minus infinity where the mask says no. It is a where.")
+        self.play(FadeIn(rows[3]))
+        self.say("exp of minus infinity is 0, so the hidden token gets probability 0.")
+        self.say(
+            "The first row shares its attention between the two allowed tokens: 0.27 and 0.73."
+        )
+        self.play(FadeIn(rows[4]))
+        self.say("Edge case: a row with nothing allowed is all minus infinity. softmax gives nan.")
+        self.say("Make sure every row can see at least one token, often itself.")
         self.clear()
 
     def summary(self) -> None:
         """The last card."""
         lines = VGroup(
             self.words("x > 0 gives a mask of booleans, with no gradient", 26),
+            self.words("combine masks with &, | and ~, never with and / or", 26),
             self.words("where(mask, a, b): a where True, b where False", 26),
             self.words("clamp(x, l, u): flat outside the rails, gradient 0 there", 26),
             self.words("compare floats with isclose; order of arguments matters", 26),
