@@ -12,12 +12,16 @@ uses no step h and no subtraction: the tangent equals the exact derivative,
 while (f(x + h) - f(x)) / h at h = 1e-4 is off in the fourth digit.
 
 Steps: dual-number arithmetic, ε² struck out, giving the product rule and
-the rule for sin; inputs x = (1, 2) seeded with v = e₁; the pairs flowing
+the rule for sin; x² + 3x at x = 2 worked out by hand in dual numbers;
+inputs x = (1, 2) seeded with v = e₁; the pairs flowing
 through the product, then sin; the output tangent equal to column 1 of J, and v = e₂
-giving column 2; a finite difference against the exact tangent; the grid of
+giving column 2; a seed in any direction, (1, 1), giving the sum of the
+columns; a finite difference against the exact tangent, and what happens
+to it as h shrinks; the grid of
 J filled column by column by forward mode and row by row by reverse mode;
 the rule of thumb, and a map from 1 number to 1000 whose whole Jacobian
-comes from one jvp; a tangent of the wrong shape, refused.
+comes from one jvp; a tangent of the wrong shape, refused; how a softmax
+changes with its temperature, all classes in one jvp.
 
 Design choices: every node shows its dual number as value + tangent·ε, the
 value in blue and the tangent in orange, so both can be seen travelling
@@ -25,7 +29,9 @@ together. Every number is read from torch.autograd.forward_ad.
 
 Sources: PyTorch docs for ``torch.autograd.forward_ad`` (``dual_level``,
 ``make_dual``, ``unpack_dual``), ``torch.func.jvp``, ``torch.func.jacfwd``,
-``torch.func.jacrev`` and ``torch.func.linearize``. Encyclopedia entry D.09.
+``torch.func.jacrev`` and ``torch.func.linearize``; Guo et al., On
+Calibration of Modern Neural Networks (2017). Encyclopedia entry D.09,
+https://deepmanim.org/concepts/d09.
 
 Render it with:
 
@@ -64,6 +70,9 @@ from manim_torch.core.format import fmt
 X = (1.0, 2.0)
 STEP = 1e-4
 WAVES = 1000  # outputs of the one-input example
+X_HAND = 2.0
+STEPS = (1e-2, 1e-4, 1e-7)
+LOGITS = (2.0, 1.0, 0.1)
 
 
 def f(x: torch.Tensor) -> torch.Tensor:
@@ -102,6 +111,27 @@ def d09_numbers() -> dict[str, Any]:
     def waves(t: torch.Tensor) -> torch.Tensor:
         return torch.sin(t * k)
 
+    dt = torch.float64
+    with fwad.dual_level():
+        d = fwad.make_dual(torch.tensor(X_HAND, dtype=dt), torch.tensor(1.0, dtype=dt))
+        hand = {}
+        for key, node in (("sq", d * d), ("lin", 3 * d), ("out", d * d + 3 * d)):
+            p = fwad.unpack_dual(node)
+            assert p.tangent is not None
+            hand[key] = (p.primal.item(), p.tangent.item())
+    diag = torch.tensor([1.0, 1.0])
+    # Only the product, whose arithmetic is exact IEEE, so the digits don't depend on the CPU.
+    steps = []
+    for h in STEPS:
+        fd = ((x[0] + h) * x[1] - x[0] * x[1]) / h
+        steps.append((h, fd.item()))
+    z = torch.tensor(LOGITS, dtype=dt)
+
+    def tempered(temp: torch.Tensor) -> torch.Tensor:
+        return torch.softmax(z / temp, -1)
+
+    one = torch.tensor(1.0, dtype=dt)
+    dprobs = jvp(tempered, (one,), (one,))[1]
     t0 = torch.tensor(0.3)
     column = jvp(waves, (t0,), (torch.tensor(1.0),))[1]
     return {
@@ -114,6 +144,12 @@ def d09_numbers() -> dict[str, Any]:
         "finite": finite,
         "finite_error": (finite - jac[:, 0]).abs().max().item(),
         "wrong": wrong,
+        "hand": hand,
+        "jvp_diag": jvp(f, (x,), (diag,))[1],
+        "steps": steps,
+        "probs": tempered(one).tolist(),
+        "dprobs": dprobs.tolist(),
+        "dprobs_same": bool(torch.allclose(dprobs, jacrev(tempered)(one))),
         "wave_shape": tuple(column.shape),
         "wave_same": bool(torch.allclose(column, jacrev(waves)(t0))),
     }
@@ -141,10 +177,13 @@ class ForwardModeFilm(Film):
         self.theme = get_theme()
         self.promise()
         self.algebra()
+        self.by_hand()
         self.flow()
+        self.any_direction()
         self.not_finite_difference()
         self.columns_and_rows()
         self.rule_of_thumb()
+        self.temperature()
         self.summary()
 
     def words(self, text: str, size: float = 24, color: str | None = None) -> Text:
@@ -180,6 +219,9 @@ class ForwardModeFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("We start with a strange kind of number, then run a small function on it.")
+        self.say(
+            "The other half of autograd: backward goes right to left; this goes left to right."
+        )
         self.play(FadeOut(lines))
 
     # 1. Dual numbers.
@@ -210,6 +252,30 @@ class ForwardModeFilm(Film):
         self.say(
             "For sin, the ε part becomes cos a · a′: the chain rule. Derivatives come for free."
         )
+        self.clear()
+
+    def by_hand(self) -> None:
+        """A worked example: x² + 3x at x = 2, in dual numbers."""
+        n, t = self.n, self.theme
+        h = n["hand"]
+        rows = self.block(
+            "f(x) = x² + 3x at x = 2.   Put in x = 2 + 1ε",
+            f"(2 + ε)² = 4 + 4ε + ε² = {dual(*h['sq'])}",
+            f"3 (2 + ε) = {dual(*h['lin'])}",
+            f"sum: {dual(*h['out'])}",
+            f"check: f(2) = 4 + 6 = 10,  f'(2) = 2·2 + 3 = {fmt(h['out'][1])}",
+            size=23,
+        ).move_to(UP * 0.4)
+        rows[3].set_color(t.gradient_color)
+        rows[4].set_color(t.highlight_color)
+        self.play(FadeIn(rows[0]))
+        self.say("Try it by hand. Feed 2 + 1ε into x² + 3x. The 1 asks: how fast, per unit of x?")
+        self.play(FadeIn(rows[1:3]))
+        self.say("Square it: ε² drops out, leaving 4 + 4ε. Three times it is 6 + 3ε.")
+        self.play(FadeIn(rows[3]))
+        self.say(f"Add: {dual(*h['out'])}. The value is f(2), and the ε part is 7.")
+        self.play(FadeIn(rows[4]))
+        self.say("And 7 is exactly f'(2). We never wrote down a derivative rule.")
         self.clear()
 
     # 2 to 4. The flow.
@@ -310,6 +376,24 @@ class ForwardModeFilm(Film):
         self.say("One forward pass per input: two inputs, two passes, the whole J.")
         self.clear()
 
+    def any_direction(self) -> None:
+        """A seed in any direction gives J v, a mix of columns."""
+        n, t = self.n, self.theme
+        jac = n["jac"]
+        rows = self.block(
+            "seed v = (1, 1): move x0 and x1 together",
+            f"jvp(f, (x,), (v,))  # {vec(n['jvp_diag'])}",
+            f"column 1 + column 2 = {vec(jac[:, 0])} + {vec(jac[:, 1])}",
+            size=23,
+        ).move_to(UP * 0.4)
+        rows[1].set_color(t.gradient_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("The seed doesn't have to be e₁ or e₂. Any direction works.")
+        self.play(FadeIn(rows[2]))
+        self.say("With v = (1, 1) you get column 1 plus column 2: the change if both inputs move.")
+        self.say("That is a directional derivative, in one pass, without building J.")
+        self.clear()
+
     def not_finite_difference(self) -> None:
         """Forward mode is exact, unlike a finite difference."""
         n, t = self.n, self.theme
@@ -329,6 +413,26 @@ class ForwardModeFilm(Film):
             f"No. That one is off by {fmt(n['finite_error'])}."
         )
         self.say("Forward mode has no step and no subtraction. The ε part is exact.")
+        self.clear()
+        steps = n["steps"]
+        rows = self.block(
+            "finite difference of x0 · x1 in float32, exact answer 2:",
+            *(f"h = {h:g}    ->  {fd:.6g}" for h, fd in steps),
+            size=23,
+        ).move_to(UP * 0.4)
+        rows[2].set_color(t.highlight_color)
+        rows[3].set_color(t.error_color)
+        self.play(FadeIn(rows[:3]))
+        self.say("Edge case: can a smaller h fix the finite difference? Only up to a point.")
+        self.play(FadeIn(rows[3]))
+        self.say(
+            f"At h = 1e-7, float32 can't even hold 1 + h exactly, and the answer is "
+            f"{steps[2][1]:.4g}."
+        )
+        self.say(
+            "x0 · x1 is a straight line in x0, so a big h is fine here. A small h loses digits."
+        )
+        self.say("On a curve like sin, a big h is wrong too. Dual numbers have neither problem.")
         self.clear()
 
     # 5. Columns and rows.
@@ -419,12 +523,35 @@ class ForwardModeFilm(Film):
         )
         self.clear()
 
+    def temperature(self) -> None:
+        """A deep-learning use: how a softmax moves with its temperature."""
+        n, t = self.n, self.theme
+        probs = ", ".join(fmt(v, 3) for v in n["probs"])
+        dprobs = ", ".join(fmt(v, 3) for v in n["dprobs"])
+        rows = self.block(
+            f"p(T) = softmax(z / T),  z = {list(LOGITS)},  T = 1",
+            f"p(1)          = [{probs}]",
+            "jvp(p, (T,), (1.,))   # one input, three outputs",
+            f"dp/dT         = [{dprobs}]",
+            f"same as jacrev: {n['dprobs_same']}",
+            size=22,
+        ).move_to(UP * 0.4)
+        rows[3].set_color(t.gradient_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("One more, from deep learning. Calibration tunes a softmax's temperature T.")
+        self.play(FadeIn(rows[2:4]))
+        self.say("One input, T, and a probability per class: the shape forward mode likes.")
+        self.say("Raising T takes probability from the top class and spreads it to the others.")
+        self.play(FadeIn(rows[4]))
+        self.say("One jvp gives every class at once. Reverse mode would need one pass per class.")
+        self.clear()
+
     def summary(self) -> None:
         """The last card."""
         lines = VGroup(
             self.words("dual numbers a + a′ε, with ε² = 0, carry derivatives", 26),
             self.words("the ε part of f(x + εv) is exactly J v", 26),
-            self.words("one forward pass: one column of J", 26),
+            self.words("one forward pass: one column of J, or J v for any v", 26),
             self.words("forward: n passes; reverse: m passes", 26),
             self.words(
                 "forward mode is exact: no step h, no finite difference",

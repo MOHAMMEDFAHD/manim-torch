@@ -56,6 +56,9 @@ All notable changes to this project are recorded here. The format follows
 - Film D.06 rebuilt to meet the film standard. It adds the gradients worked
   out by hand, the values each node saves and an in-place change that breaks
   them, a non-leaf's .grad, and gradients adding up until zero_grad.
+- Film D.09 rebuilt to meet the film standard. It adds a dual-number pass
+  worked out by hand, a seed in any direction, a finite difference as h
+  shrinks, and a softmax's sensitivity to its temperature from one jvp.
 
 ## [0.3.0] - 2026-12-19
 
