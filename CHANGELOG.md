@@ -41,6 +41,10 @@ All notable changes to this project are recorded here. The format follows
   &, | and ~ and counted with sum, Python's and failing on a tensor, where
   with one argument, the gradient of where worked out by hand, clamp with a
   rail per element and rails the wrong way round, and attention masking.
+- Film T.03 rebuilt to meet the film standard. It adds two -1s in a reshape,
+  squeeze, unsqueeze and flatten, a squeeze that silently does nothing, a
+  0-dim tensor whose numel is 1, len, and a batch of images and a conv
+  layer counted by hand.
 
 ## [0.3.0] - 2026-12-19
 
