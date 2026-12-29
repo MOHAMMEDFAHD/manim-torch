@@ -14,7 +14,10 @@ Steps: a custom Softmax with forward and backward; the analytic Jacobian
 filled row by row with basis vectors; the numeric Jacobian filled column by
 column with ±ε nudges; the cells compared under the tolerance; the
 elementwise bug and its red off-diagonal cells; the same correct backward
-failing in float32; gradgradcheck for the second derivative.
+failing in float32; two cells of diag(y) - y yᵀ worked out by hand; a
+backward returning one gradient too many, and gradcheck given no input
+that requires grad; gradgradcheck for the second derivative; a
+straight-through estimator, whose backward is wrong on purpose.
 
 Design choices: the analytic Jacobian is orange, because it comes from the
 backward pass; the numeric one is blue, because it comes from forward passes
@@ -24,7 +27,9 @@ it. The two matrices sit side by side so matching cells line up.
 Sources: PyTorch docs for ``torch.autograd.Function``,
 ``ctx.save_for_backward``, ``torch.autograd.gradcheck`` and
 ``torch.autograd.gradgradcheck`` (defaults eps = 1e-6, atol = 1e-5,
-rtol = 1e-3, read from their signatures). Encyclopedia entry D.12.
+rtol = 1e-3, read from their signatures); Bengio, Léonard and Courville,
+Estimating or Propagating Gradients Through Stochastic Neurons (2013).
+Encyclopedia entry D.12, https://deepmanim.org/concepts/d12.
 
 Render it with:
 
@@ -113,6 +118,37 @@ class ElementwiseSoftmax(torch.autograd.Function):
         return g * y * (1 - y)
 
 
+class TwoGradients(torch.autograd.Function):
+    """A backward that returns one gradient too many."""
+
+    @staticmethod
+    def forward(ctx: Any, x: torch.Tensor) -> torch.Tensor:
+        """Double x."""
+        return x * 2
+
+    @staticmethod
+    def backward(ctx: Any, g: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Two gradients for one input: PyTorch refuses."""
+        return g * 2, g
+
+
+class StraightThrough(torch.autograd.Function):
+    """Round in forward, pass the gradient through unchanged in backward."""
+
+    @staticmethod
+    def forward(ctx: Any, x: torch.Tensor) -> torch.Tensor:
+        """Round to the nearest integer."""
+        return x.round()
+
+    @staticmethod
+    def backward(ctx: Any, g: torch.Tensor) -> torch.Tensor:
+        """Pretend round was the identity."""
+        return g
+
+
+ROUNDED = [0.4, 1.6]
+
+
 def analytic(fn: Any, x: torch.Tensor) -> torch.Tensor:
     """The Jacobian from fn's backward, one row per basis vector."""
     rows = []
@@ -157,7 +193,39 @@ def d12_numbers() -> dict[str, Any]:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # the float32 warning the film quotes
         passes32 = gradcheck(Softmax.apply, (x32,), raise_exception=False)
+    y = x.detach().softmax(-1)
+    try:
+        TwoGradients.apply(torch.ones(2, requires_grad=True)).sum().backward()
+        too_many = ""
+    except RuntimeError as e:
+        too_many = str(e)
+    try:
+        gradcheck(lambda t: t * 2, (torch.ones(2, dtype=torch.float64),))
+        no_input = ""
+    except ValueError as e:
+        no_input = str(e).split(",")[0]
+    r1 = torch.tensor(ROUNDED, requires_grad=True)
+    r1.round().sum().backward()
+    r2 = torch.tensor(ROUNDED, requires_grad=True)
+    ste = StraightThrough.apply(r2)
+    ste.sum().backward()
+    assert r1.grad is not None and r2.grad is not None
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ste_check = gradcheck(
+            StraightThrough.apply,
+            (torch.tensor(ROUNDED, dtype=torch.float64, requires_grad=True),),
+            raise_exception=False,
+        )
     return {
+        "y": y.tolist(),
+        "hand": torch.diag(y) - torch.outer(y, y),
+        "too_many": too_many,
+        "no_input": no_input,
+        "round_grad": r1.grad.tolist(),
+        "ste_out": ste.tolist(),
+        "ste_grad": r2.grad.tolist(),
+        "ste_check": ste_check,
         "eps": eps,
         "atol": atol,
         "rtol": rtol,
@@ -177,6 +245,11 @@ def d12_numbers() -> dict[str, Any]:
     }
 
 
+def vec(v: list[float]) -> str:
+    """A short list as (a, b), each number by fmt."""
+    return "(" + ", ".join(fmt(a + 0.0) for a in v) + ")"
+
+
 class GradcheckFilm(Film):
     """The D.12 film: two Jacobians side by side, compared cell by cell."""
 
@@ -193,7 +266,10 @@ class GradcheckFilm(Film):
         self.compare()
         self.elementwise_bug()
         self.single_precision()
+        self.by_hand()
+        self.mistakes()
         self.second_order()
+        self.straight_through()
         self.summary()
 
     def words(self, text: str, size: float = 24, color: str | None = None) -> Text:
@@ -223,6 +299,7 @@ class GradcheckFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("A hand-written backward is easy to get subtly wrong. gradcheck catches it.")
+        self.say("We build both Jacobians, break the backward on purpose, and watch it fail.")
         self.play(FadeOut(lines))
 
     def custom_function(self) -> None:
@@ -390,6 +467,76 @@ class GradcheckFilm(Film):
         self.say("PyTorch warns about it: run gradcheck in float64.")
         self.clear()
 
+    def by_hand(self) -> None:
+        """A worked example: two cells of the softmax Jacobian."""
+        n, t = self.n, self.theme
+        y0, y1, _ = n["y"]
+        hand = n["hand"]
+        ys = ", ".join(fmt(v, 3) for v in n["y"])
+        rows = (
+            VGroup(
+                self.code(f"y = softmax(1, 2, 0.5) = ({ys})", 22),
+                self.code("J = diag(y) − y yᵀ", 22, t.highlight_color),
+                self.code(
+                    f"J[0, 0] = y₀ (1 − y₀) = {fmt(y0, 3)} × {fmt(1 - y0, 3)} = "
+                    f"{fmt(hand[0, 0].item(), 3)}",
+                    22,
+                    t.gradient_color,
+                ),
+                self.code(
+                    f"J[0, 1] = − y₀ y₁ = − {fmt(y0, 3)} × {fmt(y1, 3)} = "
+                    f"{fmt(hand[0, 1].item(), 3)}",
+                    22,
+                    t.gradient_color,
+                ),
+                self.code(
+                    f"the analytic J had {fmt(n['analytic'][0, 0].item(), 3)} and "
+                    f"{fmt(n['analytic'][0, 1].item(), 3)}",
+                    22,
+                ),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+            .move_to(UP * 0.4)
+        )
+        self.play(FadeIn(rows[:2]))
+        self.say(
+            "Check two cells by hand. The softmax Jacobian is diag(y) minus y times y transposed."
+        )
+        self.play(FadeIn(rows[2]))
+        self.say(f"On the diagonal: y₀ times 1 minus y₀, {fmt(hand[0, 0].item(), 3)}.")
+        self.play(FadeIn(rows[3]))
+        self.say(
+            f"Off it: minus y₀ y₁, {fmt(hand[0, 1].item(), 3)}. Raising input 1 lowers output 0."
+        )
+        self.play(FadeIn(rows[4]))
+        self.say("Both match what our backward produced.")
+        self.say("Every row of this J adds up to 0: the probabilities always sum to 1.")
+        self.clear()
+
+    def mistakes(self) -> None:
+        """Edge cases: one gradient too many, and nothing that requires grad."""
+        n, t = self.n, self.theme
+        rows = (
+            VGroup(
+                self.code(
+                    "def backward(ctx, g): return g * 2, g    # one input, two gradients", 20
+                ),
+                self.code("# RuntimeError: " + n["too_many"].split(" (")[0], 18, t.error_color),
+                self.code("# (" + n["too_many"].split(" (")[1], 18, t.error_color),
+                self.code("gradcheck(lambda t: t * 2, (torch.ones(2),))", 20),
+                self.code(f"# ValueError: {n['no_input']}", 18, t.error_color),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+            .move_to(UP * 0.4)
+        )
+        self.play(FadeIn(rows[:3]))
+        self.say("Edge case: backward must return exactly one gradient per forward input.")
+        self.say("Return two for one input, and PyTorch stops with the count it expected.")
+        self.play(FadeIn(rows[3:]))
+        self.say("And gradcheck needs at least one input with requires_grad=True to check.")
+        self.say("Without one there is no Jacobian to build, so it refuses before it starts.")
+        self.clear()
+
     def second_order(self) -> None:
         """Deep-learning use: gradgradcheck, and why custom functions exist."""
         n = self.n
@@ -418,6 +565,36 @@ class GradcheckFilm(Film):
         self.say("A gradcheck in float64 belongs in the unit tests of every one of them.")
         self.clear()
 
+    def straight_through(self) -> None:
+        """A second use: a backward that is wrong on purpose."""
+        n, t = self.n, self.theme
+        rows = (
+            VGroup(
+                self.code(f"x = {ROUNDED};  x.round()  # {vec(n['ste_out'])}", 22),
+                self.code(f"gradient of round: {vec(n['round_grad'])}   nothing to learn from", 22),
+                self.code("StraightThrough: forward rounds, backward returns g unchanged", 22),
+                self.code(f"gradient: {vec(n['ste_grad'])}", 22, t.gradient_color),
+                self.code(f"gradcheck(StraightThrough.apply, ...)  # {n['ste_check']}", 22),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+            .move_to(UP * 0.4)
+        )
+        rows[1].set_color(t.error_color)
+        rows[4].set_color(t.highlight_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("One more use. Rounding is flat almost everywhere, so its gradient is 0.")
+        self.say("0.4 rounds to 0 and 1.6 to 2, and nudging either changes nothing.")
+        self.say(
+            "A network that rounds its weights, to make them small integers, could never learn."
+        )
+        self.play(FadeIn(rows[2:4]))
+        self.say("A custom Function rounds in forward but passes g straight through in backward.")
+        self.play(FadeIn(rows[4]))
+        self.say("gradcheck says False, and that is expected: the backward lies on purpose.")
+        self.say("Quantization-aware training is built on this straight-through trick.")
+        self.say("So gradcheck tells you the backward is exact, not that it is the one you want.")
+        self.clear()
+
     def summary(self) -> None:
         """The last card."""
         lines = VGroup(
@@ -425,6 +602,9 @@ class GradcheckFilm(Film):
             self.words("finite differences give J column by column: one ±ε nudge per input", 26),
             self.words("gradcheck compares every cell within atol + rtol·|J|", 26),
             self.words("run it in float64; float32 fails even a correct backward", 26),
+            self.words(
+                "one gradient per input; a deliberate lie, like straight-through, fails", 26
+            ),
             self.words(
                 "softmax is not elementwise: check the off-diagonals",
                 26,

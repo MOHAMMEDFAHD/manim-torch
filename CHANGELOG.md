@@ -63,6 +63,10 @@ All notable changes to this project are recorded here. The format follows
   the micro-batch scaling worked out by hand and what forgetting it does, an
   int tensor that can't require grad, and freezing a layer with
   requires_grad_(False).
+- Film D.12 rebuilt to meet the film standard. It adds two cells of the
+  softmax Jacobian worked out by hand, a backward returning one gradient too
+  many, gradcheck with no input that requires grad, and a straight-through
+  estimator that gradcheck fails on purpose.
 
 ## [0.3.0] - 2026-12-19
 
