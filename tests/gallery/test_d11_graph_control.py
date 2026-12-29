@@ -26,6 +26,22 @@ def test_leaves_and_recording():
     assert n["refused"].startswith("Inference tensors cannot be saved")
 
 
+def test_scaling_by_hand_and_set_to_none():
+    n = d11_numbers()
+    assert n["hand_full"] == 15.0 and n["hand_steps"] == [2.5, 15.0]
+    assert n["unscaled"] == 30.0
+    assert n["kept_zero"] == 0.0
+
+
+def test_int_refused_and_freezing():
+    n = d11_numbers()
+    assert n["int_refused"].startswith(
+        "Only Tensors of floating point and complex dtype can require gradients"
+    )
+    assert n["frozen_none"] and n["trained_grad"]
+    assert n["trainable"] == 4 and n["total"] == 19
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -35,6 +51,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     words = [w for _, w in film.captions]
     assert film.poster is not None
     assert "Call it again. The new 2 is added, not swapped in: 4." in words
+    assert "In two halves, each divided by 2, the bucket fills to 2.5, then 15." in words
     assert "Only the direct path counts: w.grad = w · w = 1, not the 3 of w³." in words
     assert "After backward, b.grad is None. Call b.retain_grad() first if you want it." in words
     times = [t for t, _ in film.captions]
