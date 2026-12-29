@@ -41,6 +41,15 @@ def test_freed_and_not_recorded():
     assert n["branch"] == {1.0: "MulBackward0", -1.0: "NegBackward0"}
 
 
+def test_saved_values_inplace_and_accumulation():
+    n = d06_numbers()
+    assert n["saved"]["mul"] == (2.0, 3.0) and n["saved"]["sin"] == 6.0
+    assert "modified by an inplace operation" in n["inplace"]
+    assert n["non_leaf_none"]
+    first, second = n["accum"]
+    assert abs(second - 2 * first) < 1e-5
+
+
 def test_film_runs_and_says_what_pytorch_computed():
     with tempconfig(
         {"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}
@@ -51,6 +60,7 @@ def test_film_runs_and_says_what_pytorch_computed():
     assert film.poster is not None
     assert "Ask PyTorch what made y. It prints AddBackward0." in words
     assert "Its AccumulateGrad node adds them: x.grad = 3.88." in words
+    assert "3.88 becomes 7.76. The new gradient is added, not stored." in words
     assert any("PyTorch checks this is True" in w for w in words)
     times = [t for t, _ in film.captions]
     assert times == sorted(times)
