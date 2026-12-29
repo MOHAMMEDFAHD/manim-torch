@@ -45,6 +45,10 @@ All notable changes to this project are recorded here. The format follows
   squeeze, unsqueeze and flatten, a squeeze that silently does nothing, a
   0-dim tensor whose numel is 1, len, and a batch of images and a conv
   layer counted by hand.
+- Film D.14 rebuilt to meet the film standard. It adds the trapezoid sum
+  worked out by hand, Simpson's rule on the same points, trapezoid without x,
+  uneven spacing and a batch of curves, and a check that a density
+  integrates to 1.
 
 ## [0.3.0] - 2026-12-19
 

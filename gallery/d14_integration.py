@@ -11,10 +11,14 @@ error. It quarters it: the error goes with h², not h. A second one, shown
 as the edge case: that trapezoids always come in low. They do under sin x,
 which bends down; under eˣ, which bends up, every trapezoid overshoots.
 
-Steps: sin x on [0, π]; four trapezoids and their area; n doubled four
-times, with the error and the ratio between errors; the running integral
-traced beside 1 - cos x; sin x against eˣ with two trapezoids each; the
-code, the gradient weights h/2, h, …, h/2, and ROC-AUC as a trapezoid sum.
+Steps: sin x on [0, π]; four trapezoids and their area; the same area
+worked out by hand as h (y₀/2 + y₁ + y₂ + y₃ + y₄/2); n doubled four times,
+with the error and the ratio between errors; Simpson's rule on the same
+five points; the running integral traced beside 1 - cos x; sin x against
+eˣ with two trapezoids each; forgetting x, uneven spacing, and a batch of
+curves along dim; the code, the gradient weights h/2, h, …, h/2, and
+ROC-AUC as a trapezoid sum; checking a probability density and its
+variance.
 
 Design choices: the curve is blue, the trapezoids are shaded yellow while
 they are the focus, and the error is vermilion. The running integral is
@@ -23,8 +27,8 @@ height on the right grow together.
 
 Sources: PyTorch docs for ``torch.trapezoid`` and
 ``torch.cumulative_trapezoid``; the trapezoid-rule error term from any
-numerical analysis text (e.g. Burden and Faires, Numerical Analysis, 4.3).
-Encyclopedia entry D.14.
+numerical analysis text (e.g. Burden and Faires, Numerical Analysis, 4.3
+and 4.4). Encyclopedia entry D.14, https://deepmanim.org/concepts/d14.
 
 Render it with:
 
@@ -88,6 +92,15 @@ def d14_numbers() -> dict[str, Any]:
     torch.trapezoid(y, torch.linspace(0, math.pi, 5)).backward()
     assert y.grad is not None
 
+    x5 = torch.linspace(0, math.pi, 5, dtype=torch.float64)
+    y5 = torch.sin(x5)
+    h = math.pi / 4
+    inner = (y5[0] / 2 + y5[1:-1].sum() + y5[-1] / 2).item()
+    simpson = (h / 3) * (y5[0] + 4 * y5[1] + 2 * y5[2] + 4 * y5[3] + y5[4]).item()
+    uneven = torch.tensor([0.0, 0.5, 1.5, 2.5, math.pi], dtype=torch.float64)
+    batch = torch.stack([a * y5 for a in (1.0, 2.0, 3.0)])
+    g = torch.linspace(-5, 5, 201, dtype=torch.float64)
+    density = torch.exp(-(g**2) / 2) / math.sqrt(2 * math.pi)
     torch.manual_seed(SEED)
     labels = torch.tensor(LABELS)
     scores = torch.rand(len(LABELS)) + 0.4 * labels
@@ -97,6 +110,16 @@ def d14_numbers() -> dict[str, Any]:
     fpr = torch.cat([zero, (1 - ranked).cumsum(0) / (1 - ranked).sum()])
     pos, neg = scores[labels == 1], scores[labels == 0]
     return {
+        "y5": y5.tolist(),
+        "inner_sum": inner,
+        "by_hand": h * inner,
+        "simpson": simpson,
+        "no_x": torch.trapezoid(y5).item(),
+        "with_dx": torch.trapezoid(y5, dx=h).item(),
+        "uneven": torch.trapezoid(torch.sin(uneven), uneven).item(),
+        "batch_areas": torch.trapezoid(batch, x5, dim=-1).tolist(),
+        "density_total": torch.trapezoid(density, g).item(),
+        "density_var": torch.trapezoid(g**2 * density, g).item(),
         "areas": areas,
         "errors": errors,
         "ratios": ratios,
@@ -124,10 +147,14 @@ class IntegrationFilm(Film):
         self.theme = get_theme()
         self.promise()
         self.trapezoids()
+        self.by_hand()
         self.doubling()
+        self.simpson()
         self.running_integral()
         self.curvature()
+        self.pitfalls()
         self.code_beat()
+        self.density()
         self.summary()
 
     def words(self, text: str, size: float = 24, color: str | None = None) -> Text:
@@ -194,6 +221,8 @@ class IntegrationFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("torch.trapezoid turns sampled points into an area.")
+        self.say("You often have only samples: a measured signal, or a curve from a model.")
+        self.say("We will compute one by hand, then see how fast the error shrinks.")
         self.play(FadeOut(lines))
 
     # 1 and 2. The curve and four trapezoids.
@@ -228,6 +257,33 @@ class IntegrationFilm(Film):
         self.axes_, self.curve, self.shapes, self.ticks = axes, curve, shapes, ticks
         self.side = VGroup(rule, readout)
 
+    def by_hand(self) -> None:
+        """A worked example: the four trapezoids added by hand."""
+        n, t = self.n, self.theme
+        yellow = t.highlight_color
+        ys = ", ".join(fmt(v + 0.0, 4) for v in n["y5"][:4]) + ", 0"
+        self.play(FadeOut(self.side))
+        rows = (
+            VGroup(
+                self.code(f"y = sin x = {ys}", 20),
+                self.code("h = π/4 = 0.7854", 20),
+                self.code("Add the trapezoids: each inner y is used twice.", 20),
+                self.code("area = h (y₀/2 + y₁ + y₂ + y₃ + y₄/2)", 20, yellow),
+                self.code(f"     = 0.7854 × {fmt(n['inner_sum'], 5)}", 20),
+                self.code(f"     = {fmt(n['by_hand'], 6)}", 20, yellow),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.28)
+            .move_to(RIGHT * 3.3 + UP * 0.4)
+        )
+        self.play(FadeIn(rows[:2]))
+        self.say("Work it out by hand. Five heights, and a width h of π/4.")
+        self.play(FadeIn(rows[2:4]))
+        self.say("Neighbouring trapezoids share a side, so each inner height counts in full.")
+        self.say("The two end heights count only half.")
+        self.play(FadeIn(rows[4:]))
+        self.say(f"0.7854 times {fmt(n['inner_sum'], 5)} is {fmt(n['by_hand'], 6)}, as before.")
+        self.side = rows
+
     # 3. Doubling.
     def doubling(self) -> None:
         """Storyboard 3 and the misconception: the error falls by four."""
@@ -254,8 +310,43 @@ class IntegrationFilm(Film):
                     f"to {fmt(n['errors'][1])}."
                 )
         self.say("Each doubling divides the error by about 4. The error goes like h², not h.")
+        self.say(
+            f"From 4 to 64 pieces the error falls from {fmt(n['errors'][0])} to "
+            f"{n['errors'][-1]:.4f}: about 16² = 256 times smaller, for 16 times the points."
+        )
         self.mark_poster()
         self.say("That is the −(b − a) h² f″ / 12 term: halve h, quarter the error.")
+        self.clear()
+
+    def simpson(self) -> None:
+        """A better rule on the same five points: Simpson's."""
+        n, t = self.n, self.theme
+        rows = (
+            VGroup(
+                self.code("Same five points, a different rule: Simpson's", 22),
+                self.code("(h / 3) (y₀ + 4y₁ + 2y₂ + 4y₃ + y₄)", 22, t.highlight_color),
+                self.code(
+                    f"trapezoid {fmt(n['areas'][0], 6)}   error {fmt(n['errors'][0])}",
+                    22,
+                    t.error_color,
+                ),
+                self.code(
+                    f"Simpson   {fmt(n['simpson'], 6)}   error {fmt(n['simpson'] - 2.0)}",
+                    22,
+                    t.highlight_color,
+                ),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+            .move_to(UP * 0.4)
+        )
+        self.play(FadeIn(rows[:2]))
+        self.say("Trapezoids join the points with straight lines. Simpson's rule uses parabolas.")
+        self.play(FadeIn(rows[2:]))
+        self.say(
+            f"On the very same five points its error is {fmt(n['simpson'] - 2.0)}, "
+            "more than 20 times smaller."
+        )
+        self.say("PyTorch has no Simpson function, but it is one line of weights like these.")
         self.clear()
 
     # 4. The running integral.
@@ -298,6 +389,7 @@ class IntegrationFilm(Film):
         self.add(filled, dots)
         self.play(k.animate.set_value(RUNNING), run_time=4)
         self.say(f"With {RUNNING} pieces, each dot is the area so far.")
+        self.say("Each dot is the dot before it plus one more trapezoid, just like cumsum.")
         self.say("They trace 1 − cos x, the exact integral.")
         end = self.code(f"last value {fmt(n['running'][-1], 6)}", 20, t.highlight_color).next_to(
             right, DOWN, buff=0.4
@@ -337,6 +429,45 @@ class IntegrationFilm(Film):
         self.say(
             "sin x bends down, so the chords cut under it. eˣ bends up, so every chord overshoots."
         )
+        self.say(
+            f"Two trapezoids under eˣ give {fmt(n['exp_two'], 4)} where the exact area is "
+            f"{fmt(n['exp_exact'], 4)}: too high, by {fmt(n['exp_two'] - n['exp_exact'], 2)}."
+        )
+        self.clear()
+
+    def pitfalls(self) -> None:
+        """Forgetting x, uneven spacing, and a batch of curves."""
+        n, t = self.n, self.theme
+        areas = ", ".join(fmt(a, 4) for a in n["batch_areas"])
+        rows = (
+            VGroup(
+                self.code(f"torch.trapezoid(y)          # {fmt(n['no_x'], 6)}   dx = 1", 21),
+                self.code(
+                    f"torch.trapezoid(y, dx=h)     # {fmt(n['with_dx'], 6)}", 21, t.highlight_color
+                ),
+                self.code("x = [0, 0.5, 1.5, 2.5, π]     # uneven spacing", 21),
+                self.code(f"torch.trapezoid(sin(x), x)   # {fmt(n['uneven'], 6)}", 21),
+                self.code("Y = stack([sin x, 2 sin x, 3 sin x])   # shape (3, 5)", 21),
+                self.code(f"torch.trapezoid(Y, x, dim=-1)   # [{areas}]", 21, t.highlight_color),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.28)
+            .move_to(UP * 0.4)
+        )
+        rows[0].set_color(t.error_color)
+        self.play(FadeIn(rows[0]))
+        self.say("Edge case: call trapezoid with y alone, and it assumes the points are 1 apart.")
+        self.say(f"You get {fmt(n['no_x'], 6)}: the sum in brackets, not the area.")
+        self.play(FadeIn(rows[1]))
+        self.say("Pass x, or the spacing dx, and the width comes back in.")
+        self.play(FadeIn(rows[2:4]))
+        self.say(
+            "With x, the points don't need to be evenly spaced. Each piece uses its own width."
+        )
+        self.say(
+            f"Here {fmt(n['uneven'], 6)}: the wide pieces near the ends cut more off the curve."
+        )
+        self.play(FadeIn(rows[4:]))
+        self.say("And dim integrates many curves at once: one area per row.")
         self.clear()
 
     # 5. Code.
@@ -371,10 +502,41 @@ class IntegrationFilm(Film):
         self.say("It is differentiable in y. The gradient is each point's weight.")
         self.say("h/2 at the two ends, h for every point inside.")
         self.play(FadeIn(rows[5:]))
+        self.say("A ROC curve plots true positives against false positives as the threshold drops.")
         self.say(
             f"ROC-AUC is the area under the ROC curve: a trapezoid sum. Here it is {fmt(n['auc'])}."
         )
         self.say("It equals the fraction of positive-negative pairs the model ranks correctly.")
+        self.clear()
+
+    def density(self) -> None:
+        """A second use: checking a probability density."""
+        n, t = self.n, self.theme
+        rows = (
+            VGroup(
+                self.code("x = torch.linspace(-5, 5, 201)", 21),
+                self.code("p = exp(-x² / 2) / √(2π)            # standard normal density", 21),
+                self.code(f"torch.trapezoid(p, x)        # {fmt(n['density_total'], 6)}", 21),
+                self.code(
+                    f"torch.trapezoid(x**2 * p, x)  # {fmt(n['density_var'], 6)}   the variance",
+                    21,
+                ),
+            )
+            .arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+            .move_to(UP * 0.4)
+        )
+        rows[2].set_color(t.highlight_color)
+        rows[3].set_color(t.highlight_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("One more: a model often gives a density on a grid of points.")
+        self.play(FadeIn(rows[2]))
+        self.say(
+            f"Integrate it, and a true density gives about 1: here {fmt(n['density_total'], 6)}."
+        )
+        self.play(FadeIn(rows[3]))
+        self.say("The grid stops at ±5. The tails beyond hold almost nothing, so little is lost.")
+        self.say("Weight it by x², and the same call gives the variance, about 1.")
+        self.say("A quick check that a learned density is still a density.")
         self.clear()
 
     def summary(self) -> None:
@@ -383,6 +545,7 @@ class IntegrationFilm(Film):
             self.words("trapezoid sums (yᵢ + yᵢ₊₁) · Δx / 2 over the samples", 26),
             self.words("double n and the error falls by about 4: it goes like h²", 26),
             self.words("the sign of the error follows the curvature f″", 26),
+            self.words("pass x or dx: without them, trapezoid assumes a spacing of 1", 26),
             self.words("cumulative_trapezoid is the running integral, like cumsum", 26),
             self.words(
                 "both are differentiable in y; ROC-AUC is one of them",
