@@ -6,12 +6,23 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
+Fifteen films of Volume 1 are rebuilt to the film standard: each now runs
+about five minutes, with a worked example done by hand, an edge case, a
+misconception and a second deep-learning use. The website gains a gallery of
+the complete long-form films.
+
 ### Changed
 - Film T.02 rebuilt to meet the film standard. It adds arange's index and
   count worked out, integer and float arange, linspace's step and a count of
   2, logspace as powers of a linspace and with base 2, safe ways around the
   float-step trap, eye, full and the *_like functions drawn as grids, and the
   waves of a position encoding.
+- Film T.03 rebuilt to meet the film standard. It adds two -1s in a reshape,
+  squeeze, unsqueeze and flatten, a squeeze that silently does nothing, a
+  0-dim tensor whose numel is 1, len, and a batch of images and a conv
+  layer counted by hand.
 - Film T.06 rebuilt to meet the film standard. It adds the count of a slice
   worked out, a clone with memory of its own, assigning to a slice, left-out
   parts, negative indices, a stop past the end and an empty slice, select and
@@ -41,21 +52,13 @@ All notable changes to this project are recorded here. The format follows
   &, | and ~ and counted with sum, Python's and failing on a tensor, where
   with one argument, the gradient of where worked out by hand, clamp with a
   rail per element and rails the wrong way round, and attention masking.
-- Film T.03 rebuilt to meet the film standard. It adds two -1s in a reshape,
-  squeeze, unsqueeze and flatten, a squeeze that silently does nothing, a
-  0-dim tensor whose numel is 1, len, and a batch of images and a conv
-  layer counted by hand.
-- Film D.14 rebuilt to meet the film standard. It adds the trapezoid sum
-  worked out by hand, Simpson's rule on the same points, trapezoid without x,
-  uneven spacing and a batch of curves, and a check that a density
-  integrates to 1.
+- Film D.06 rebuilt to meet the film standard. It adds the gradients worked
+  out by hand, the values each node saves and an in-place change that breaks
+  them, a non-leaf's .grad, and gradients adding up until zero_grad.
 - Film D.07 rebuilt to meet the film standard. It adds the Jacobian of a
   tanh layer worked out by hand, backward as a vector-Jacobian product,
   detach cutting a path and x · x · x as three paths, and a residual
   connection keeping a deep gradient alive.
-- Film D.06 rebuilt to meet the film standard. It adds the gradients worked
-  out by hand, the values each node saves and an in-place change that breaks
-  them, a non-leaf's .grad, and gradients adding up until zero_grad.
 - Film D.09 rebuilt to meet the film standard. It adds a dual-number pass
   worked out by hand, a seed in any direction, a finite difference as h
   shrinks, and a softmax's sensitivity to its temperature from one jvp.
@@ -67,6 +70,19 @@ All notable changes to this project are recorded here. The format follows
   softmax Jacobian worked out by hand, a backward returning one gradient too
   many, gradcheck with no input that requires grad, and a straight-through
   estimator that gradcheck fails on purpose.
+- Film D.14 rebuilt to meet the film standard. It adds the trapezoid sum
+  worked out by hand, Simpson's rule on the same points, trapezoid without x,
+  uneven spacing and a batch of curves, and a check that a density
+  integrates to 1.
+- The website has a video gallery at https://deepmanim.org/gallery/ with
+  the complete long-form version of every Volume 1 film, and each film page
+  links to its full film. The players start with captions off, since the
+  films draw their narration on screen.
+- The navigation names the project's packages: manim-torch, ML-manim and
+  DL-manim.
+
+### Added
+- An install guide for Google Colab and Linux, in the README and the docs.
 
 ## [0.3.0] - 2026-12-19
 
@@ -250,7 +266,8 @@ PyTorch with full branch coverage:
 - Documentation with a gallery, the API reference, the trace format and the
   design decisions.
 
-[Unreleased]: https://github.com/MOHAMMEDFAHD/manim-torch/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/MOHAMMEDFAHD/manim-torch/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.4.0
 [0.3.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.3.0
 [0.2.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.2.0
 [0.1.0]: https://github.com/MOHAMMEDFAHD/manim-torch/releases/tag/v0.1.0
