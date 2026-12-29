@@ -15,9 +15,12 @@ Steps: the code on the left, an empty canvas on the right; the leaves x and
 w; x·w, sin and + x appear line by line with their values; x feeds two
 nodes; the nodes relabelled with the names PyTorch gives them, and the edges
 turned round to follow next_functions; backward, with x.grad the sum of its
-two paths; a second backward refused, because the graph was freed; no_grad
-and detach record nothing; an if that records MulBackward0 one time and
-NegBackward0 the next.
+two paths; a second backward refused, because the graph was freed; the same
+gradients worked out by hand; the values each node saves for backward, and
+an in-place change that breaks them; a non-leaf's .grad, which is None
+unless kept; gradients adding up over two backward calls, and zero_grad in
+a training loop; no_grad and detach record nothing; an if that records
+MulBackward0 one time and NegBackward0 the next.
 
 Design choices: the graph is drawn by hand, left to right in the order the
 lines run, rather than with an automatic layout, so it grows in step with
@@ -25,8 +28,9 @@ the code. Every name on a node is read from the tensors PyTorch built.
 
 Sources: PyTorch docs for ``Tensor.grad_fn``, ``Tensor.is_leaf``,
 ``Tensor.retain_grad``, ``Tensor.backward`` (``retain_graph``),
-``torch.no_grad`` and ``Tensor.detach``; the autograd mechanics notes.
-Encyclopedia entry D.06.
+``torch.no_grad``, ``Tensor.detach`` and ``torch.optim.Optimizer.zero_grad``;
+the autograd mechanics notes ("Saved tensors", "In-place operations").
+Encyclopedia entry D.06, https://deepmanim.org/concepts/d06.
 
 Render it with:
 
@@ -35,6 +39,7 @@ Render it with:
 
 from __future__ import annotations
 
+import warnings
 from typing import Any
 
 import numpy as np
@@ -136,6 +141,36 @@ def d06_numbers() -> dict[str, Any]:
     with torch.no_grad():
         quiet = x * w
 
+    x2 = torch.tensor(X, requires_grad=True)
+    w2 = torch.tensor(W, requires_grad=True)
+    a2 = x2 * w2
+    b2 = torch.sin(a2)
+    y2 = b2 + x2
+    assert a2.grad_fn is not None and b2.grad_fn is not None
+    saved = {
+        "mul": (a2.grad_fn._saved_self.item(), a2.grad_fn._saved_other.item()),  # type: ignore[attr-defined]
+        "sin": b2.grad_fn._saved_self.item(),  # type: ignore[attr-defined]
+    }
+    y2.backward(retain_graph=True)
+    assert x2.grad is not None
+    first = x2.grad.item()
+    with warnings.catch_warnings():
+        # PyTorch warns when .grad of a non-leaf is read: that warning is the point here.
+        warnings.simplefilter("ignore", UserWarning)
+        non_leaf_grad = a2.grad  # None: a2 is not a leaf and retain_grad was not called
+    y2.backward()
+    second = x2.grad.item()
+
+    x3 = torch.tensor(X, requires_grad=True)
+    a3 = x3 * 3
+    b3 = torch.sin(a3)
+    a3.mul_(2)
+    try:
+        b3.backward()
+        inplace = ""
+    except RuntimeError as e:
+        inplace = str(e).split(":")[0]
+
     def branch(t: float) -> str:
         v = torch.tensor(t, requires_grad=True)
         out = v * 2 if v > 0 else -v
@@ -153,6 +188,10 @@ def d06_numbers() -> dict[str, Any]:
         "via_add": via_add.item(),
         "again": again,
         "no_grad": (quiet.grad_fn is None, quiet.requires_grad),
+        "saved": saved,
+        "accum": (first, second),
+        "non_leaf_none": non_leaf_grad is None,
+        "inplace": inplace,
         "detached": (x.detach() * 3).grad_fn is None,
         "branch": {1.0: branch(1.0), -1.0: branch(-1.0)},
     }
@@ -174,6 +213,9 @@ class GraphFilm(Film):
         self.relabel()
         self.backward()
         self.freed()
+        self.by_hand()
+        self.saved()
+        self.accumulate()
         self.dynamic()
         self.summary()
 
@@ -210,6 +252,7 @@ class GraphFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("We watch the graph grow line by line, read its real names, then watch it go.")
+        self.say("Knowing this graph explains most autograd errors you will ever meet.")
         self.play(FadeOut(lines))
 
     # Nodes and edges.
@@ -253,6 +296,7 @@ class GraphFilm(Film):
             self.nodes[key] = self.node(key, labels[key], f"= {fmt(v[key])}", leaf=True)
             self.play(panel.focus(line), FadeIn(self.nodes[key]))
         self.say("x and w are leaves: tensors we made ourselves, with requires_grad=True.")
+        self.say("requires_grad tells PyTorch to record everything computed from them.")
         notes = {
             "a": f"a = x · w = {fmt(v['a'])}.",
             "b": f"b = sin(a) = {fmt(v['b'])}.",
@@ -352,6 +396,81 @@ class GraphFilm(Film):
         self.say("Call backward a second time and it refuses. Pass retain_graph=True to keep it.")
         self.clear()
 
+    def by_hand(self) -> None:
+        """A worked example: the same gradients by hand."""
+        n, t = self.n, self.theme
+        g = n["grads"]
+        rows = self.block(
+            "y = sin(x · w) + x,   x = 2,   w = 3",
+            f"dy/da = cos(a) = cos(6) = {fmt(g['a'])}",
+            f"dy/dw = x · cos(6) = 2 × {fmt(g['a'])} = {fmt(g['w'])}",
+            f"dy/dx = w · cos(6) + 1 = 3 × {fmt(g['a'])} + 1 = {fmt(g['x'])}",
+            f"path 1, through x · w: {fmt(n['via_mul'])}    path 2, the + x: {fmt(n['via_add'])}",
+            size=21,
+        ).move_to(UP * 0.4)
+        rows[3].set_color(t.gradient_color)
+        rows[4].set_color(t.muted_text_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("Check the walk by hand. Everything flows through a = x · w = 6.")
+        self.play(FadeIn(rows[2]))
+        self.say(f"For w, the chain gives x times cos(6): {fmt(g['w'])}.")
+        self.play(FadeIn(rows[3:]))
+        self.say("For x, the path through x · w gives w times cos(6), and the + x path gives 1.")
+        self.say(f"Together {fmt(g['x'])}, the same as x.grad.")
+        self.say("backward did exactly this, node by node, from y back to the leaves.")
+        self.clear()
+
+    def saved(self) -> None:
+        """Saved tensors, an in-place change that breaks them, and a non-leaf's grad."""
+        n, t = self.n, self.theme
+        mul, sn = n["saved"]["mul"], n["saved"]["sin"]
+        rows = self.block(
+            f"a.grad_fn._saved_self, _saved_other   # {fmt(mul[0])}, {fmt(mul[1])}",
+            f"b.grad_fn._saved_self                 # {fmt(sn)}   (a, for cos(a))",
+            "a = x * 3;  b = torch.sin(a);  a.mul_(2);  b.backward()",
+            "# RuntimeError: " + n["inplace"].split(" has been")[0],
+            "# has been" + n["inplace"].split(" has been")[1],
+            f"a.grad after backward   # None: {n['non_leaf_none']}   a is not a leaf",
+            size=19,
+        ).move_to(UP * 0.4)
+        rows[3].set_color(t.error_color)
+        rows[4].set_color(t.error_color)
+        rows[5].set_color(t.highlight_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("To multiply by cos(a) later, sin's node keeps a copy of a: 6.")
+        self.say("x · w keeps both x and w, because each one's gradient needs the other.")
+        self.say("Those saved values are what the graph holds in memory until backward.")
+        self.play(FadeIn(rows[2:5]))
+        self.say("Edge case: change a in place after sin used it, and backward stops.")
+        self.say("The saved a is no longer the a that sin saw, so the gradient would be wrong.")
+        self.say("PyTorch counts every in-place change, so it notices and refuses.")
+        self.play(FadeIn(rows[5]))
+        self.say("And only leaves keep a .grad. Call a.retain_grad() to keep one in the middle.")
+        self.clear()
+
+    def accumulate(self) -> None:
+        """Gradients add up over backward calls; zero_grad clears them."""
+        n, t = self.n, self.theme
+        first, second = n["accum"]
+        rows = self.block(
+            f"y.backward(retain_graph=True)   # x.grad = {fmt(first)}",
+            f"y.backward()                    # x.grad = {fmt(second)}",
+            "# for every batch:",
+            "optimizer.zero_grad()            # start each step from 0",
+            "loss = model(batch); loss.backward(); optimizer.step()",
+            size=20,
+        ).move_to(UP * 0.4)
+        rows[1].set_color(t.error_color)
+        rows[3].set_color(t.highlight_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("AccumulateGrad lives up to its name. Run backward twice, and x.grad doubles.")
+        self.say(f"{fmt(first)} becomes {fmt(second)}. The new gradient is added, not stored.")
+        self.play(FadeIn(rows[2:]))
+        self.say("That is why every training loop calls zero_grad before backward.")
+        self.say("Forget it, and each step uses the sum of all past gradients.")
+        self.say("Sometimes that is on purpose: add up several small batches, then step once.")
+        self.clear()
+
     def dynamic(self) -> None:
         """No recording, and a graph that changes with the data."""
         n, t = self.n, self.theme
@@ -374,10 +493,8 @@ class GraphFilm(Film):
         self.say("That is how evaluation runs without spending memory on a graph.")
         self.play(FadeIn(rows[2:]))
         rows[3:].set_color(t.highlight_color)
-        self.say(
-            "And the graph isn't fixed. Here an if picks the operation, "
-            "so each call records a different graph."
-        )
+        self.say("And the graph isn't fixed. Here an if picks the operation.")
+        self.say("So each call records a different graph: MulBackward0 once, NegBackward0 next.")
         self.say("PyTorch builds the graph fresh on every forward pass. That is define-by-run.")
         self.play(FadeOut(rows))
 
@@ -388,6 +505,7 @@ class GraphFilm(Film):
             self.words("results have a grad_fn; leaves have AccumulateGrad", 26),
             self.words("next_functions point back to the inputs", 26),
             self.words("a tensor used twice gets the sum of both paths", 26),
+            self.words("nodes save inputs; gradients add up until zero_grad", 26),
             self.words(
                 "the graph is rebuilt every forward and freed after backward",
                 26,

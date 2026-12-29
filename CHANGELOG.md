@@ -53,6 +53,9 @@ All notable changes to this project are recorded here. The format follows
   tanh layer worked out by hand, backward as a vector-Jacobian product,
   detach cutting a path and x · x · x as three paths, and a residual
   connection keeping a deep gradient alive.
+- Film D.06 rebuilt to meet the film standard. It adds the gradients worked
+  out by hand, the values each node saves and an in-place change that breaks
+  them, a non-leaf's .grad, and gradients adding up until zero_grad.
 
 ## [0.3.0] - 2026-12-19
 
