@@ -18,8 +18,11 @@ one at a time and their product matching x.grad; three Jacobian blocks,
 1 x 3, 3 x 4 and 4 x 5, from a small real network, and their product
 matching jacrev of the whole chain; grouping from the left, two cheap
 products, 64 flops; from the right, a matrix-matrix product first,
-150 flops; the same at width 1000; a diamond, x² and sin x multiplied,
-whose two paths add up to x.grad.
+150 flops; the same at width 1000; the Jacobian of one tanh layer worked
+out by hand, and backward computing v J without ever building J; a diamond,
+x² and sin x multiplied, whose two paths add up to x.grad; detach cutting
+one path, and x · x · x as three paths; ten layers with and without a
+residual connection, whose extra path keeps the gradient alive.
 
 Design choices: each block is drawn with its true shape, one square per
 entry, so the size of a product is visible before it is computed. Flop
@@ -27,8 +30,9 @@ counts come from torch.utils.flop_counter.FlopCounterMode, not from a
 formula.
 
 Sources: PyTorch docs for ``Tensor.backward``, ``torch.func.jacrev`` and
-``torch.utils.flop_counter.FlopCounterMode``; the autograd mechanics notes.
-Encyclopedia entry D.07.
+``torch.utils.flop_counter.FlopCounterMode``; the autograd mechanics notes;
+He et al., Deep Residual Learning for Image Recognition (2016). Encyclopedia
+entry D.07, https://deepmanim.org/concepts/d07.
 
 Render it with:
 
@@ -70,6 +74,9 @@ WIDTHS = (5, 4, 3, 1)  # x has 5 numbers, then 4, then 3, then the output
 WIDE = 1000
 DIAMOND_X = 1.0
 UNIT = 0.42  # screen size of one Jacobian entry
+SMALL_A = [[1.0, 2.0], [0.0, 1.0]]
+SMALL_V = [0.5, -0.5]
+DEPTH, SCALE = 10, 0.1
 
 
 def flops(fn: Any) -> tuple[Any, int]:
@@ -122,7 +129,44 @@ def d07_numbers() -> dict[str, Any]:
     td = torch.tensor(DIAMOND_X)
     via_square = (torch.sin(td) * 2 * td).item()
     via_sin = (td**2 * torch.cos(td)).item()
+    dt = torch.float64
+    sa, sv = torch.tensor(SMALL_A, dtype=dt), torch.tensor(SMALL_V, dtype=dt)
+    z = sa @ sv
+    slope = 1 - torch.tanh(z) ** 2
+    by_hand = torch.diag(slope) @ sa
+    layer = jacrev(lambda u: torch.tanh(sa @ u))(sv)
+    ones = torch.ones(2, dtype=dt)
+    u = sv.clone().requires_grad_()
+    torch.tanh(sa @ u).backward(ones)
+    assert u.grad is not None
+
+    xc = torch.tensor(DIAMOND_X, dtype=dt, requires_grad=True)
+    (xc**2 * torch.sin(xc).detach()).backward()
+    assert xc.grad is not None
+    xt = torch.tensor(2.0, dtype=dt, requires_grad=True)
+    (xt * xt * xt).backward()
+    assert xt.grad is not None
+
+    deep = {}
+    for residual in (False, True):
+        xr = torch.tensor(1.0, dtype=dt, requires_grad=True)
+        h = xr
+        for _ in range(DEPTH):
+            h = h + SCALE * h if residual else SCALE * h
+        h.backward()
+        assert xr.grad is not None
+        deep[residual] = xr.grad.item()
     return {
+        "z": z.tolist(),
+        "slope": slope.tolist(),
+        "by_hand": by_hand.tolist(),
+        "layer_matches": bool(torch.allclose(layer, by_hand)),
+        "vjp": u.grad.tolist(),
+        "vjp_matches": bool(torch.allclose(u.grad, ones @ by_hand)),
+        "cut_grad": xc.grad.item(),
+        "cubed_grad": xt.grad.item(),
+        "plain_deep": deep[False],
+        "residual_deep": deep[True],
         "factors": factors,
         "product": math.prod(factors),
         "autograd": x.grad.item(),
@@ -163,7 +207,11 @@ class ChainRuleFilm(Film):
         self.blocks()
         self.groupings()
         self.wide()
+        self.layer_by_hand()
+        self.vjp()
         self.diamond()
+        self.cut_paths()
+        self.residual()
         self.summary()
 
     def words(self, text: str, size: float = 24, color: str | None = None) -> Text:
@@ -197,6 +245,8 @@ class ChainRuleFilm(Film):
         ).arrange(DOWN, buff=0.4)
         self.play(FadeIn(lines))
         self.say("One rule, three pictures: numbers, matrices, and a graph with two paths.")
+        self.say("It is the whole of backward(). Every gradient PyTorch computes comes from it.")
+        self.say("We will also see why the order of the products matters so much.")
         self.play(FadeOut(lines))
 
     # 1. Numbers.
@@ -398,6 +448,53 @@ class ChainRuleFilm(Film):
         self.say("That is reverse mode, D.08.")
         self.play(FadeOut(rows))
 
+    def layer_by_hand(self) -> None:
+        """A worked example: the Jacobian of one tanh layer."""
+        n, t = self.n, self.theme
+        g, yellow = t.gradient_color, t.highlight_color
+        s0 = fmt(n["slope"][0], 4)
+        row0 = ", ".join(fmt(v + 0.0, 4) for v in n["by_hand"][0])
+        row1 = ", ".join(fmt(v + 0.0, 4) for v in n["by_hand"][1])
+        rows = self.block(
+            "f(v) = tanh(A v),   A = [[1, 2], [0, 1]],   v = [0.5, -0.5]",
+            "chain: J = diag(1 - tanh²(A v)) · A",
+            f"A v = {[fmt(v) for v in n['z']]}".replace("'", ""),
+            f"1 - tanh²(-0.5) = {s0}   for both rows",
+            f"J = [[{row0}], [{row1}]]",
+            f"jacrev(f)(v) matches: {n['layer_matches']}",
+            size=21,
+        ).move_to(UP * 0.4)
+        rows[1].set_color(yellow)
+        rows[4].set_color(g)
+        self.play(FadeIn(rows[:2]))
+        self.say("Where do those blocks come from? Work one out by hand: a tanh layer.")
+        self.say("It is a chain of two steps, A times v, then tanh. So its Jacobian is a product.")
+        self.play(FadeIn(rows[2:4]))
+        self.say(f"Both entries of A v are -0.5, and tanh's slope there is {s0}.")
+        self.play(FadeIn(rows[4:]))
+        self.say("Each row of A is scaled by its slope. PyTorch's jacrev agrees.")
+        self.say("The 0 in A stays 0 in J: the first input can't move the second output.")
+        self.clear()
+
+    def vjp(self) -> None:
+        """Backward computes v J without building J."""
+        n, t = self.n, self.theme
+        vjp = ", ".join(fmt(v, 4) for v in n["vjp"])
+        rows = self.block(
+            "y = tanh(A u);   y.backward(gradient=[1, 1])",
+            f"u.grad = [{vjp}]",
+            f"[1, 1] @ J = the same: {n['vjp_matches']}",
+            size=22,
+        ).move_to(UP * 0.4)
+        rows[1].set_color(t.gradient_color)
+        self.play(FadeIn(rows[0]))
+        self.say("backward never builds a Jacobian. It is handed a row, and multiplies it through.")
+        self.play(FadeIn(rows[1:]))
+        self.say("Hand it [1, 1], and u.grad is that row times J: the vector-Jacobian product.")
+        self.say("That is the cheap left-to-right grouping, done one step at a time.")
+        self.say("A model with a million weights would need a million-column J. backward skips it.")
+        self.clear()
+
     # 5. Two paths.
     def diamond(self) -> None:
         """Storyboard 5: x reaches y along two paths; they add."""
@@ -469,12 +566,59 @@ class ChainRuleFilm(Film):
         self.mark_poster()
         self.clear()
 
+    def cut_paths(self) -> None:
+        """Edge cases: detach cuts a path; x · x · x is three paths."""
+        n, t = self.n, self.theme
+        d = n["diamond"]
+        rows = self.block(
+            f"y = x**2 * torch.sin(x)            # x.grad = {fmt(d['grad'])}",
+            f"y = x**2 * torch.sin(x).detach()   # x.grad = {fmt(n['cut_grad'])}",
+            f"y = x * x * x,  x = 2              # x.grad = {fmt(n['cubed_grad'])} = 3x²",
+            size=21,
+        ).move_to(UP * 0.4)
+        rows[1].set_color(t.error_color)
+        rows[2].set_color(t.highlight_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("Edge case: detach the sin branch, and autograd forgets that path.")
+        self.say(
+            f"Only the top path is left: {fmt(n['cut_grad'])}. No error, just a smaller gradient."
+        )
+        self.play(FadeIn(rows[2]))
+        self.say("Using x three times makes three paths. Each gives x², and they add to 3x², 12.")
+        self.say("Cutting a path is sometimes what you want: a target that must not be trained.")
+        self.clear()
+
+    def residual(self) -> None:
+        """A second deep-learning use: a residual connection adds a path."""
+        n, t = self.n, self.theme
+        rows = self.block(
+            f"{DEPTH} layers, each h = {fmt(SCALE)} * h",
+            f"x.grad = {fmt(SCALE)}^{DEPTH} = {fmt(n['plain_deep'], 2)}",
+            f"{DEPTH} layers, each h = h + {fmt(SCALE)} * h      # a residual connection",
+            f"x.grad = (1 + {fmt(SCALE)})^{DEPTH} = {fmt(n['residual_deep'], 4)}",
+            size=22,
+        ).move_to(UP * 0.4)
+        rows[1].set_color(t.error_color)
+        rows[3].set_color(t.highlight_color)
+        self.play(FadeIn(rows[:2]))
+        self.say("One more, from deep learning. Stack ten layers that each scale by 0.1.")
+        self.say("Ten local derivatives of 0.1 multiply to 1e-10. The gradient has vanished.")
+        self.play(FadeIn(rows[2:]))
+        self.say("A residual connection adds h back. Each layer now has two paths: 1 and 0.1.")
+        self.say(
+            f"They add to 1.1 per layer, and 1.1 to the tenth is {fmt(n['residual_deep'], 4)}. "
+            "The gradient survives."
+        )
+        self.say("ResNets and transformers add their input back at every block for this reason.")
+        self.clear()
+
     def summary(self) -> None:
         """The last card."""
         lines = VGroup(
             self.words("along a chain, local derivatives multiply", 26),
             self.words("for vectors: J = J3 J2 J1, last step on the left", 26),
             self.words("where paths branch and rejoin, their products add", 26),
+            self.words("detach removes a path; a residual connection adds one", 26),
             self.words("any grouping gives the same answer", 26),
             self.words(
                 "but from the output side it costs far less", 26, self.theme.highlight_color

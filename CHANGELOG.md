@@ -49,6 +49,10 @@ All notable changes to this project are recorded here. The format follows
   worked out by hand, Simpson's rule on the same points, trapezoid without x,
   uneven spacing and a batch of curves, and a check that a density
   integrates to 1.
+- Film D.07 rebuilt to meet the film standard. It adds the Jacobian of a
+  tanh layer worked out by hand, backward as a vector-Jacobian product,
+  detach cutting a path and x · x · x as three paths, and a residual
+  connection keeping a deep gradient alive.
 
 ## [0.3.0] - 2026-12-19
 
